@@ -1,0 +1,7839 @@
+<p><img src="A978-1-4842-2214-0_CoverFigure.jpg"/></p>
+<p></p>
+
+<img src="A978-1-4842-2214-0_CoverFigure.jpg" alt="A978-1-4842-2214-0_CoverFigure.jpg"/>
+
+<p></p>
+
+
+
+John Kouraklis
+
+
+MVVM in DelphiArchitecting and Building Model View
+ViewModel Applications
+
+
+
+<p>
+<img src="A371064_1_En_BookFrontmatter_Figa_HTML.png" alt="A371064_1_En_BookFrontmatter_Figa_HTML.png"/>
+</p>
+
+
+
+
+
+
+
+
+
+Any source code or other supplementary materials referenced by the
+author in this text are available to readers at <a href="http://www.apress.com/9781484222133"> <code>www.apress.com/9781484222133</code>
+</a> . For detailed information about how to locate your
+book’s source code, go to <a href="http://www.apress.com/source-code/"> <code>www.apress.com/source-code/</code>
+</a> . Readers can also access source code at SpringerLink
+in the Supplementary Material section for each chapter.
+
+
+
+ ISBN 978-1-4842-2213-3e-ISBN 978-1-4842-2214-0
+
+
+DOI 10.1007/978-1-4842-2214-0
+
+
+Library of Congress Control Number: 2016956108
+
+
+© John Kouraklis 2016
+
+
+John Kouraklis
+
+
+This work is subject to copyright. All rights are reserved by the
+Publisher, whether the whole or part of the material is concerned,
+specifically the rights of translation, reprinting, reuse of
+illustrations, recitation, broadcasting, reproduction on microfilms or
+in any other physical way, and transmission or information storage and
+retrieval, electronic adaptation, computer software, or by similar or
+dissimilar methodology now known or hereafter developed.
+
+
+Trademarked names, logos, and images may appear in this book. Rather
+than use a trademark symbol with every occurrence of a trademarked name,
+logo, or image we use the names, logos, and images only in an editorial
+fashion and to the benefit of the trademark owner, with no intention of
+infringement of the trademark. The use in this publication of trade
+names, trademarks, service marks, and similar terms, even if they are
+not identified as such, is not to be taken as an expression of opinion
+as to whether or not they are subject to proprietary rights.
+
+
+While the advice and information in this book are believed to be true
+and accurate at the date of publication, neither the authors nor the
+editors nor the publisher can accept any legal responsibility for any
+errors or omissions that may be made. The publisher makes no warranty,
+express or implied, with respect to the material contained herein.
+
+
+Printed on acid-free paper
+
+
+Distributed to the book trade worldwide by Springer Science+Business
+Media New York, 233 Spring Street, 6th Floor, New York, NY 10013. Phone
+1-800-SPRINGER, fax (201) 348-4505, e-mail orders-ny@springer-sbm.com,
+or visit www.springeronline.com. Apress Media, LLC is a California LLC
+and the sole member (owner) is Springer Science + Business Media Finance
+Inc (SSBM Finance Inc). SSBM Finance Inc is a Delaware corporation.
+
+
+
+
+To my parents, who demonstrated breadth
+of mind and a sense of vision when they bought me my first computer in
+times when computers were in their infancy in my country and they were
+considered a “bad influence” on kids by many.
+
+
+
+
+Introduction
+
+
+<p>
+The wide use of portable devices (tablets, smart phones, and smart
+watches) and the connectability between them gave rise to a whole new
+challenge to software development. Cross-platform programming, or the
+production of applications that target more than one platform, is
+getting momentum as the new wave of software development. Under these
+circumstances, professionals must preserve resources (time, skills,
+infrastructure, human capital, and knowledge) and maximize output while
+developing for multiple target platforms. Companies and professionals
+have responded to this development by offering new tools that facilitate
+the development of cross-platform applications.
+</p>
+<p>
+Delphi FireMonkey framework is such a tool. It allows the development of
+cross-platform applications using Delphi; an incarnation of Object
+Pascal and one of the strongest and well developed programming languages
+available to developers. However, having a tool is not enough to produce
+efficient cross-platform applications. Although it makes programming
+easier and perhaps makes developing user interfaces on different devices
+trivial, it does not answer the question about how we can design our
+software in such way that cross-platform operations—such as moving
+across platforms, switching data providers, and injecting new
+platform-dependent implementations of algorithms—can be done with
+maximum flexibility and quality and minimum expense to programming
+effort and time.
+</p>
+<p>
+These thoughts give strong support to programming patterns and, in
+particular, to design patterns, which is the overall concept of this
+book. Design patterns take us one step before designing the front-end
+GUI; they open the angle and perspective from which we see our
+applications and force us to think in a modular way.
+</p>
+<p>
+The ModelView-View-Model (MVVM) design pattern is characterized by its
+flexibility and adaptability to different situations under diverse
+conditions. This book attempts to open the field of MVVM to Delphi
+developers. It saves deep theoretical discussions and conceptual
+analysis for other types of publications and focuses on the
+practicalities of implementing a Delphi framework according to the
+guidelines of MVVM. At the same time, the book develops a methodology
+about how to convert an application that doesn’t follow a design pattern
+to one that complies to the MVVM paradigm.
+</p>
+<p>
+As always, in the field of software development, there are hardly
+universal solutions applicable to every situation; there are rather
+efficient solutions for specific problems. The code in this book and the
+suggestions offered serve as a foundation to help you make your own
+choices about the version and implementation of MVVM that suits your
+needs, your company’s requirements and policies, and the specifications
+of the applications you are developing. For sure, there are areas where
+you can apply more sophistication and abstraction to the design and
+others that simpler approaches exist.
+</p>
+
+<h2 class="Heading">Who This Book Is For</h2>
+<p>
+The book focuses on the busy Delphi developer with good knowledge of
+Object Pascal. Although the code has been developed using Delphi, it
+doesn’t rely on specific features that cannot be found in other versions
+of Object Pascal (including standard forms and visual elements).
+Therefore, the value that can be gained expands the Delphi domain and
+falls into the broader area of Object Pascal.
+</p>
+<p>
+After reading this book you will be able to:
+
+</p>
+
+<ul>
+<li>
+Identify the different aspects of the Model-ModelView-View (MVVM) design
+pattern.
+</li>
+<li>
+Design applications based on the MVVM approach.
+</li>
+<li>
+Implement the different elements of the framework in Delphi in ways that
+suit your application needs.
+</li>
+<li>
+Undertake the task of converting existing applications to meet the MVVM
+design.
+</li>
+</ul>
+
+
+
+<h2 class="Heading">The Development Environment</h2>
+<p>
+The code in this book was developed using the following environment:
+
+</p>
+
+<ul>
+<li>
+Embarcadero Delphi 10 Seattle Architect
+</li>
+<li>
+Microsoft Windows 7 Professional
+</li>
+<li>
+FireMonkey framework
+</li>
+</ul>
+
+<p>
+I use the Architect edition of Delphi, but this is not a requirement.
+You can use whichever version of Delphi you have access to. I use
+FireMonkey but, again, everything we discuss in this book is applicable
+to VCL as well. If the VCL approach is different, I flag this in the
+code. As mentioned, the code in this book uses pure Object Pascal which,
+in turn, means you can use different versions of development
+environments like Lazarus and the like. Lastly, if linking to the
+graphical interface (forms and views) is not your concern or priority,
+you can develop a console application using the ViewModel and Model
+classes as they are presented in this book, without any modifications.
+That is the first hint to the simplicity and power of the MVVM pattern.
+</p>
+
+
+<h2 class="Heading">The Book’s Structure</h2>
+<p>
+This book has seven chapters. While you are going through the chapters,
+you will be exploring different aspects of MVVM and your knowledge will
+gradually build to cover common situations found in rich content
+applications.
+</p>
+
+<h3 class="Heading">Chapter <a href="#A371064_1_En_1_Chapter.html">1</a> : MVVM as Design Pattern</h3>
+<p>
+This chapter builds on your understanding of the MVVM framework. It
+briefly visits different presentation patterns in a historical manner
+with the sole purpose of showing how the approach to presentation
+patterns shifted toward MVVM.
+</p>
+
+
+<h3 class="Heading">Chapter <a href="#A371064_1_En_2_Chapter.html">2</a> : Setting Up the POSApp</h3>
+<p>
+In this chapter, we create <code>POSApp</code> . This is a
+simple application that resembles more sophisticated invoicing systems.
+We will build the application in such way that it doesn’t respect any
+design patterns. In the following chapters, we rely on <code>POSApp</code> to demonstrate
+the implementation of the MVVM pattern.
+</p>
+
+
+<h3 class="Heading">Chapter <a href="#A371064_1_En_3_Chapter.html">3</a> : MVVM as Design Philosophy</h3>
+<p>
+In this chapter, we start exploring the MVVM pattern by first looking at
+a way to organize the different aspects of <code>POSApp</code> as they are
+understood by MVVM. This is the first time where we see the flexibility,
+clean separation of the different parts, and loose communication. We
+also see how communication is achieved between the different parts of
+the MVVM design.
+</p>
+
+
+<h3 class="Heading">Chapter <a href="#A371064_1_En_4_Chapter.html">4</a> : Two-Way Communication</h3>
+<p>
+This chapter expands on the previous chapter and implements a way to
+accomplish bidirectional communication between the MVVM components
+without jeopardizing the principals of loose connections. At the end of
+this chapter, we formalize the methodology to convert non-MVVM
+application to follow the paradigm.
+</p>
+
+
+<h3 class="Heading">Chapter <a href="#A371064_1_En_5_Chapter.html">5</a> : Converting the Invoice Form</h3>
+<p>
+Chapter <a href="#A371064_1_En_5_Chapter.html">5</a> continues with the development of
+the most complex form of the <code>POSApp</code> . In this
+chapter, we apply the methodology we developed in Chapter <a href="#A371064_1_En_4_Chapter.html">4</a> . This chapter offers a systematic
+way to approach legacy (or monolithic) applications when you want to
+convert them to modern patterns.
+</p>
+
+
+<h3 class="Heading">Chapter <a href="#A371064_1_En_6_Chapter.html">6</a> : User Interaction</h3>
+<p>
+The content of this chapter deals with how we can manage user
+interactions (mouse clicks, popup menus, and so on) with respect to the
+MVVM and generate responsive actions.
+</p>
+
+
+<h3 class="Heading">Chapter <a href="#A371064_1_En_7_Chapter.html">7</a> : Input Validation</h3>
+<p>
+The last chapter of the book deals with how to use the MVVM framework to
+check on inputs by the user, as in the case of an edit field. We will
+also complete the conversion of <code>POSApp</code> by developing
+some secondary actions such as a close and cancel button.
+</p>
+
+
+
+<h2 class="Heading">Code Files</h2>
+<p>
+This book comes with Delphi code files. You can download the code from
+the publisher’s web site at this address: <a href="http://www.apress.com/9781484222133">
+<code>http://www.apress.com/9781484222133</code>
+</a> . For convenience, I include Table <a href="#A371064_1_En_BookFrontmatter_OnlinePDF.html#Tab1">1</a> ,
+which lists the project names per chapter and a short description.
+
+</p>
+
+
+
+<p>Table 1.</p>
+
+Project Names Per Chapter as Found in the Book’s Code Files
+
+
+
+<table data-border="1">
+<thead>
+<tr class="header">
+<th>
+Chapter
+</th>
+<th>
+Project Name
+</th>
+<th>
+Notes
+</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd noclass">
+<td>
+2
+</td>
+<td>
+<code>POSApp</code>
+</td>
+<td> </td>
+</tr>
+<tr class="even noclass">
+<td>
+3
+</td>
+<td>
+<code>POSAppMVVM</code>
+</td>
+<td>
+The viewmodel and the model are created inside the main form
+</td>
+</tr>
+<tr class="odd noclass">
+<td> </td>
+<td>
+<code>POSAppMVVMMainForm</code>
+</td>
+<td>
+The viewmodel and the model are created outside the main form
+</td>
+</tr>
+<tr class="even noclass">
+<td>
+4
+</td>
+<td>
+<code>POSAppMVVMMainFormTest</code>
+</td>
+<td>
+Test application for the ProSu framework
+</td>
+</tr>
+<tr class="odd noclass">
+<td> </td>
+<td>
+<code>POSAppMVVMMainFormInterfaces</code>
+</td>
+<td>
+<code>POSApp</code> uses
+interfaces as it appears in the chapter
+</td>
+</tr>
+<tr class="even noclass">
+<td> </td>
+<td>
+<code>POSAppMVVMMainFormFullInterfaces</code>
+</td>
+<td>
+<code>POSApp</code> is fully
+converted to use interfaces
+</td>
+</tr>
+<tr class="odd noclass">
+<td>
+5
+</td>
+<td>
+<code>View.InvoiceForm.fmx</code>
+
+
+<code>View.InvoiceForm.pas</code>
+</td>
+<td>
+Empty invoice form
+</td>
+</tr>
+<tr class="even noclass">
+<td> </td>
+<td>
+<code>POSAppMVVMStart</code>
+</td>
+<td>
+Implements the invoice form with dummy variables
+</td>
+</tr>
+<tr class="odd noclass">
+<td> </td>
+<td>
+<code>POSAppMVVMInvoiceForm</code>
+</td>
+<td>
+Implements all the changes in Chapter <a href="#A371064_1_En_5_Chapter.html">5</a>
+</td>
+</tr>
+<tr class="even noclass">
+<td>
+<code>6</code>
+</td>
+<td>
+<code>POSAppMVVMUserInteraction</code>
+</td>
+<td>
+Implements user interaction
+</td>
+</tr>
+<tr class="odd noclass">
+<td>
+<code>7</code>
+</td>
+<td>
+<code>POSAppMVVMFinal</code>
+</td>
+<td>
+Final version of <code>POSApp</code> (converted to
+MVVM)
+</td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+
+
+Contents
+
+
+
+
+
+ <a href="#A371064_1_En_1_Chapter.html">Chapter 1:​
+MVVM as Design Pattern</a> 1
+
+
+
+ <a href="#A371064_1_En_1_Chapter.html#Sec1">Three-Tier Application Architecture</a>
+2
+
+
+
+
+ <a href="#A371064_1_En_1_Chapter.html#Sec2">Model-View-Controller (MVC)</a>
+3
+
+
+
+
+ <a href="#A371064_1_En_1_Chapter.html#Sec3">Model-View-Presenter (MVP)</a>
+6
+
+
+
+
+ <a href="#A371064_1_En_1_Chapter.html#Sec4">Model-View-ViewModel (MVVM)</a>
+7
+
+
+
+
+ <a href="#A371064_1_En_1_Chapter.html#Sec5">Summary</a> 11
+
+
+
+
+ <a href="#A371064_1_En_1_Chapter.html#Sec6">References</a> 11
+
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html">Chapter 2:​
+Setting Up the POSApp</a> 13
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec1">POSApp
+Forms</a> 14
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec2">Mixing
+Business and Presentation</a> 22
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec3">Declaration of Classes</a> 22
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec4">The
+Database Unit</a> 23
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec5">Total
+Sales</a> 26
+
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec6">The
+Main Form</a> 28
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec7">The
+Sales Invoice Form</a> 29
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec8">Retrieving Data</a> 32
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec9">Updating the Form</a> 35
+
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec10">Summary</a> 42
+
+
+
+
+ <a href="#A371064_1_En_2_Chapter.html#Sec11">References</a> 42
+
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html">Chapter 3:​
+MVVM as Design Philosophy</a> 43
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec1">The
+View of the MainScreen</a> 43
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec2">The
+Model of the MainScreen</a> 45
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec3">The
+ViewModel of the MainScreen</a> 48
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec4">Creating the Classes</a> 51
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec5">How the
+Code Works</a> 52
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec6">Creating the ViewModel and the Model Outside the Main
+Form</a> 53
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec7">Notes
+About the Code</a> 55
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec8">How We
+Converted MainScreen</a> 57
+
+
+
+
+ <a href="#A371064_1_En_3_Chapter.html#Sec9">Summary</a> 58
+
+
+
+
+
+ <a href="#A371064_1_En_4_Chapter.html">Chapter 4:​
+Two-Way Communication</a> 59
+
+
+
+ <a href="#A371064_1_En_4_Chapter.html#Sec1">The
+Provider-Subscriber (ProSu) Framework</a> 60
+
+
+
+
+ <a href="#A371064_1_En_4_Chapter.html#Sec2">Two-Way
+Communication (Revisited)</a> 65
+
+
+
+
+ <a href="#A371064_1_En_4_Chapter.html#Sec3">Making
+the Code More Efficient</a> 71
+
+
+
+
+ <a href="#A371064_1_En_4_Chapter.html#Sec4">Summary</a> 77
+
+
+
+
+ <a href="#A371064_1_En_4_Chapter.html#Sec5">References</a> 77
+
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html">Chapter 5:​
+Converting the InvoiceForm</a> 79
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec1">The
+View of the InvoiceForm</a> 79
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec2">The
+Model of the InvoiceForm</a> 82
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec3">The
+ViewModel of the InvoiceForm</a> 85
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec4">Retrieving the Labels from the
+ViewModel</a> 87
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec5">Setting
+Up the Invoice Form</a> 90
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec6">Disabling and Hiding Elements</a>
+98
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec7">Getting
+the Customer and Items Lists</a> 101
+
+
+
+
+ <a href="#A371064_1_En_5_Chapter.html#Sec8">Summary</a> 103
+
+
+
+
+
+ <a href="#A371064_1_En_6_Chapter.html">Chapter 6:​
+User Interaction</a> 105
+
+
+
+ <a href="#A371064_1_En_6_Chapter.html#Sec1">Selecting a Customer</a> 105
+
+
+
+
+ <a href="#A371064_1_En_6_Chapter.html#Sec2">Adding
+an Item to the Invoice</a> 112
+
+
+
+ <a href="#A371064_1_En_6_Chapter.html#Sec3">The
+Model</a> 112
+
+
+
+
+ <a href="#A371064_1_En_6_Chapter.html#Sec4">The
+ViewModel</a> 115
+
+
+
+
+ <a href="#A371064_1_En_6_Chapter.html#Sec5">The
+View</a> 119
+
+
+
+
+
+ <a href="#A371064_1_En_6_Chapter.html#Sec6">Summary</a> 124
+
+
+
+
+
+ <a href="#A371064_1_En_7_Chapter.html">Chapter 7:​
+Input Validation</a> 125
+
+
+
+ <a href="#A371064_1_En_7_Chapter.html#Sec1">Checking Inputs</a> 125
+
+
+
+
+ <a href="#A371064_1_En_7_Chapter.html#Sec2">Bits
+and Pieces</a> 130
+
+
+
+ <a href="#A371064_1_En_7_Chapter.html#Sec3">Deleting an Item from the Invoice</a>
+130
+
+
+
+
+ <a href="#A371064_1_En_7_Chapter.html#Sec4">Applying Discounts to the Invoices</a>
+132
+
+
+
+
+ <a href="#A371064_1_En_7_Chapter.html#Sec5">Printing the Invoice and Closing the
+Form</a> 137
+
+
+
+
+
+ <a href="#A371064_1_En_7_Chapter.html#Sec6">Summary</a> 142
+
+
+
+
+Index143
+
+
+
+
+
+
+Contents at a Glance
+
+
+
+
+About the Authorxi
+
+
+ 
+
+
+About the Technical Reviewerxiii
+
+
+ 
+
+
+Acknowledgmentsxv
+
+
+ 
+
+
+ <a href="#A371064_1_En_1_Chapter.html">Chapter 1:​
+MVVM as Design Pattern</a> 1
+
+
+ 
+
+
+ <a href="#A371064_1_En_2_Chapter.html">Chapter 2:​
+Setting Up the POSApp</a> 13
+
+
+ 
+
+
+ <a href="#A371064_1_En_3_Chapter.html">Chapter 3:​
+MVVM as Design Philosophy</a> 43
+
+
+ 
+
+
+ <a href="#A371064_1_En_4_Chapter.html">Chapter 4:​
+Two-Way Communication</a> 59
+
+
+ 
+
+
+ <a href="#A371064_1_En_5_Chapter.html">Chapter 5:​
+Converting the InvoiceForm</a> 79
+
+
+ 
+
+
+ <a href="#A371064_1_En_6_Chapter.html">Chapter 6:​
+User Interaction</a> 105
+
+
+ 
+
+
+ <a href="#A371064_1_En_7_Chapter.html">Chapter 7:​
+Input Validation</a> 125
+
+
+ 
+
+
+Index143
+
+
+ 
+
+
+
+
+
+
+About the Author and About the Technical Reviewer
+
+
+
+
+
+
+About the Author
+
+
+
+
+
+
+
+About the Technical Reviewer
+
+
+
+
+
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">1. MVVM as Design Pattern</h1>
+
+
+
+
+Electronic supplementary material
+
+
+The online version of this chapter (doi:<a href="http://dx.doi.org/10.1007/978-1-4842-2214-0_1">10.​1007/​978-1-4842-2214-0_​1</a>)
+contains supplementary material, which is available to authorized users.
+
+
+<!--End Abstract-->
+
+<p>
+Presentation patterns are already an old story. Although it is difficult
+to identify who introduced them, it looks like the seminal programming
+language SmallTalk dating back to the 1970s is responsible for making
+one of the first presentation patterns popular; the
+Model-View-Controller (MVC) design (Kay, 1993; Timms, 2014).
+</p>
+<p>
+Krasner and Pope (1988) offered a formalized description of the MVC
+pattern and they basically influenced a generation of programmers who
+appreciated the merits of keeping apart what appears in the frond-end of
+an application and what is happening behind the scenes. As the authors
+state,
+<blockquote>
+
+“Isolating functional units from each
+other as much as possible makes it easier for the application designer
+to understand and modify each particular unit”
+
+
+—Krasner and Pope (1988)
+
+</blockquote>
+</p>
+<p>
+There are three take-aways from the above statement, first, the
+separation in the design; then this separation needs be as strong as
+possible giving independent units and, lastly, the reason for the
+proposed separation. The developers are able to see clearly what each
+unit is doing and to alter their behavior.
+</p>
+<p>
+Keeping functions apart creates an environment where changes to
+different parts of an application can be performed in a controlled
+manner, with bugs being spotted and fixed more easily. At the same time,
+it forces a specific mindset where developers think of applications in a
+modular way. Put simply, this means that software is developed in units
+and parts that are linked together with very strict but simple rules to
+the level of abstraction. This concept is usually described with the
+term separation of concern (SoC)
+and it is one of the most important concepts in modern software
+development and presentation patterns.
+</p>
+
+
+Note
+
+<p>
+A concern in computer science is
+a group of activities and data that represent different but related
+functionalities in a piece of software. A separation of concerns (SoC) is a
+school of thought in which the code is split into several distinct
+concerns, with minimal overlapping (coupling). If you are not familiar
+with SoC or you need to refresh your knowledge, visit these general
+resources (Wikipedia, n.d.; Greer, 2008.) and check this video for a
+presentation about how SoC fits in object oriented programming and
+service oriented architectures Lilleaas, 2013).
+</p>
+
+<p>
+The benefits you get with such loose connections include the ability to
+better test, move, and share units among different projects with
+minimal, if not zero, modifications. Reusability becomes the way to
+preserve resources (development time and effort) and engineer highly
+maintainable code.
+</p>
+
+<h2 class="Heading">Three-Tier Application Architecture</h2>
+<p>
+Although this breakdown of functionality has been introduced in design
+patterns, such an approach has been widely used in enterprise
+applications. It has materialized into what is known as a three-tier
+architecture. According to this approach, there are three tiers (or
+layers) in applications:
+
+</p>
+
+<ul>
+<li>
+Presentation layer: The user
+interface (UI) that shows data to the user and represents states or
+different forms of data
+</li>
+<li>
+Business layer: This part deals
+with data validation and business rules and norms
+</li>
+<li>
+Data Access layer: A mechanism
+that connects the application to the medium of choice to store data
+</li>
+</ul>
+
+<p>
+It is important to realize that these layers are not just tags we put on
+sections or files in our application in order to group them together.
+Earlier we identified that the separation in the design serves different
+functionalities. Those layers are a way to encapsulate the logic that
+each part performs. Logic is different from data and data itself is
+different from information. Data in the form of raw elements (e.g.,
+product price, bank account transactions or discount rate) can move
+across layers and appear in any of them, and each layer can capture data
+and interpret it in a way that makes sense to each layer. At this stage,
+data has been transferred to information. For example, if you consider
+the discount rate a customer is eligible to enjoy and the price of a
+product, both pulled from a database, you are just dealing with “data”.
+Now, if you want to apply the discount to the price of the product the
+customer ordered, you contextualize that data and generate information.
+</p>
+<p>
+Both elements (data and information) may appear in any of the
+aforementioned layers, depending on layer’s functionality (see Figure
+<a href="#A371064_1_En_1_Chapter.html#Fig1">1-1</a>). Logic can be
+seen as the tangible version of information; in this example, the logic
+would be to multiply the discount rate and the price of the product.
+Logic can also be seen as the programming code that appears in the
+layers.
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig1_HTML.jpg" alt="A371064_1_En_1_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-1.</p>
+
+Three-tier application structure
+
+
+
+
+<p>
+Presentation patterns form a different constellation of the tasks
+performed in an application. They tend to identify a clear front-end
+that is accessed by a user (the View). Then, the patterns define the
+part of the application that deals with data, the information (to use
+the previous term) and programming logic. This part is usually called
+the Model. A question that arises at this stage is how the communication
+between the View and the Model is achieved. Many approaches have been
+proposed and today we have a group of solutions that form the MV* family
+of patterns.
+</p>
+<p>
+In the next sections, we are going to visit two of the most prominent
+members: the Model-View-Controller (MVC) and the Model-View-Presenter
+(MVP). This book doesn’t discuss those patterns extensively. Instead, it
+covers the fundamentals before concentrating our attention on the
+Model-View-ViewModel (MVVM) pattern.
+</p>
+
+
+<h2 class="Heading">Model-View-Controller (MVC)</h2>
+<p>
+The Model-View-Controller (MVC) pattern includes three parts: the Model,
+the View, and the Controller. The Model represents the state of the
+application (not only the state of data) and, obviously, sets up and
+maintains any communication with databases and other sources of data.
+The View is pretty straightforward. It defines what the user sees and
+gets from the application. This may include the user interface and
+different forms of exported data (CSV or HTML files, for example). The
+Controller receives events from the view and passes them to the Model.
+The Model processes the events and the View synchronizes itself with any
+changes that occur in the Model (see Figure <a href="#A371064_1_En_1_Chapter.html#Fig2">1-2</a>).
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig2_HTML.jpg" alt="A371064_1_En_1_Fig2_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-2.</p>
+
+The Model-View-Controller (MVC) pattern
+
+
+
+
+<p>
+Figure <a href="#A371064_1_En_1_Chapter.html#Fig2">1-2</a> indicates that
+the controller is aware of the existence of the Model and, in most
+cases, of the View, as well. The View is aware of the Controller and the
+Model. The Model works as a detached and separate entity that exhibits
+the biggest separation of functionality. A typical problem in the
+implementation of the MV* patterns is the order of creation of the parts
+and the responsibility for this. In the most common MVC approach, the
+Controller is responsible for creating the Model and choosing the View.
+</p>
+<p>
+Thinking in terms of the three-tier architecture, you may notice that
+the mapping between the MVC components and those in the three-tier
+design is not straightforward, as there is an overlap of functions and
+tasks. Figure <a href="#A371064_1_En_1_Chapter.html#Fig3">1-3</a> shows how the
+two patterns are related.
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig3_HTML.jpg" alt="A371064_1_En_1_Fig3_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-3.</p>
+
+Relationship between the three-tier design and MVC
+
+
+
+
+<p>
+MVC is widely used to generate rich user interfaces. It is quite popular
+on the web and the Android operating system implements this pattern (da
+Silva, 2014). The introduction of the Model as a component with loose
+connections to the other components implements a clear separation of
+concerns. Developers can test the View and the Controller as separate
+entities.
+</p>
+<p>
+However, the interaction between the View and the Controller and their
+link to the Model blur the separation among the View, the state of the
+application, and the state of the View. For example, if you want to
+change the color of an edit field because the user entered a wrong
+value, you need to contact the Controller for the user input, observe
+the Model for the validation, and implement programming logic in the
+View in order to change the color of the field based on the outcome of
+the validation. This “state of the view” spans across the different
+layers of the pattern and it demonstrates that a good level of coupling
+still exists. This, in turn, introduces a transferability issue. If you
+want to replace the current View with an alternative one, you need to
+develop the Controller again (Vice and Siddique, 2012).
+</p>
+
+
+<h2 class="Heading">Model-View-Presenter (MVP)</h2>
+<p>
+The shortcomings of MVC have been addressed by the Model-View-Presenter
+model. Microsoft has been using this pattern quite extensively in the
+WPF and Silverlight applications. In this approach, the Controller is
+replaced with the Presenter and the duties, responsibilities, and
+capabilities of each part have been altered. There is now a clear
+separation between the View and the Model and the synchronization is
+performed by the Presenter (see Figure <a href="#A371064_1_En_1_Chapter.html#Fig4">1-4</a>).
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig4_HTML.jpg" alt="A371064_1_En_1_Fig4_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-4.</p>
+
+The Model-View-Presenter (MVP) pattern
+
+
+
+
+<p>
+The View is not aware of the existence of the Model and vice versa. The
+Presenter has a pivotal role, as it receives user inputs from the View,
+handles mapping between the View and the Model, and performs complex
+business logic (Syromiatnikov, 2014). The Presenter is typically created
+first. Using the previous example with the color of the edit field, the
+validation is performed in the Presenter and the View is updated using a
+number of setter methods. The Presenter is now responsible for providing
+the correct color to the view.
+</p>
+
+
+Note
+
+<p>
+The version of MVP pattern presented here indicates there is no
+communication between the View and the Model. This is commonly referred
+as Passive View. There is an
+alternative implementation of MVP that allows for communication between
+the View and the Model, but it has limited scope. This is called Supervising Controller. See Martin
+Fowler’s web site for a detailed presentation of the two implementations
+(Fowler, 2006a; 2006b).
+</p>
+
+<p>
+Figure <a href="#A371064_1_En_1_Chapter.html#Fig5">1-5</a> shows the
+three-tier structure for the MVP pattern.
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig5_HTML.jpg" alt="A371064_1_En_1_Fig5_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-5.</p>
+
+Relationship between the three-tier design and MVP
+
+
+
+
+<p>
+This time, the Presenter has moved deeper in the business layer. This is
+because the Presenter is responsible for much of the validation and it
+keeps most of the state of the View. The Model is unchanged in this
+version. The three elements are less interlinked and this link is based
+on more flexible structures (interfaces). This arrangement offers better
+testability, as the Model and the View can be replaced by mock units or
+by different implementations.
+</p>
+<p>
+Apart from these benefits, developers find that while the user interface
+becomes more sophisticated, there is the need for more code. More code
+means more opportunities for bugs and an increase in the effort needed
+to maintain the code base.
+</p>
+
+
+<h2 class="Heading">Model-View-ViewModel (MVVM)</h2>
+<p>
+MVVM came as an alternative to MVC and MVP patterns. SmallTalk
+introduced this framework in the 1980s, initially under the name Application Model and later using the
+name Presentation Model (Vice
+and Siddique, 2012). Most of the arguments that support MVVM are based
+on the the fact that the View and the View’s state in the previous
+approaches (MVC/MVP) are still interlinked to the Model to a degree that
+individual testing is hard to be achieved. This linkage interferes with
+the general principle of modular programming.
+</p>
+<p>
+In the MVVM pattern, the ViewModel replaces the Presenter and the
+Controller. The responsibilities of the ViewModel and the View are now
+different.
+</p>
+<p>
+It is common to present the MVVM pattern in a linear way (Figure <a href="#A371064_1_En_1_Chapter.html#Fig6">1-6</a>). The reason
+behind this constellation is to emphasize the change to the tasks that
+are performed from each part of the pattern and to point out the flow of
+data and information. The Model remains mainly the same as in the MVP
+design. It is still responsible for accessing different data sources
+(e.g., databases, files, or servers). Generally, the Model tends to be
+very thin in the MVVM implementation. The View represents data in the
+appropriate format (graphical/non-graphical), reflecting the state of
+the data, and it collects user interaction and events. As with the
+Model, Views in MVVM include minimum implementation code, only what is
+required to make the View work and allow user actions.
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig6_HTML.jpg" alt="A371064_1_En_1_Fig6_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-6.</p>
+
+The Model-View-ViewModel (MVVM) pattern
+
+
+
+
+<p>
+In MVVM, the bulk of the code is found in the ViewModel. The concept
+behind the ViewModel is that this component represents the way the view
+is expected to be (view state) and is expected to behave to user
+interactions (view logic). It is the
+Model of the View in the sense that it describes a set of
+principles and structures that present specific data as retrieved via
+the Model. The ViewModel handles the communication between the View and
+the Model by passing all the necessary data from the View to the Model
+in a form that the Model can digest. Validation is performed in the
+ViewModel component.
+</p>
+<p>
+In this pattern, the components work in sets of two. The View is aware
+of the ViewModel, updates the ViewModel’s properties, and tracks any
+changes that occur in the latter. The ViewModel is not aware of the
+existence of the View. This one-way awareness justifies the linear
+presentation of the pattern in Figure <a href="#A371064_1_En_1_Chapter.html#Fig6">1-6</a>, which is also
+found in many books and articles. In a similar way, the model is not
+aware of the viewmodel (or the view itself) but it is, only, the
+viewmodel which has access to the model. The ViewModel passes events and
+data to the Model, as they are pushed by the view in forms that the
+Model can interpret. The ViewModel tracks any changes created by the
+Model and, consequently, pushes to the View any necessary signals
+according to View and the business rules.
+</p>
+<p>
+In many articles and presentations of the MVVM pattern, authors often
+attempt to discuss the one-way relationships between the components by
+implying that the View and the ViewModel are interchangeable or that
+they perform equivalent actions. For example, Timms (2014) states that
+“In MVVM, the view believes that the ViewModel is its view”.
+</p>
+<p>
+Let me clarify the meaning of this statement, as it can have a number of
+design implications if it is misinterpreted. As mentioned, the View is
+aware of the ViewModel but the ViewModel is not aware of the View. If
+you follow the above statement, the View sees the ViewModel as the
+tunnel that visualizes or expresses what is taking place in the View. In
+addition, it indicates that the View can perform filtering or
+transformations according to the required View logic. This is not the
+case with the MVVM pattern, because the ViewModel is responsible for the
+job “behind the scenes of the view”. Moreover, a view can very easily
+react to, connect to, and visualize several ViewModels, whereas a
+ViewModel models only one view.
+</p>
+<p>
+Consider the case of a rowing machine that uses a performance monitor to
+show various forms of data to the athlete. For the purpose of this
+example, I used screens from the Concept2 rowing machine (see Figure
+<a href="#A371064_1_En_1_Chapter.html#Fig7">1-7</a>).
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig7_HTML.jpg" alt="A371064_1_En_1_Fig7_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-7.</p>
+
+Different screens of the performance monitor of the Concept2 rowing
+machine (Courtesy of Concept2, Inc; used with permission)
+
+
+
+
+<p>
+As the athlete pulls the handle, force is transmitted to the internal
+mechanism of the machine. This mechanism has a circular construction
+that’s free to rotate around its perpendicular axis. The rowing machine
+allows the athlete to rotate the internal circular mechanism according
+to the force and the pace he or she is exercising to the handle. In
+addition, the machine has an instrument that receives the heartbeats of
+the athlete. All these technical parts provide the required elements
+(the variables) to the machine in order to start making calculations,
+such as elapsed time, consumed calories, speed, etc.
+</p>
+<p>
+If we attempt to look at the rowing machine under the MVVM paradigm in
+an educational approach, what the equipment does is to implement the
+model of the rowing machine (application), which represents a dynamic
+state of “raw data”. The performance monitor can be considered as a
+collection of different views of the model. What you need in between is
+a way to transform data in forms that reveal meaningful information to
+the athlete. For example, you need to take the rotation speed of the
+internal mechanism and the elapsed time (as supplied by the model) and
+translate them to the distance the athletes would cover if they were
+rowing in a real boat. This transformation of data is the job of the
+ViewModel in the MVVM domain.
+</p>
+<p>
+The screen (view) of Concept2 reveals several pieces of information
+(e.g., elapsed time, strokes per minute, estimated time to cover 500m,
+distance covered, heartbeats, and projected distance for current speed).
+Depending on the complexity of the calculations and the connections
+between them, they can be seen as information provided by different
+ViewModels. Figure <a href="#A371064_1_En_1_Chapter.html#Fig8">1-8</a> shows one
+possible architecture.
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig8_HTML.jpg" alt="A371064_1_En_1_Fig8_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-8.</p>
+
+A MVVM approach to the performance computer of Concept2 rowing machine
+
+
+
+
+<p>
+In this design, you have two models (one that deals with data for the
+physical activity and one that captures the heartbeats of the athlete).
+These models are used by a number of ViewModels that produce different
+graphical interpretations (view models) of the data. For example, the
+second screen has a part that shows the elapsed time and the speed and
+another part that shows the force curve. What the MVVM approach has done
+is allow you to understand which part of the application does what and
+to create loose connections between the processing of data and
+information and the way they are presented to the users. One point worth
+noting is that the design shown in the figure is not the only one you
+can implement. This is one of the strengths of the MVVM approach; it
+allows you to devise ViewModels that fit your Models and Views instead
+of having to adjust your Views (and perhaps your Model) to the pattern,
+as is often the case with the other options in the MV* domain.
+</p>
+<p>
+In terms of the three-tier architecture, now the Model has been pushed
+deeper to the data layer, as it mostly deals with data (see Figure <a href="#A371064_1_En_1_Chapter.html#Fig9">1-9</a>). It still
+covers aspects of the business layer, as many times transformation of
+data is required at business level. The View resides in the presentation
+layer like before and the ViewModel is now charged with a wider range of
+activities and, therefore, occupies both the presentation and the
+business layers. The presentation side of the figure captures the fact
+that the ViewModel implements the logic and state of the View and the
+business layer corresponds to any logic that allows the manipulation of
+data in ways that serve the View’s logic.
+
+</p>
+
+<p>
+<img src="A371064_1_En_1_Fig9_HTML.jpg" alt="A371064_1_En_1_Fig9_HTML.jpg"/>
+</p>
+
+
+<p>Figure 1-9.</p>
+
+Relationship between the three-tier design and MVVM
+
+
+
+
+<p>
+Obviously, this is a generalized description of the relationship between
+the MVVM parts and the three-tier architecture. Different applications,
+needs, and requirements and different schools of thought in the MVVM
+universe may position the Model and the ViewModel closer to the business
+layer, as the discussion about the alternative designs of the Concept2
+case has shown.
+</p>
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+This chapter visited the most common design patterns and attempted to
+create a link to the three-tier architecture design of enterprise
+software. One of the key points is that MVVM is very flexible and
+developers can implement it following more than one designs. This
+flexibility is one of the strong points of the pattern. What follows is
+an implementation of such a design. The next chapter develops a sample
+application and the rest of the book shows you how to apply the MVVM
+paradigm.
+</p>
+
+
+<h2 class="Heading">References</h2>
+<p>
+da Silva, L.P., 2014. “Model-driven GUI generation and navigation for
+Android BIS apps.” Model-Driven
+Engineering and Software Development (MODELSWARD), 2014 2nd
+International Conference on IEEE, pp.400–407.
+</p>
+<p>
+Fowler, M., 2006a. “Passive View,” available at <a href="http://martinfowler.com/eaaDev/PassiveScreen.html"> <code>http://martinfowler.com/eaaDev/PassiveScreen.html</code>
+</a> [Accessed 29/05/2016].
+</p>
+<p>
+Fowler, M., 2006b. “MVP: Supervising Controller,” available at <a href="http://martinfowler.com/eaaDev/SupervisingPresenter.html"> <code>http://martinfowler.com/eaaDev/SupervisingPresenter.html</code>
+</a> [Access 29/05/2016].
+</p>
+<p>
+Greer, D., 2008. “The Art of Separation of Concerns,” available at <a href="http://aspiringcraftsman.com/2008/01/03/art-of-separation-of-concerns/"> <code>http://aspiringcraftsman.com/2008/01/03/art-of-separation-of-concerns/</code>
+</a> [Accessed 25/05/2016].
+</p>
+<p>
+Kay, A.C., 1993. “The Early History of Smalltalk,” ACM SIGPLAN Notices, [online] 28(3),
+pp.69–95. Available at <code>&lt;</code> <a href="https://en.wikipedia.org/wiki/Smalltalk">
+<code>https://en.wikipedia.org/wiki/Smalltalk</code>
+</a> <code>&gt;</code>.
+</p>
+<p>
+Krasner, G.E. and Pope, S.T., 1988. “A Cookbook for Using the
+Model-View-Controller User Interface Paradigm”. Journal of Object-Oriented
+Programming.
+</p>
+<p>
+Lilleaas, A., 2013. “Service Oriented Architectures (Hardcore Separation
+of Concerns)”, available at <a href="https://vimeo.com/68383348"> <code>https://vimeo.com/68383348</code>
+</a> [Accessed 27/05/2016].
+</p>
+<p>
+Syromiatnikov, A., 2014. A Journey
+Through the Land of Model-View-* Design Patterns.
+</p>
+<p>
+Timms, S., 2014. Mastering JavaScript
+Design Patterns. Packt Publishing Ltd.
+</p>
+<p>
+Vice, R. and Siddique, M.S., 2012. MVVM
+Survival Guide for Enterprise Architecture in Silverlight and
+WPF. Packt Publishing.
+</p>
+<p>
+Wikipedia, n.d. “Separation of Concerns”, available at <a href="https://en.wikipedia.org/wiki/Separation_of_concerns"> <code>https://en.wikipedia.org/wiki/Separation_of_concerns</code>
+</a> [Accessed 25/05/2016].
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">2. Setting Up the POSApp</h1>
+
+
+<!--End Abstract-->
+
+<p>
+As described in the introduction, in this book we will work on how to
+convert an application to follow the MVVM pattern. The example
+application is a POS client for purchasing clothes. The first version
+will use an approach that mixes the user interface and the model of the
+application (the business logic). This type of design is referred as
+monolithic and it is pretty much
+what you have when you deal with so-called legacy code, especially if your
+application was created in the 1980s and 1990s.
+</p>
+
+
+Note
+
+<p>
+You come across monolithic design in old applications (legacy) but you
+can also end up with such a structure if you follow tightly the
+development workflow in Rapid Application Development (RAD)
+environments, such as the IDE that comes with Delphi. RAD makes very
+easy to write code for an event generated by a GUI element and access
+data-aware components (non-GUI elements) in one line. This ease of
+coding creates a mindset of tight design between the model and the
+presentation of an application. In turn, this contradicts the philosophy
+of the presentation patterns. For more details about the pros and cons
+of RAD environments and the implied methodologies, see Begel (2007) and
+Gerber (2007).
+</p>
+
+<p>
+Let’s call this application <code>POSApp</code>. The
+requirements for <code>POSApp</code> are the
+following:
+
+</p>
+
+<ul>
+<li>
+The user can create an invoice for a sale.
+</li>
+<li>
+The user can choose customers by name and see their outstanding balances
+and discount rates (based on predefined rates per customer). There is
+also a “Retail Customer” for general (anonymous) sales.
+</li>
+<li>
+The user can add and remove items in the invoice for each sale and
+adjust the quantities.
+</li>
+<li>
+The user can apply the relevant discount rate.
+</li>
+<li>
+The user can see the total amount of sales.
+</li>
+</ul>
+
+
+<h2 class="Heading">POSApp Forms</h2>
+<p>
+<code>POSApp</code> has two
+screens. The main screen (see Figure <a href="#A371064_1_En_2_Chapter.html#Fig1">2-1</a>) shows the Total
+Sales and includes a button that allows users to issue an invoice.
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Fig1_HTML.jpg" alt="A371064_1_En_2_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-1.</p>
+
+The main screen of the POSApp
+
+
+
+
+<p>
+The second screen is more complicated and can be seen in Figure <a href="#A371064_1_En_2_Chapter.html#Fig2">2-2</a>. It includes a
+popup menu to allow the users to select a customer. They can then see
+the outstanding balance of the customer and the discount rate that he or
+she is entitled to enjoy.
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Fig2_HTML.jpg" alt="A371064_1_En_2_Fig2_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-2.</p>
+
+The invoice screen of POSApp
+
+
+
+
+<p>
+There is also a region in the form where the user selects the items to
+sell and sets the quantity. If users want to delete an item from the
+invoice, a popup is revealed when they right-click on the items list
+(see Figure <a href="#A371064_1_En_2_Chapter.html#Fig3">2-3</a>). The current
+balance is shown; users can print the invoice or cancel it.
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Fig3_HTML.jpg" alt="A371064_1_En_2_Fig3_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-3.</p>
+
+Right-click on an invoice item to reveal a popup menu
+
+
+
+
+<p>
+If you think that the screens are not the best in terms of user
+experience and interface design, you are right. The point of the
+application is not to present a nice, optimized user interface but to
+provide a workable application that will demonstrate the MVVM framework.
+</p>
+<p>
+Let’s start building <code>POSApp</code>.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Open Delphi IDE and create a new blank multi-device project (choose File
+➤ New ➤ Multi-Device Application ➤ Blank Application).
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Your project has only one form (<code>Unit1.pas</code>). Rename
+the form <code>MainForm</code> and change
+the caption to <code>POSApp</code>. Save the form
+and give it the name <code>MainScreenForm.pas</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the right-side bar, you can see the Project Manager. If you can’t see
+the Project Manager, use the View menu and select the Project Manager
+menu item.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Right-click on the <code>Project1.exe</code> label,
+then click Save and enter the name <code>POSApp</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Right-click on the <code>ProjectGroup1</code> label
+in the Project Manager and select Save Project Group. Save the project
+under the name <code>POSAppProjectGroup.</code>
+It is very likely that you’ll see a different number in the <code>ProjectGroup</code> label.
+This doesn’t affect the code here and you can continue with the next
+steps.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add three <code>TLabel</code> components and
+one <code>TButton</code> to
+the <code>MainForm.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Rename the components and edit their properties according to Figure
+<a href="#A371064_1_En_2_Chapter.html#Fig4">2-4</a>.
+
+
+
+<p>
+<img src="A371064_1_En_2_Fig4_HTML.jpg" alt="A371064_1_En_2_Fig4_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-4.</p>
+
+Components and their properties of the MainScreenForm
+
+
+
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add a second multi-device form to the project. An alternative way to do
+this instead of the process in Step 1 is to right-click on the <code>POSApp.exe</code> element in
+the Project Manager (see Figure <a href="#A371064_1_En_2_Chapter.html#Fig5">2-5</a>) and choose HD
+Form from the wizard.
+
+
+
+<p>
+<img src="A371064_1_En_2_Fig5_HTML.jpg" alt="A371064_1_En_2_Fig5_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-5.</p>
+
+The popup menu to add a form to the project
+
+
+
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Name the form <code>SalesInvoiceForm</code> and
+save it as <code>InvoiceForm.pas</code>. Then
+use Figure <a href="#A371064_1_En_2_Chapter.html#Fig6">2-6</a> to add
+components, rename them, and adjust their properties.
+
+
+
+<p>
+<img src="A371064_1_En_2_Fig6a_HTML.jpg" alt="A371064_1_En_2_Fig6a_HTML.jpg"/><img src="A371064_1_En_2_Fig6b_HTML.jpg" alt="A371064_1_En_2_Fig6b_HTML.jpg"/><img src="A371064_1_En_2_Fig6c_HTML.jpg" alt="A371064_1_En_2_Fig6c_HTML.jpg"/><img src="A371064_1_En_2_Fig6d_HTML.jpg" alt="A371064_1_En_2_Fig6d_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-6.</p>
+
+The Components of the InvoiceForm and their properties
+
+
+
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+At this stage, we have created the user interface for your application.
+Use the Project ➤ Options menu option and click Forms. Then, select the
+InvoiceForm from the left side list and use the relevant button to
+transfer it to the list on the right, as shown in Figure <a href="#A371064_1_En_2_Chapter.html#Fig7">2-7</a>. This will
+prevent the application from creating the <code>InvoiceForm</code>
+automatically. You can also remove the following code from <code>InvoiceForm.pas</code>. We
+will create the forms manually.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Fig7_HTML.jpg" alt="A371064_1_En_2_Fig7_HTML.jpg"/>
+</p>
+
+
+<p>Figure 2-7.</p>
+
+The form options for the POSApp project
+
+
+
+
+
+<p>
+<img src="A371064_1_En_2_Figa_HTML.gif" alt="A371064_1_En_2_Figa_HTML.gif"/>
+</p>
+
+<p>
+Switch to the <code>MainScreenForm.pas</code>
+unit. We will now add code to the <code>ButtonInvoice</code> in
+order to open the <code>InvoiceForm</code>. Select
+the <code>ButtonInvoice</code>, click
+on the <code>OnClick</code>
+event (or click on the button itself), and add the following code. You
+also need to make sure that you declare the <code>InvoiceForm</code> in the
+unit’s <code>uses</code>
+clause.
+</p>
+<p>
+
+</p>
+<pre>uses
+..., InvoiceForm;
+procedure TMainForm.ButtonInvoiceClick(Sender: TObject);
+var
+tmpInvoiceForm: TSalesInvoiceForm;
+begin
+tmpInvoiceForm:=TSalesInvoiceForm.Create(self);
+tmpInvoiceForm.ShowModal;
+end;</pre>
+<p>
+Compile and run the application. Click on the Issue Invoice button. You
+should now be able to see the invoice form.
+</p>
+
+
+<h2 class="Heading">Mixing Business and Presentation</h2>
+<p>
+In this section, we will develop the <code>POSApp</code> in such way
+that mixes business logic and presentation layers. We will follow the
+typical design that evolves when RAD tools are used and developers do
+not consider any design patterns (called monolithic design). Then, in
+the rest of the book, we will refactor this application to the MVVM
+pattern.
+</p>
+<p>
+We need the following entities (classes) for <code>POSApp</code>:
+
+</p>
+
+<ul>
+<li>
+<code>TCustomer</code>: A
+class that represents a customer and keeps track of the name of the
+customer, the current outstanding balance, the discount rate the
+customer is eligible for, and the ID of the customer.
+</li>
+<li>
+<code>TItem</code>: A class
+that holds an item to be sold. It has a field for the description of the
+item, its price, and ID number.
+</li>
+<li>
+<code>TInvoice</code>: A
+class that represents an invoice. It has an ID field and a sequence
+number (the invoice no.).
+</li>
+<li>
+<code>TInvoiceItem</code>:
+Each invoice includes items for a specific transaction. This class keeps
+the following data for each invoice item: ID (rank number), itemID,
+invoiceID (the invoice the item belongs to), the price per unit item,
+and the quantity of the item.
+</li>
+</ul>
+
+
+<h3 class="Heading">Declaration of Classes</h3>
+<p>
+To keep things organized in the code, we will keep all the declarations
+of the classes in one unit. Add a new unit to the project (you can use
+the Add New ➤ Unit option from the popup menu, as shown in Figure <a href="#A371064_1_En_2_Chapter.html#Fig5">2-5</a>) and save it as
+<code>Declarations.pas</code>.
+Then, add the following code to the unit.
+</p>
+<p>
+
+</p>
+<pre>unit Declarations;
+interface
+type
+TCustomer = class
+private
+fID: Integer;
+fName: string;
+fDiscountRate: Double;
+fBalance: Currency;
+public
+property ID: integer read fID write fID;
+property Name: string read fName write fName;
+property DiscountRate: double read fDiscountRate write fDiscountRate;
+property Balance: Currency read fBalance write fBalance;
+end;
+TItem = class
+private
+fID: Integer;
+fDescription: string;
+fPrice: Currency;
+public
+property ID: integer read fID write fID;
+property Description: string read fDescription write fDescription;
+property Price: Currency read fPrice write fPrice;
+end;
+TInvoice = class
+private
+fID: integer;
+fNumber: integer;
+fCustomerID: integer;
+public
+property ID: Integer read fID write fID;
+property Number: Integer read fNumber write fNumber;
+property CustomerID: Integer read fCustomerID write fCustomerID;
+end;
+TInvoiceItem = class
+private
+fID: integer;
+fInvoiceID: integer;
+fItemID: integer;
+fUnitPrice: Currency;
+fQuantity: integer;
+public
+property ID: integer read fID write fID;
+property InvoiceID: integer read fInvoiceID write fInvoiceID;
+property ItemID: integer read fItemID write fItemID;
+property UnitPrice: Currency read fUnitPrice write fUnitPrice;
+property Quantity: Integer read fQuantity write fQuantity;
+end;
+implementation
+end.</pre>
+
+
+<h3 class="Heading">The Database Unit</h3>
+<p>
+Create a new unit and save it as <code>Database.pas</code>. This
+unit represents the persistent medium of your application. In a
+real-life application, you are most likely to use local and/or remote
+databases but, in this case, we will use hard-coded data. We will
+generate customer records, balances, and discount rates manually in the
+<code>Create</code> event of
+the class.
+</p>
+<p>
+Now we will create a <code>TDatabase</code> class to
+simulate the “persistent” data. In the <code>interface</code> section of
+the <code>Database.pas</code> unit,
+add the following code:
+</p>
+<p>
+
+</p>
+<pre>uses Declarations, System.Generics.Collections;
+type
+TDatabase = class
+private
+fCustomers: TObjectList;
+fItems: TObjectList;
+public
+constructor Create;
+destructor Destroy; override;
+end;</pre>
+<p>
+The class we created does not offer a way to expose the private fields.
+At this stage, we will use the constructor to simulate the creation of
+records in a “persistent” medium, as described. Later in this chapter,
+we will develop the class further to provide access to the private
+fields according to our needs.
+</p>
+<p>
+The code in the <code>implementation</code>
+section for the constructor and deconstructor is as follows. As you can
+see, we create a set of customers and items to resemble data retrieved
+from dynamic storage.
+</p>
+<p>
+
+</p>
+<pre>{ TDatabase }
+constructor TDatabase.Create;
+var
+tmpCustomer: TCustomer;
+tmpItem: TItem;
+begin
+inherited;
+fCustomers:=TObjectList.Create;
+//Create mock customers
+tmpCustomer:=TCustomer.Create;
+tmpCustomer.ID:=1;
+tmpCustomer.Name:='John';
+tmpCustomer.DiscountRate:=12.50;
+tmpCustomer.Balance:=-Random(5000);
+fCustomers.Add(tmpCustomer);
+tmpCustomer:=TCustomer.Create;
+tmpCustomer.ID:=2;
+tmpCustomer.Name:='Alex';
+tmpCustomer.DiscountRate:=23.00;
+tmpCustomer.Balance:=-Random(2780);
+fCustomers.Add(tmpCustomer);
+tmpCustomer:=TCustomer.Create;
+tmpCustomer.ID:=3;
+tmpCustomer.Name:='Peter';
+tmpCustomer.DiscountRate:=0.0;
+tmpCustomer.Balance:=-Random(9000);
+fCustomers.Add(tmpCustomer);
+tmpCustomer:=TCustomer.Create;
+tmpCustomer.ID:=4;
+tmpCustomer.Name:='Retail Customer';
+tmpCustomer.DiscountRate:=0.0;
+tmpCustomer.Balance:=0.0;
+fCustomers.Add(tmpCustomer);
+fItems:=TObjectList.Create;
+//Create mock items to sell
+tmpItem:=TItem.Create;
+tmpItem.ID:=100;
+tmpItem.Description:='T-shirt';
+tmpItem.Price:=13.55;
+fItems.Add(tmpItem);
+tmpItem:=TItem.Create;
+tmpItem.ID:=200;
+tmpItem.Description:='Trousers';
+tmpItem.Price:=23.45;
+fItems.Add(tmpItem);
+tmpItem:=TItem.Create;
+tmpItem.ID:=300;
+tmpItem.Description:='Coat';
+tmpItem.Price:=64.00;
+fItems.Add(tmpItem);
+tmpItem:=TItem.Create;
+tmpItem.ID:=400;
+tmpItem.Description:='Shirt';
+tmpItem.Price:=28.00;
+fItems.Add(tmpItem);
+end;
+destructor TDatabase.Destroy;
+begin
+fCustomers.Free;
+fItems.Free;
+inherited;
+end;</pre>
+
+
+<h3 class="Heading">Total Sales</h3>
+<p>
+The main screen of <code>POSApp</code> has a field
+that shows the total sales figure. If we want to implement this, we need
+to have a way to store the sales that we generate every time we issue an
+invoice. As before, in real-life applications, this figure is typically
+stored in a database or calculated on-the-fly by accessing a database.
+Here, I use a normal text file to keep track of the invoice amounts.
+This is, admittedly, a naïve and poor approach, but it will serve our
+purposes. Delphi provides a very handy way to meet our needs, by
+providing the <code>TIniFile</code> class.
+</p>
+
+
+Note
+
+<p>
+If you are not familiar with the <code>TIniFile</code> class in
+Delphi, check out this resource (DocWiki, 2016a).
+</p>
+
+<p>
+In the <code>TDatabase</code> class, add
+one private field to hold the path and the filename of the file and two
+procedures to retrieve (<code>GetTotalSales</code>) the
+total amount and save (<code>SaveCurrentSales</code>)
+each invoice’s sales amount. You also need to update the constructor and
+the <code>uses</code> clause
+in the <code>implementation</code>
+section.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Figc_HTML.gif" alt="A371064_1_En_2_Figc_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_2_Figb_HTML.gif" alt="A371064_1_En_2_Figb_HTML.gif"/>
+</p>
+
+
+
+Note
+
+<p>
+When I present code, I attempt to use good programming practices
+whenever the scope justifies the complexity. In the previous code, I
+used the <code>try...finally</code> block
+to make sure the INI object is properly managed even if an exception is
+thrown. You can learn more about how to manage exceptions in this link
+(DocWiki, 2016b).
+</p>
+
+<p>
+We initialize the value of <code>fFullFileName</code> to
+point to the folder of the executable file. If your target is set to
+Win32 and the build configuration is set to Debug, the <code>POSApp.data</code> file will
+be created in:
+</p>
+<p>
+
+</p>
+<pre>{the path you store the project files}\Win32\Debug</pre>
+<p>
+<code>GetTotalSales</code>
+opens the INI file and loads the Total Sales value from the Sales
+section of the file. <code>SaveCurrentSales</code>
+takes the amount of the current invoice and adds it to the saved sales
+figure.
+</p>
+
+
+
+<h2 class="Heading">The Main Form</h2>
+<p>
+The last thing we need to implement is a way for the main screen to
+update the total amount of sales. Return to the <code>MainScreenForm</code> unit
+and create a private procedure entitled <code>UpdateTotalSales</code>.
+</p>
+<p>
+
+</p>
+<pre>uses
+..., Database;
+type
+TMainForm = class(TForm)
+...
+procedure FormCreate(Sender: TObject);
+procedure FormDestroy(Sender: TObject);
+private
+procedure UpdateTotalSales;
+public
+{ Public declarations }
+end;</pre>
+<p>
+Enter the following code in the <code>OnCreate</code> event and,
+then, develop <code>UpdateTotalSales</code>
+(click anywhere in the class declaration and press Ctrl+Shift+C. Delphi
+will automatically create the skeleton of the procedure).
+</p>
+<p>
+
+</p>
+<pre>procedure TMainForm.FormCreate(Sender: TObject);
+begin
+UpdateTotalSales;
+end;
+procedure TMainForm.UpdateTotalSales;
+var
+tmpSales: Currency;
+tmpDatabase: TDatabase;
+begin
+tmpSales:=0.00;
+tmpDatabase:=TDatabase.Create;
+try
+tmpSales:=tmpDatabase.GetTotalSales;
+finally
+tmpDatabase.Free;
+end;
+LabelTotalSalesFigure.Text:=Format('%10.2f',[tmpSales]);
+end;</pre>
+<p>
+<code>POSApp</code> updates
+the total sales label when the form is created. You’ll also want this to
+happen when you complete an invoice in the <code>InvoiceForm</code> screen.
+You do this by adding a call to <code>UpdateTotalSales</code> in
+the <code>OnClick</code>
+event of the <code>ButtonInvoice</code>.
+</p>
+<p>
+
+</p>
+<pre>procedure TMainForm.ButtonInvoiceClick(Sender: TObject);
+var
+...
+begin
+...
+UpdateTotalSales;
+end;</pre>
+
+
+<h2 class="Heading">The Sales Invoice Form</h2>
+<p>
+Let’s move to the <code>InvoiceForm</code> unit.
+Open the form and go to the <code>Code</code> panel. In order
+to implement the invoice functionality, we need a number of variables to
+keep track of the invoice. The following fields are introduced in the
+<code>private</code> section
+of the <code>TSalesInvoiceForm</code>.
+You also need to update the <code>uses</code> part of the
+unit.
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Figd_HTML.gif" alt="A371064_1_En_2_Figd_HTML.gif"/>
+</p>
+
+<p>
+We need to initialize the classes and free them when the form closes.
+Add the following code to the <code>OnCreate</code> and <code>OnDestroy</code> events of
+the form.
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Fige_HTML.gif" alt="A371064_1_En_2_Fige_HTML.gif"/>
+</p>
+
+<p>
+An inspection of the <code>InvoiceForm</code> shows
+that there is a workflow that defines which fields the user can access
+and when. For example, there is no point to add items to an invoice
+before the user selects a customer (even a generic anonymous retail
+customer) or to apply a discount. This means that we need an initial
+setup of the properties of the components. Once the form is created, we
+can set up the interface. Add the following procedure to the <code>private</code> section of
+the form and complete the code.
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Figf_HTML.gif" alt="A371064_1_En_2_Figf_HTML.gif"/>
+</p>
+
+<p>
+First, we set up the labels, clear the popup boxes, and disable the
+group boxes. Then we load the customer list (<code>GetCustomerList</code>) and
+the items (<code>GetItems</code>) from the
+database and update the relevant popup boxes.
+</p>
+
+<h3 class="Heading">Retrieving Data</h3>
+<p>
+Switch back to the <code>Database</code> unit and add
+the following functions to the <code>TDatabase</code> class. Now,
+we will add methods to expose the <code>private</code> fields we
+declared earlier.
+</p>
+<p>
+
+</p>
+<pre>interface
+...
+type
+TDatabase = class
+private
+...
+public
+...
+function GetCustomerList: TObjectList;
+function GetItems: TObjectList;
+...
+end;
+implementation
+...
+function TDatabase.GetCustomerList: TObjectList;
+begin
+result:=fCustomers;
+end;
+function TDatabase.GeTItems: TObjectList;
+begin
+result:=fItems;
+end;</pre>
+<p>
+These functions simply return the lists from the <code>TDatabase</code> class. Back
+to <code>InvoiceForm</code>,
+the <code>SetupGUI</code>
+procedure cleans the edit field and the string grid and makes the
+animated progress indicator and the label at the bottom invisible. If
+you execute <code>POSApp</code> and open an
+invoice, you should be able to select a customer from the popup box.
+</p>
+<p>
+The last thing that is left to do in the Customer Detail group box is to
+update the Discount Rate and the Outstanding Balance fields that appear
+when the user selects a customer name in the popup box. In the <code>Database</code> unit, the
+customer list is stored as an object list of <code>TCustomer</code> classes.
+When the user makes a selection in the popup box for the customers, we
+only have the name of the customer. Therefore, we need a way to get the
+<code>TCustomer</code> class
+from the name. Go back to the <code>Database</code> unit and add
+the following function.
+</p>
+<p>
+
+</p>
+<pre>interface
+...
+type
+TDatabase = class
+private
+...
+public
+...
+function GetCustomerFromName(const nameStr: string): TCustomer;
+...
+end;
+implementation
+function TDatabase.GetCustomerFromName(const nameStr: string): TCustomer;
+var
+tmpCustomer: TCustomer;
+begin
+if not Assigned(fCustomers) then Exit;
+result:=nil;
+for tmpCustomer in fCustomers do
+begin
+if tmpCustomer.Name=nameStr then
+begin
+result:=tmpCustomer;
+exit;
+end;
+end;
+end;</pre>
+<p>
+Now we have a way to retrieve the <code>TCustomer</code> class from
+the customer name. Switch to the <code>InvoiceForm</code> unit,
+click on the <code>OnChange</code> event of the
+<code>PopupBoxCustomer</code>
+component, and add the following code:
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Figg_HTML.gif" alt="A371064_1_En_2_Figg_HTML.gif"/>
+</p>
+
+<p>
+The code is straightforward; after retrieving the appropriate <code>TCustomer</code> class, it
+updates the user interface accordingly and enables the relevant parts.
+The code also cleans the string grid when the customer popup menu
+changes.
+</p>
+<p>
+Similar to the need we had earlier to retrieve the customer class from
+the name, we need to be able to get the item’s class from its
+description. In the <code>Database</code> unit, add
+the following method.
+</p>
+<p>
+
+</p>
+<pre>type
+TDatabase = class
+private
+...
+public
+...
+function GetItemFromDescription(const desc: string): TItem;
+...
+end;
+...
+implementation
+...
+function TDatabase.GetItemFromDescription(const desc: string): TItem;
+var
+tmpItem: TItem;
+begin
+result:=nil;
+if not Assigned(fItems) then Exit;
+for tmpItem in fItems do
+begin
+if tmpItem.Description=desc then
+begin
+result:=tmpItem;
+exit;
+end;
+end;
+end;</pre>
+
+
+<h3 class="Heading">Updating the Form</h3>
+<p>
+The <code>PopupBoxItems</code> menu is
+enabled when the user selects a customer. We will add the code to update
+the list with the selected item and the quantity. Click on the Add Item
+button and add the following code.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Figi_HTML.gif" alt="A371064_1_En_2_Figi_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_2_Figh_HTML.gif" alt="A371064_1_En_2_Figh_HTML.gif"/>
+</p>
+
+<p>
+The method applies a number of validation checks and adds the new
+invoice item to the <code>fCurrentInvoiceItems</code>
+list. We update the user interface (the string grid and the label with
+the total invoice amount) using the two procedures at the end of the
+previous method. You can develop the two procedures with the following
+code.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Figk_HTML.gif" alt="A371064_1_En_2_Figk_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_2_Figj_HTML.gif" alt="A371064_1_En_2_Figj_HTML.gif"/>
+</p>
+
+<p>
+We need to add the code for the <code>GetItemFromID</code>
+procedure (<code>Database</code> unit), which
+appears in <code>UpdateInvoiceGrid</code>, as
+indicated previously.
+</p>
+<p>
+
+</p>
+<pre>type
+TDatabase = class
+private
+...
+public
+...
+function GetItemFromID(const id: Integer): TItem;
+...
+end;
+...
+implementation
+...
+function TDatabase.GetItemFromID(const id: Integer): TItem;
+var
+tmpItem: TItem;
+begin
+result:=nil;
+if not Assigned(fItems) then Exit;
+for tmpItem in fItems do
+begin
+if tmpItem.ID=id then
+begin
+result:=tmpItem;
+exit;
+end;
+end;
+end;</pre>
+<p>
+Run the application. You should be able to add items in the invoice and
+then view the updated invoice amount.
+</p>
+<p>
+There are a few things left. In the <code>InvoiceForm</code>, select
+the <code>PopupMenuItems</code> popup
+menu component, open the Items Editor, and open a <code>TMenuItem</code> labeled
+Delete Entry. Select the menu item you created and implement the <code>OnClick</code> event.
+</p>
+<p>
+
+</p>
+<pre>interface
+...
+type
+TSalesInvoiceForm = class(TForm)
+...
+procedure MenuItemDeleteItemClick(Sender: TObject);
+private
+...
+public
+{ Public declarations }
+end;
+...
+implementation
+...
+procedure TSalesInvoiceForm.MenuItemDeleteItemClick(Sender: TObject);
+var
+tmpInvoiceItem: TInvoiceItem;
+begin
+if (StringGridItems.Selected&gt;=0) and
+(StringGridItems.Selected&lt;=StringGridItems.RowCount-1) then
+begin
+for tmpInvoiceItem in fCurrentInvoiceItems do
+if tmpInvoiceItem.ID=
+StringGridItems.Cells[4,StringGridItems.Selected].ToInteger then
+begin
+fCurrentInvoiceItems.RemoveItem(tmpInvoiceItem, TDirection.FromBeginning);
+break;
+end;
+end;
+UpdateInvoiceGrid;
+UpdateBalance;
+end;</pre>
+<p>
+Select the <code>CheckBoxDiscount</code>
+check box and write the <code>OnChange</code> event to
+update the discounted amount, as you have already considered the
+discount in <code>UpdateBalance</code>.
+</p>
+<p>
+
+</p>
+<pre>interface
+...
+type
+TSalesInvoiceForm = class(TForm)
+...
+procedure CheckBoxDiscountChange(Sender: TObject);
+private
+...
+public
+{ Public declarations }
+end;
+...
+implementation
+...
+procedure TSalesInvoiceForm.CheckBoxDiscountChange(Sender: TObject);
+begin
+UpdateBalance;
+end;</pre>
+<p>
+When the user is ready to issue an invoice, they select the Print
+Invoice button. If they want to cancel it, they simply select Cancel.
+The code behind the <code>OnClick</code> events of the
+two buttons looks like this:
+
+</p>
+
+<p>
+<img src="A371064_1_En_2_Figl_HTML.gif" alt="A371064_1_En_2_Figl_HTML.gif"/>
+</p>
+
+<p>
+The Cancel button simply closes the form and the Print Invoice button
+shows a message and stores the invoice amount to our “database”.
+</p>
+<p>
+At this point, we have completed the <code>POSApp</code>. As you see,
+this implementation provides the code that accesses our database and
+performs calculations (the business logic) next to the code that updates
+the user interface (the presentation). If you want to replace the form
+with another one, you need to spend a lot of time and effort developing
+all the procedures of the new form. In fact, it does not have to be a
+completely new form. You can face the same difficulty if you replace
+components in the form.
+</p>
+<p>
+For example, in the <code>SalesInvoiceForm</code>
+unit, we run a few calculations in several places and update the GUI
+elements accordingly. If, at some point, we want to show the discount
+rate in a pie chart or add a track bar to allow users to define the
+quantities to the invoice items, we would need to visit all those places
+in the form and amend the code that retrieves or shows this information.
+These kinds of complications, which are prone to errors and bugs, are
+minimized and even avoided with the MVVM approach.
+</p>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+In this chapter, we created the <code>POSApp</code> application
+with code that mixes business logic, presentation, and view states. In
+other words, at this stage, <code>POSApp</code> is a tightly
+coupled application.
+</p>
+<p>
+By the end of this book, we will have a version of the application that
+allows us to replace the view or the graphical elements with minimal
+effort. In the next chapter, we will visit the foundations of a MVVM
+architecture in terms of coding and we develop a methodology that allows
+us to convert <code>POSApp</code> to an MVVM
+application.
+</p>
+
+
+<h2 class="Heading">References</h2>
+<p>
+Begel, A. and Nagappan, N., 2007. “Usage and Perceptions of Agile
+Software Development in an Industrial Context: An Exploratory Study,”
+First International Symposium on
+Empirical Software Engineering and Measurement (ESEM 2007),
+pp.255–264.
+</p>
+<p>
+DocWiki, E., 2016a. “Using TIniFile and TMemIniFile,” available at <a href="http://docwiki.embarcadero.com/RADStudio/Seattle/en/Using_TIniFile_and_TMemIniFile"> <code>http://docwiki.embarcadero.com/RADStudio/Seattle/en/Using_TIniFile_and_TMemIniFile</code>
+</a> [Accessed 17/03/2016].
+</p>
+<p>
+DocWiki, E., 2016b. “Writing Exception Handlers,” available at <a href="http://docwiki.embarcadero.com/RADStudio/Seattle/en/Writing_Exception_Handlers"> <code>http://docwiki.embarcadero.com/RADStudio/Seattle/en/Writing_Exception_Handlers</code>
+</a> [Accessed 17/03/2016].
+</p>
+<p>
+Gerber, A., Van Der Merwe, A., and Alberts, R., 2007. “Practical
+Implications of Rapid Development Methodologies”.
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">3. MVVM as Design Philosophy</h1>
+
+
+<!--End Abstract-->
+
+<p>
+In the previous chapter, we developed the <code>POSApp</code> using an
+all-in-one approach. We will start converting the application to MVVM by
+looking at the view and considering which functions should stay with it
+and which functionality will be delivered by the ViewModel and the
+Model. I start exploring the MVVM pattern from the View, but this is not
+necessary; you can begin your design from the Model or the ViewModel.
+Here, we will use the View as a starting point, as it is easier to
+demonstrate a way of approaching the design of an application in the
+MVVM domain.
+</p>
+
+
+Note
+
+<p>
+The more familiar you become with the MVVM pattern, the easier it
+becomes to work out the ViewModel first. ViewModels work as a bridge
+between the Model and the View and allow different teams in bigger
+projects to work separately and in parallel without losing focus. For
+example, you may have a group of developers working on the models and
+the ViewModels of your application and a designer crafting the user
+interface and experience without the need for the latter to wait until
+your developers complete an important part of the application.
+</p>
+
+
+<h2 class="Heading">The View of the MainScreen</h2>
+<p>
+The main screen of <code>POSApp</code> is pretty
+simple. It has a number of static labels, a button that opens the
+invoice form, and one label that shows the updated sales figure. The
+most obvious element that deserves its place in a ViewModel or in a
+Model is the total sales figure. We map the visualization of the total
+sales figure to a property in the ViewModel, which in turn receives its
+value from the Model itself via a function. Figure <a href="#A371064_1_En_3_Chapter.html#Fig1">3-1</a> shows this
+relationship. The aim is to create a view that is as thin as possible and empty from
+elements that define the view
+logic and view state. In
+this sense, we treat the static labels’ text and the button’s text as
+parameterized (for example, in an application that requires
+translations) and we map them to separate fields and properties.
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Fig1_HTML.jpg" alt="A371064_1_En_3_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-1.</p>
+
+Main screen in an MVVM approach
+
+
+
+
+<p>
+Follow the next steps:
+
+</p>
+
+<ol>
+<li>
+
+
+
+Create a new folder to store the new version of <code>POSApp</code>. Call it <code>POSAppMVVM</code>. Within
+this folder, create three new folders called <code>Models</code>, <code>ViewModels</code>, and <code>Views</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Create a new multi-device application (Blank application) in Delphi,
+save the new unit as <code>Views.MainForm</code> in the
+<code>Views</code> folder,
+save the project as <code>POSAppMVVM</code> in the
+<code>POSAppMVVM</code>
+folder, and then save the project group in the <code>POSAppMVVM</code> folder as
+<code>POSAppMVVMProjectGroup</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Go to the Design tab of the <code>MainForm</code> and add the
+components of the form as you did in the previous chapter (refer back to
+Figure <a href="#A371064_1_En_2_Chapter.html#Fig4">2-4</a>). This time, use dummy text for
+the labels (we will retrieve the actual values from the ViewModel).
+
+
+
+
+ 
+</li>
+</ol>
+
+
+
+Tip
+
+<p>
+In the book’s code, you will find the files (<code>View.ModelForm.fmx</code>
+and <code>View.ModelForm.pas</code>)
+of an empty version of the <code>MainForm</code> for your
+convenience. They are located in the <code>Thin Forms</code> folder.
+You can import them in an empty project (using the menu in Figure <a href="#A371064_1_En_2_Chapter.html#Fig5">2-5</a> and the Add option) instead of
+creating the components from scratch.
+</p>
+
+<p>
+The Designer of the form and the Project Manager of your IDE environment
+should look very similar to Figure <a href="#A371064_1_En_3_Chapter.html#Fig2">3-2</a>. Note that the
+form file in the right sidebar is located in the <code>Views</code> folder. This
+will help us keep the files organized while we are developing the
+project.
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Fig2_HTML.jpg" alt="A371064_1_En_3_Fig2_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-2.</p>
+
+The IDE main window
+
+
+
+
+
+
+<h2 class="Heading">The Model of the MainScreen</h2>
+<p>
+The model of the MainForm provides two functions, as discussed (see
+Figure <a href="#A371064_1_En_3_Chapter.html#Fig1">3-1</a>). Remember that
+the model is now responsible for accessing any data sources and
+performing all the required manipulations to supply data to the
+ViewModel.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Create a new unit and save it as <code>Model.Main.pas</code> in the
+<code>Models</code> folder.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+You need the <code>Declarations.pas</code> and
+<code>Database.pas</code>
+units from the first version of <code>POSApp</code>. Copy the
+original files and paste them into the <code>Models</code> folder. Then,
+you can add the units to the project. For consistency, you can rename
+the files to <code>Model.Declarations</code>
+and <code>Model.Database</code>, but
+this is not necessary. If you decide to rename the files, you need to
+change the unit declarations too.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Create a new unit and save it as <code>Model.Main.pas</code>.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+According to the plan, we need to be able to retrieve the labels of the
+components. We could create separate functions for each one, but we will
+follow a simpler apprach instead. We will create a record and populate
+it with the desired values. We also need to retrieve the updated total
+sales figures, a job that was initially done in the <code>MainForm</code>.
+</p>
+<p>
+Load the <code>Model.Declarations</code>
+unit and declare the following record. Title field keeps the caption of
+the <code>LabelTitle</code>
+component; <code>IssueButtonCaption</code>
+refers to the text of <code>ButtonInvoice</code>; and
+<code>TotalSalesText</code>
+is for the <code>LabelTotalSales</code>
+element.
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Figa_HTML.gif" alt="A371064_1_En_3_Figa_HTML.gif"/>
+</p>
+
+<p>
+Switch to the <code>Model.Main</code> unit and
+add the following code. You have to declare the <code>Model.Declarations, Model.Database</code>, and <code>System.SysUtils</code> units
+in the <code>uses</code>
+clauses.
+</p>
+<p>
+You can now add the <code>GetTotalSales</code>, which
+is the last function of this unit. This is a simple reference to the
+appropriate function in the <code>Model.Database</code> unit.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Figc_HTML.gif" alt="A371064_1_En_3_Figc_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_3_Figb_HTML.gif" alt="A371064_1_En_3_Figb_HTML.gif"/>
+</p>
+
+
+
+<h2 class="Heading">The ViewModel of the MainScreen</h2>
+<p>
+As mentioned in Chapter <a href="#A371064_1_En_1_Chapter.html">1</a>, the ViewModel has direct access
+to the Model. Create a new unit and save it as <code>ViewModel.Main.pas</code> in
+the <code>ViewModels</code>
+folder. We will build the code that receives data from the model and
+transforms it to information that makes sense to the view (view
+logic/view state).
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Fige_HTML.gif" alt="A371064_1_En_3_Fige_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_3_Figd_HTML.gif" alt="A371064_1_En_3_Figd_HTML.gif"/>
+</p>
+
+<p>
+We can move forward by linking the View to the ViewModel. Open the <code>View.MainForm</code> form
+and include the following piece of code.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Figg_HTML.gif" alt="A371064_1_En_3_Figg_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_3_Figf_HTML.gif" alt="A371064_1_En_3_Figf_HTML.gif"/>
+</p>
+
+<p>
+I have created two methods (<code>UpdateLabels</code> and
+<code>UpdateTotalSalesFigure</code>)
+to refresh the graphical elements. Although I could include the code in
+the <code>SetViewModel</code>
+directly, keeping the code separate serves several practical reasons,
+which will become apparent later in the next chapter.
+</p>
+
+
+<h2 class="Heading">Creating the Classes</h2>
+<p>
+If you compile and execute the project, you will only see the main form
+with the “dummy” labels. This is because we have not yet created the
+classes for the ViewModel and the Model. As mentioned in the first
+chapter, there are different approaches to this regarding which part of
+the MVVM structure should be created first. In this case, I will create
+the ViewModel and the Model after the creation of the View for
+simplicity as we are, already, in the <code>MainForm</code>. When we
+create the <code>InvoiceForm</code>, we will
+follow the other approach for demonstration purposes.
+</p>
+<p>
+In <code>MainForm</code>,
+write this code in the <code>OnCreate</code> and <code>OnDestroy</code> events of
+the form.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Figi_HTML.gif" alt="A371064_1_En_3_Figi_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_3_Figh_HTML.gif" alt="A371064_1_En_3_Figh_HTML.gif"/>
+</p>
+
+
+
+<h2 class="Heading">How the Code Works</h2>
+<p>
+When the <code>MainForm</code> is created,
+the <code>OnCreate</code>
+event creates a new instance of <code>TMainModel</code>. Then, it
+creates a new ViewModel class (<code>fViewModel</code>) and
+assigns the Model to the ViewModel. Finally, the ViewModel is attached
+to the View and this completes the chain of M-VM-V (see Figure <a href="#A371064_1_En_3_Chapter.html#Fig3">3-3</a>). One point you
+may notice in the code is that the <code>mainModel</code> variable is
+local to the <code>FormCreate</code> procedure
+and it survives even though the procedure ends. This is because we link
+<code>mainModel</code> to a
+variable that exists for the whole life of <code>MainForm</code> (<code>fViewModel</code>).
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Fig3_HTML.jpg" alt="A371064_1_En_3_Fig3_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-3.</p>
+
+Order of creation of classes in POSApp
+
+
+
+
+
+
+<h2 class="Heading">Creating the ViewModel and the Model Outside the
+Main Form</h2>
+<p>
+As you notice, we do all the job of creating the ViewModel and Model
+classes within the form. This receives some criticism from a number of
+MVVM fans on the basis that having all the elements in the View doesn't
+follow the MVVM principles and keeps the parts together in such way that
+testing becomes difficult. My view is that you observe this situation
+only when you set up the main form of the application. In regard to the
+argument about the separation of the elements, we have only created the
+classes in a procedure of the form and the form doesn't directly
+interact with the ViewModel or the Model and the communication follows
+the MVVM logic. Despite this, I will show you how to approach the
+creation of the ViewModel and the Model from outside the View.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Save <code>POSAppMVVMProjectGroup</code>
+and all its files in a different folder under a different name. The code
+that comes with the book uses the name <code>POSAppMVVMMainForm</code>
+for the folder and the project group.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Open <code>View.MainForm</code> and
+delete the <code>FormCreate</code> procedure.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Execute <code>POSApp</code>.
+You should see the main screen with the “dummy” labels and caption.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+We are going to create the ViewModel and the Model classes before we
+create the main form.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Go to the Project ➤ Options ➤ Forms menu and move the <code>MainForm</code> from the
+Auto-Create Forms list to the Available Forms, as you did in the
+previous chapter (review Figure <a href="#A371064_1_En_2_Chapter.html#Fig7">2-7</a>).
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Select <code>POSAppMVVM.exe</code> or
+<code>POSAppMVVMMainForm.exe</code>
+if you are using the code from the book in the Project Manager panel.
+Open the source of the <code>.exe</code> file (choose
+View Source from the menu shown in Figure <a href="#A371064_1_En_2_Chapter.html#Fig5">2-5</a>) or press Ctrl+V.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Enter the following lines of code:
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Figj_HTML.gif" alt="A371064_1_En_3_Figj_HTML.gif"/>
+</p>
+
+<p>
+In a graphical presentation, the order of creation of the classes and
+the form is shown in Figure <a href="#A371064_1_En_3_Chapter.html#Fig4">3-4</a>. The <code>MainForm</code> unit is very
+simple in this case and only holds the code to update the total figures
+label.
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Fig4_HTML.jpg" alt="A371064_1_En_3_Fig4_HTML.jpg"/>
+</p>
+
+
+<p>Figure 3-4.</p>
+
+Order of creation of classes outside the MainForm
+
+
+
+
+
+
+<h2 class="Heading">Notes About the Code</h2>
+<p>
+There are a few points to notice in the code we developed to implement
+the MVVM pattern for the <code>MainForm</code>.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Both <code>Model.Main</code>
+and <code>View.MainForm</code> are
+very light in the implementation.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+<code>ViewModel.Main</code>
+is responsible for the way data is presented to the view. The <code>GetLabelsText</code>
+function deals with default values and the <code>GetTotalSalesValue</code>
+function formats the sales figure as retrieved from the model.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+You may wonder why I get into the trouble to the trouble to retrieve the
+labels from the model instead of setting the captions directly in the
+form. Although it may look a small thing in this application, it is a
+great opportunity to challenge the way we see forms. Consider, for
+example, how you would change the design if you were asked to provide
+the ability to change the interface language at runtime. With this
+design, you would simply go to the model unit and add a few lines to the
+<code>GetMainFormLabelsText</code>
+function in order to get the translated text.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Following the previous point, the View now is totally detached from the
+text of the visual elements. This means that you can send the form files
+to an UI designer (with the lines for the class creation and retrieval
+of data commented) who is familiar with Delphi and they will do all the
+visual work for you. They can even rearrange the components as they feel
+best for the workflow. When you receive it back, what you have to do is
+uncomment all the lines in the code.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+This example exposed the Model and ViewModel in the relevant classes by
+defining properties. I could, equally, use the <code>SetModel</code> (in <code>ViewModel.Main</code>) and
+the <code>SetViewModel</code> (in
+<code>View.MainForm</code>)
+to get the same result (both methods should be declared as <code>public</code> in that case).
+Properties allow the creation of fluent interfaces where you can
+directly write
+
+
+<code>mainViewModel.Model:=mainModel;</code>
+
+
+instead of calling the procedure
+
+
+<code>mainViewMode.SetModel(mainModel);</code>
+
+
+Other than this, there are no real benefits, so you can consider it a
+matter of personal preference.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+What we achieve by declaring <code>TMainViewModel</code> and
+setting the View model and the Model to the form and the View model
+respectively is a high degree of isolation and, therefore, of
+reusability of the View model and the form classes. This is an example
+of what is called dependency
+injection. It allows programmers to modify at runtime any
+variables (dependencies) the classes require. For example, if you have
+the need, you can change the View Model of the main form without closing
+it or restarting the application.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+If we wanted to control the color of the label in the main form, we
+would have to create a new field in the ViewModel and <code>GetTotalSalesValue</code>
+would set the value. The Model and the View would be ignorant of how we
+determined the color of the label separating, in this way, the view logic and the view state from the view.
+
+
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">How We Converted MainScreen</h2>
+<p>
+At this stage, we converted the <code>MainScreen</code> to follow
+the Model-ViewModel-View paradigm. Figure <a href="#A371064_1_En_3_Chapter.html#Fig5">3-5</a> explains the
+steps we followed.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_3_Fig5_HTML.gif" alt="A371064_1_En_3_Fig5_HTML.gif"/>
+</p>
+
+
+<p>Figure 3-5.</p>
+
+Code conversion to MVVM
+
+
+
+
+
+<ol>
+<li>
+
+
+
+We started with the <code>MainScreen</code> form
+(view). We recognized the visual elements and decided that we can not
+keep any code in the form that determines the content of the visual
+elements. Instead, the only code we host in the View just passes any
+values to the appropriate visual element (controls). Therefore, we
+needed to remove the part of the <code>UpdateTotalSales</code>
+method that decides on the view
+state and view logic.
+Initializing values is a view
+state and formatting values is view logic
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+The action in the first step implies that we need a “place” to format
+and initialize total sales. The obvious location for these activities is
+in the ViewModel. The ViewModel determines how the view state and view logic are implemented. Therefore,
+the ViewModel formats the <code>TotalSalesValue</code> and
+gives access to the view. We moved the code from the original <code>UpdateTotalSales</code> to
+the ViewModel under the method called <code>TotalSalesValue</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+What is left is the initialization and, subsequently, the updating of
+the values that are being passed to the view. This is the job of the
+Model. New, separate methods (<code>GetLabelsText</code> and
+<code>GetTotalSales</code>)
+appear in the Model.
+
+
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+In this chapter, we converted the first of the forms of the application
+in such way that follows the MVVM principles. Figure <a href="#A371064_1_En_3_Chapter.html#Fig5">3-5</a>, along with the
+descriptions, epitomize the steps we followed to achieve this
+conversion. You can see them as the first part of a methodology that
+allows us to work on monolithic applications. Before we move to the
+second form of <code>POSApp</code>, we need to
+develop some tools in order to establish bi-directional access to the
+elements of MVVM. The next chapter deals with these tools.
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">4. Two-Way Communication</h1>
+
+
+<!--End Abstract-->
+
+<p>
+Take a moment to revisit the code developed for <code>POSApp</code> so far. In
+particular, try to identify the way that communication is being
+delivered among the View, the ViewModel, and the Model. Then consider
+Figure <a href="#A371064_1_En_3_Chapter.html#Fig4">3-4</a> and the way the initial labels
+captions are retrieved. Based on this figure and the description of the
+layout of the MVVM model as presented in Chapter <a href="#A371064_1_En_1_Chapter.html">1</a>, we may notice that each one of
+the components communicate with the next in the layout in an one-way
+arrangement, as awareness of each element is limited. The View is aware
+of the ViewModel, but the ViewModel doesn’t know anything about the
+View. Likewise, the ViewModel is aware of the Model, but not vice versa.
+This design has served us well in <code>POSApp</code> up to this
+point, as we simply wanted to get the values of the labels.
+</p>
+<p>
+However, if we go back and run the version of <code>POSApp</code> developed in
+Chapter <a href="#A371064_1_En_2_Chapter.html">2</a>, we will notice that the Total
+Sales figure in the <code>MainScreen</code> is updated
+every time a new invoice is successfully issued. This implies that there
+is the need for a communication channel that ends up to the View in
+addition to the one already in place, which originates from the View and
+is described by the MVVM model (see Figure <a href="#A371064_1_En_4_Chapter.html#Fig1">4-1</a>). In this case,
+how do we solve this two-way communication requirement?
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Fig1_HTML.jpg" alt="A371064_1_En_4_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 4-1.</p>
+
+Two-way communication requirement
+
+
+
+
+
+<h2 class="Heading">The Provider-Subscriber (ProSu) Framework</h2>
+<p>
+There are many acceptable approaches to address this new challenge. We
+could create a variable or even a property in the view of the <code>InvoiceForm</code> and
+directly link it to the label that represents the Total Sales figure in
+the <code>MainScreenForm</code> (<code>LabelTotalSalesFigure</code>).
+Then, before the <code>InvoiceForm</code> closes,
+it would update the <code>LabelTotalSalesFigure</code>
+with the new value. Although this is a common approach, we will opt out
+here, because that would create a tight linkage between two elements,
+leaving us with strong dependencies. Instead, we will turn to patterns
+that implement looser coupling among a different (and unknown) number of
+elements.
+</p>
+<p>
+The pattern we will be looking at this section is usually referred to as
+the observer pattern. This is a
+one-to-many communication of change of states between objects that are
+loosely coupled. The pattern is well explored in a variety of sources,
+with the most notable being Gamma et. al. (1994). It’s presented in
+Figure <a href="#A371064_1_En_4_Chapter.html#Fig2">4-2</a>. In this
+pattern, a class that acts as provider of messages (or publisher as it is also called) sends
+messages to a number of classes (observers). The interpretation and,
+consequently, the course of action to be taken by the transmitted
+messages is the sole duty of the observer.
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Fig2_HTML.jpg" alt="A371064_1_En_4_Fig2_HTML.jpg"/>
+</p>
+
+
+<p>Figure 4-2.</p>
+
+Provider-subscriber design pattern
+
+
+
+
+<p>
+For our needs, we are going to develop our own implementation instead of
+using a ready-made one. We shouldn't see this as restrictive; if we are
+familiar with an alternative implementation, feel free to use it.
+</p>
+<p>
+Let's call this version the ProSu
+Framework (Provider-Subscriber). For a number of reasons
+that don't fall in the scope of this book and this chapter, a very
+efficient and flexible way to implement this pattern is to employ
+interfaces.
+</p>
+
+
+Note
+
+<p>
+An interface works like a class that holds well-defined procedures and
+functions but doesn't provide the implementation of those methods;
+instead, it works as a blueprint to indicate what we should expect to
+see in terms of procedures and functions in a class that uses the
+interface. Interfaces are implemented in real classes and they allow the
+implementation of multi-inheritance classes in Delphi. If you need a
+refresher on the topic of interfaces, visit the documentation that comes
+with your version of Delphi or follow this resource (DocWiki, 2015).
+</p>
+
+<p>
+Let's return to the <code>PosAppMVVMMainForm</code>
+project. The ProSu units will support our application. In order to keep
+our housekeeping at good levels, we will place them in separate folders.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Go to the folder where we have saved the project and the project group.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Create a new folder called <code>SupportCode</code>.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+Figure <a href="#A371064_1_En_4_Chapter.html#Fig3">4-3</a> summarizes how
+the ProSu framework works. Any class (subscriber) that needs to follow
+messages from the provider subscribes to it using the <code>Subscribe</code> method of
+the provider (Step 1). Whenever the provider wants to alert the
+subscribers, it sends out a signal using the <code>NotifySubscriber</code>
+method (Step 2).
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Fig3_HTML.jpg" alt="A371064_1_En_4_Fig3_HTML.jpg"/>
+</p>
+
+
+<p>Figure 4-3.</p>
+
+Provider-subscriber implementation details
+
+
+
+
+<p>
+This method invokes the <code>UpdateSubscriber</code>
+method at the subscriber side (Step 3). You will notice in Figure <a href="#A371064_1_En_4_Chapter.html#Fig3">4-3</a> that the
+subscriber has an <code>UpdateMethod</code> property
+and a <code>SetUpdateSubscriberMethod</code>.
+This is because we want to make the <code>subscriber</code> class to
+adapt to any classes in the code (as we want the same for the <code>provider</code> class). This
+means that the actual method the subscriber uses to respond to signals
+from the provider is not known in advance but it is class-dependent.
+<code>SetUpdateSubscriberMethod and UpdateMethod</code> provide a way to implement this, as we will see
+in the next lines of code. Overall, this adaptability of the framework
+to unknown classes is built on the flexibility of the interfaces. Now,
+let's dive into the code.
+</p>
+<p>
+In the <code>POSAppMVVMMainForm</code>
+project, add a new unit called <code>Model.ProSu.Interfaces.pas.</code>
+(Remember? I said we’d try to keep the code as tidy as possible.) Save
+the unit in the <code>SourceCode</code> folder we
+created earlier. Then, add the following code.
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Figa_HTML.gif" alt="A371064_1_En_4_Figa_HTML.gif"/>
+</p>
+
+<p>
+This unit defines the interfaces for the framework. Follow the same
+steps when we created the <code>Model.ProSu.Interfaces.pas</code>
+unit and create a new unit called <code>Model.ProSu.Provider.pas</code>
+with the following
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Figc_HTML.gif" alt="A371064_1_En_4_Figc_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_4_Figb_HTML.gif" alt="A371064_1_En_4_Figb_HTML.gif"/>
+</p>
+
+<p>
+We define the <code>ProSuProvider</code> class,
+which implements the <code>IProviderInterface</code>
+and represents the provider. We need a way to keep track of the
+subscribers and we’ll do so by introducing a private <code>TList</code> variable. Then,
+we implement the <code>Subscribe</code>, <code>Unsubscribe</code>, and
+<code>NotifySubscribers</code>
+methods by manipulating the <code>TList&lt;T&gt;</code>
+property. <code>Subscribe</code> adds an
+interfaced subscriber to the list, <code>Unsubscribe</code> removes
+it, and <code>NotifySubscribers</code>
+invokes the <code>UpdateSubscriber</code>
+method of the subscriber. Apart from this, the <code>Create</code> and <code>Destroy</code> methods take
+care the <code>fSubscriberList</code>.
+</p>
+<p>
+The last part of the framework deals with the subscriber. We need to
+create one more unit as we did earlier (<code>Model.ProSu.Subscriber.pas</code>)
+and implement it according to the following code. The <code>subscriber</code> unit is
+straightforward and simple.
+</p>
+<p>
+
+</p>
+<pre>unit Model.ProSu.Subscriber;
+interface
+uses Model.ProSu.Interfaces;
+type
+TProSuSubscriber = class (TInterfacedObject, ISubscriberInterface)
+private
+fUpdateMethod: TUpdateSubscriberMethod;
+public
+procedure UpdateSubscriber (const notifyClass: INotificationClass);
+procedure SetUpdateSubscriberMethod (newMethod: TUpdateSubscriberMethod);
+end;
+implementation
+{ TProSuSubscriber }
+procedure TProSuSubscriber.SetUpdateSubscriberMethod(
+newMethod: TUpdateSubscriberMethod);
+begin
+fUpdateMethod:=newMethod;
+end;
+procedure TProSuSubscriber.UpdateSubscriber(const notifyClass: INotificationClass);
+begin
+if Assigned(fUpdateMethod) then
+fUpdateMethod(notifyClass);
+end;
+end.</pre>
+
+
+<h2 class="Heading">Two-Way Communication (Revisited)</h2>
+<p>
+We developed the ProSu framework
+as a response to the need we identified earlier for the View (<code>MainForm</code>) to receive
+notifications in addition to its ability to initiate communication with
+the ViewModel. The observer pattern does exactly this; it allows the
+View to receive notifications from the <code>InvoiceForm</code> to update
+the Total Sales figure.
+</p>
+<p>
+Let’s see how this works. We are going to use a simple form to imitate
+the functionality of printing an invoice and we will investigate how to
+make the <code>MainForm</code> update the
+sales figure. We can find the full code in the <code>POSAppMVVMMainFormTest</code>
+folder in the book’s files.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Add a new form in the <code>POSAppMVVMMainForm</code>
+project, change the name to <code>TestPrintInvoiceForm</code>,
+and save it in the <code>Views</code> folder with the
+name <code>View.TestPrintInvoice.pas.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add a new button (<code>TButton</code>) rename it to
+<code>ButtonPrintInvoice</code>
+and change the <code>text</code> property to
+Print Invoice. The purpose of the button is to simulate the process of
+completing an invoice as we have it in the <code>InvoiceForm</code>. The
+<code>TestPrintInvoice</code>
+button will notify the <code>MainForm</code> with the new
+updated sales figure and will close the <code>TestPrintInvoiceForm</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+The design of the <code>TestPrintInvoiceForm</code>
+and the properties of the <code>ButtonPrintInvoice</code>
+are not important at this point.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Using Figures <a href="#A371064_1_En_4_Chapter.html#Fig1">4-1</a> and <a href="#A371064_1_En_4_Chapter.html#Fig3">4-3</a>, we can draw
+comparisons and assign the role of the observer to the <code>MainForm</code> and the role
+of the provider to the <code>TestPrintInvoiceForm</code>
+in order to bring the two forms together under the <code>ProSu</code> paradigm.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+Switch to the code view of the <code>TestPrintInvoiceForm</code>
+and declare a <code>private</code> variable as
+<code>IProviderInterface</code>,
+which is exposed as a read-only property. Then, add the following code
+to the <code>FormCreate</code> event. We
+also need to add the <code>Model.ProSu.Interfaces</code>
+and <code>Model.ProSu.Provider</code>
+units to the <code>uses</code> clauses.
+</p>
+<p>
+
+</p>
+<pre>interface
+uses
+..., Model.ProSu.Interfaces, Model.ProSu.Provider;
+type
+TTestPrintInvoiceForm = class(TForm)
+...
+procedure FormCreate(Sender: TObject);
+private
+fProvider: IProviderInterface;
+public
+property Provider: IProviderInterface read fProvider;
+end;
+implementation
+uses Model.ProSu.Provider;
+procedure TTestPrintInvoiceForm.FormCreate(Sender: TObject);
+begin
+fProvider:=TProSuProvider.Create;
+end;</pre>
+<p>
+We don’t need to release the <code>fProvider</code> in the
+<code>FormDestroy</code>
+event because interfaces manage their own lifecycles. What we need to do
+as the last step is write code in the <code>OnClick</code> event of the
+<code>PrintInvoice</code>
+button. The event will use the <code>fProvider</code> to update
+the subscribers. Basically, what we need to tell the subscribers has two
+parts: update the Total Sales figure’s label and supply the new value of
+the total sales.
+</p>
+<p>
+In order to achieve this, we need to look at the declaration of the
+<code>NotifySubscribers</code> in
+the <code>Model.ProSu.Interfaces</code>
+unit. The declaration of the method shows that we can only pass an <code>INotificationClass</code>
+interface parameter. This is quite fortunate as the implementation of
+the interface is totally abstract. Considering the flexibility of
+interfaces, what the <code>INotifcationClass</code>
+declaration tells us is that we can pass to the subscribers any class we need as long as it
+implements the <code>INotificationClass</code>
+interface, which by definition is empty.
+</p>
+<p>
+Add a new unit to the project, save it in the <code>SupportCode</code> folder,
+and name it <code>Model.ProSu.InterfaceActions</code>.
+This unit will provide a reference to any actions we want subscribers to
+perform. Add the following code to this new unit.
+</p>
+<p>
+
+</p>
+<pre>unit Model.ProSu.InterfaceActions;
+interface
+type
+TInterfaceAction = (actUpdateTotalSalesFigure);
+TInterfaceActions = set of TInterfaceAction;
+implementation
+end.</pre>
+<p>
+The only thing we do in this unit is to declare available actions to the
+subscribers. At the moment, we have only one (<code>UpdateTotalSalesFigure</code>),
+but the following chapters will introduce more. We have also declared a
+set of actions in order to allow subscribers to perform more than one
+action with only one call from the provider.
+</p>
+<p>
+We now need to declare the notification class. Open the <code>Model.Declarations</code>
+unit, add a reference to the <code>Model.ProSu.InterfaceActions</code>
+and <code>Model.ProSu.Interfaces</code>
+units, and declare the following class.
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Figd_HTML.gif" alt="A371064_1_En_4_Figd_HTML.gif"/>
+</p>
+
+<p>
+Back to the <code>TestPrintInvoiceForm</code>,
+implement the <code>OnClick</code> event of the
+<code>ButtonPrintInvoice</code>.
+We also need to add the <code>Model.Declarations</code>
+and <code>Model.ProSu.InterfaceActions</code>
+units.
+</p>
+<p>
+
+</p>
+<pre>interface
+...
+type
+TTestPrintInvoiceForm = class(TForm)
+...
+procedure ButtonPrintInvoiceClick(Sender: TObject);
+private
+...
+public
+...
+end;
+...
+implementation
+...
+uses ..., Model.Declarations, Model.ProSu.InterfaceActions;
+procedure TTestPrintInvoiceForm.ButtonPrintInvoiceClick(Sender: TObject);
+var
+tmpNotificationClass: TNotificationClass;
+begin
+tmpNotificationClass:=TNotificationClass.Create;
+try
+tmpNotificationClass.Actions:=[actUpdateTotalSalesFigure];
+tmpNotificationClass.ActionValue:=Random(1300);
+fProvider.NotifySubscribers(tmpNotificationClass);
+finally
+tmpNotificationClass.Free;
+end;
+end;</pre>
+<p>
+It is time now to test whether the ProSu framework does the job. Open
+the <code>View.MainForm</code> unit
+and declare a new <code>private</code> variable to
+indicate that this form has the role of a subscriber in the ProSu
+domain.
+</p>
+<p>
+
+</p>
+<pre>interface
+uses
+..., Model.ProSu.Interfaces;
+type
+TMainForm = class(TForm)
+...
+private
+...
+fSubscriber: ISubscriberInterface;
+...
+public
+...
+end;
+...
+implementation
+...
+uses
+Model.ProSu.Subscriber;
+procedure TMainForm.FormCreate(Sender: TObject);
+...
+begin
+...
+fSubscriber:=TProSuSubscriber.Create;
+end;</pre>
+<p>
+Create the <code>OnClick</code> event of the
+<code>ButtonInvoice</code>
+and add the following code, which creates the <code>TestPrintInvoiceForm</code>
+and subscribes the <code>MainForm</code> to it.
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Fige_HTML.gif" alt="A371064_1_En_4_Fige_HTML.gif"/>
+</p>
+
+<p>
+If we compile and execute <code>POSAppMVVM</code>, we will
+be able to open many test forms. However, we will not see the Total
+Sales figure label updated when we press the Print Invoice button. This
+is because, up to this point, we notify the subscriber (<code>MainForm</code>) regarding a
+change to the sales value, but we do not process this signal in the
+<code>MainForm</code>. In
+fact, we are one step behind the processing of the signal. The form is
+not yet aware that there is a message to be processed. This is what we
+are going to fix next.
+</p>
+<p>
+When we developed the <code>IProSuSubscriber</code>
+interface and the <code>TProSuSubscriber</code>
+class, we implemented <code>SetUpdateSubscriberMethod</code>.
+This method will help us resolve the problem we are facing here. We need
+to declare a procedure in the subscriber (<code>MainForm</code>) and pass it
+to the provider; then, when a message needs to be delivered, the
+provider simply invokes this method.
+</p>
+<p>
+In the <code>View.MainForm</code> unit,
+declare the <code>NotificationFromProvider</code>
+procedure and pass it to the provider.
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Figf_HTML.gif" alt="A371064_1_En_4_Figf_HTML.gif"/>
+</p>
+
+<p>
+Now, we develop the <code>NotificationFromProvider</code>
+method to update the Total Sales figure label.
+</p>
+<p>
+
+</p>
+<pre>procedure TMainForm.NotificationFromProvider(
+const notifyClass: INotificationClass);
+var
+tmpNotifClass: TNotificationClass;
+begin
+if notifyClass is TNotificationClass then
+begin
+tmpNotifClass:=notifyClass as TNotificationClass;
+if actUpdateTotalSalesFigure in tmpNotifClass.Actions then
+LabelTotalSalesFigure.Text:=format('%10.2f',[tmpNotifClass.ActionValue]);
+end;
+end;</pre>
+<p>
+We first translate <code>notifyClass</code> to <code>TNotificationClass</code>
+(typecast) and then check for the required action from the provider. If
+the action is <code>actUpdateTotalSalesFigure</code>,
+we update the Total Sales figure label. Compile and execute the
+application. Open a couple of invoice forms and click on the Print
+Invoice button. You should be able to see the Total Sales figure
+changing in the main form.
+</p>
+
+
+Note
+
+<p>
+The way we processed the message from the provider violates the MVVM
+design, as we bypassed the step where we retrieve the value from the
+ViewModel. Normally, we should call the <code>UpdateTotalSalesFigure</code>
+method. We didn’t do this here because the aim was just to test the
+ProSu framework and confirm that messages can be passed back to the
+View. In the following material, we will revert to the use of the
+ViewModel.
+</p>
+
+<p>
+We have tested the ProSu framework and now have the tools to establish
+two-way communication between the View and the ViewModel and, similarly,
+between the ViewModel and the Model. We don’t need the <code>TestPrintInvoiceForm</code>
+unit any more, so you can either remove it from the project or just
+remove the code in the <code>ButtonInvoiceClick</code>
+method. In the code files that come with the book, you can load the
+<code>POSAppMVVMInterfaces</code>
+project.
+</p>
+
+
+<h2 class="Heading">Making the Code More Efficient</h2>
+<p>
+We have set up a way to organize the code, defined the different
+responsibilities and actions of the elements of the MVVM, and
+established two-way communication of the several elements. Before we
+move on and convert the <code>InvoiceForm</code> to the
+MVVM paradigm, I will discuss some changes to the code which allow for
+more efficient coding. This step is not vital for MVVM but it is good
+practice. It follows modern code architecture and fits nicely in our
+case. We will use interfaces extensively in the next chapter. This
+section introduces a form of structuring the code that hides the actual
+classes deep in the implementation section of the units and exposes them
+with interfaces.
+</p>
+
+
+Note
+
+<p>
+There are many articles and sources you can consult regarding the
+advantages of interfaces. I recommend reading this article (Hodges,
+2016) and this excellent example of the S.O.L.I.D principles (Csaba,
+2013). The latter article puts interfaces in a broader context in
+software development.
+</p>
+
+<p>
+We’ll start with the <code>Model.Database</code> unit
+and will expose the <code>TDatabase</code> class via
+an interface. In order to do this, we’ll declare an interface in the
+interface section of the unit and will move the class declaration to the
+implementation section. Then, a function is required to access the
+class.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Open <code>Model.Database</code> unit.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Move the <code>TDatabase</code> declaration
+in the <code>Implementation</code>
+section.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the <code>Interface</code> section of
+the unit, declare this interface.
+
+
+
+
+<pre>type
+IDatabaseInterface = interface
+['{DDE3E13A-0EC5-4712-B068-9B510977CF71}']
+function GetCustomerList: TObjectList;
+function GetCustomerFromName(const nameStr: string): TCustomer;
+function GetItems: TObjectList;
+function GetItemFromDescription(const desc: string): TItem;
+function GetItemFromID(const id: Integer): TItem;
+function GetTotalSales: Currency;
+procedure SaveCurrentSales(const currentSales: Currency);
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Change the declaration part of <code>TDatabase</code> to the
+following:
+
+
+
+
+<pre>type
+TDatabase = class (TInterfacedObject, IDatabaseInterface)</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the <code>Interface</code> section,
+declare the following function:
+
+
+
+
+<pre>function CreateDatabaseClass: IDatabaseInterface;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the <code>Implementation</code>
+section, develop the <code>CreateDatabaseClass</code>
+function:
+
+
+
+
+<pre>function CreateDatabaseClass: IDatabaseInterface;
+begin
+result:=TDatabase.Create;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Every time we need a <code>TDatabase</code> class, we
+will declare the <code>IDatabaseInterface</code>
+and use the <code>CreateDatabaseClass</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Open the <code>Model.Main</code> unit and
+change the type of <code>fDatabase</code>.
+
+
+
+<p>
+<img src="A371064_1_En_4_Figg_HTML.gif" alt="A371064_1_En_4_Figg_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>TMainModel.Create</code>,
+change the line where your create the <code>TDatabase</code> class. Your
+code should look like this:
+
+
+
+<p>
+<img src="A371064_1_En_4_Figh_HTML.gif" alt="A371064_1_En_4_Figh_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Interfaces don’t need to be freed explicitly, as they can manage their
+lifecycle. This means that we don’t need the <code>fDatabase.Free</code> line
+in the destructor of the <code>TMainModel</code> class. You
+can delete the whole destructor method.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+Next, in the <code>Model.Main</code> unit,
+follow Steps to 2-9 in order to convert the <code>TMainModel</code> class.
+Your unit now looks like this:
+</p>
+<p>
+
+</p>
+<pre>unit Model.Main;
+interface
+uses Model.Declarations, Model.Database;
+type
+IMainModelInterface = interface
+['{345910DF-654D-43CF-BDE8-E708A9F33624}']
+function GetMainFormLabelsText: TMainFormLabelsText;
+function GetTotalSales: Currency;
+end;
+function CreateMainModelClass: IMainModelInterface;
+implementation
+uses
+System.SysUtils;
+type
+TMainModel = class (TInterfacedObject, IMainModelInterface)
+private
+fMainFormLabelsText: TMainFormLabelsText;
+fDatabase: IDatabaseInterface;
+public
+function GetMainFormLabelsText: TMainFormLabelsText;
+function GetTotalSales: Currency;
+constructor Create;
+end;
+{ TMainModel }
+...
+function CreateMainModelClass: IMainModelInterface;
+begin
+result:=TMainModel.Create;
+end;</pre>
+<p>
+We now need to change the way we use <code>IMainModel</code> in the
+source code of the project (select the <code>.exe</code> file in the
+Project Manager and press Ctrl+V).
+
+</p>
+
+<p>
+<img src="A371064_1_En_4_Figi_HTML.gif" alt="A371064_1_En_4_Figi_HTML.gif"/>
+</p>
+
+<p>
+The last piece of code we need to change in order to accommodate the new
+way to use the <code>TMainModel</code> class is
+in <code>ViewModel.Main</code>.
+</p>
+<p>
+
+</p>
+<pre>unit ViewModel.Main;
+interface
+...
+type
+TMainViewModel = class
+private
+fModel: IMainModelInterface;
+procedure SetModel (const newModel: IMainModelInterface);
+...
+public
+property Model: IMainModelInterface read fModel write SetModel;
+...
+end;
+implementation
+procedure TMainViewModel.SetModel(const newModel: IMainModelInterface);
+begin
+fModel:=newModel;
+end;</pre>
+<p>
+If you execute <code>POSApp</code>, you should be
+able to see the <code>MainForm</code> without
+getting any errors during the compilation. You can now change all the
+classes created so far using the approach we developed so far. I don’t
+include all the changes here, as they are redundant and would take up
+lots of space. You can find the new versions of the files in the
+supplied code (<code>POSAppMVVMMainFormFullInterfaces</code>).
+In summary, these are the changes compared to the old code. The
+parentheses show the name of the interface and the name of the function
+that creates the class.
+</p>
+<p>
+<code>Model.ProSu.Provider:</code>
+
+</p>
+
+<ol>
+<li>
+
+
+
+Move TProSuProvider to the <code>Implementation</code>
+section.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add a <code>CreateProSuProviderClass</code>
+function.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+<code>Model.ProSu.Subscriber:</code>
+
+</p>
+
+<ol>
+<li>
+
+
+
+Move <code>TProSuSubscriber</code> to
+the <code>Implementation</code>
+section.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add a <code>CreateProSuSubscriberClass</code>
+function.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+<code>ViewModel.Main:</code>
+
+</p>
+
+<ol>
+<li>
+
+
+
+<code>TMainViewModel</code>
+(<code>IMainViewModelInterface</code>;
+<code>CreateMainViewModelClass</code>)
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Property <code>Model</code>
+has a getter <code>GetModel</code> function.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Property <code>LabelsText</code> has a
+getter <code>GetLabelsText</code>
+function.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+<code>View.MainForm:</code>
+
+</p>
+
+<ol>
+<li>
+
+
+
+The <code>fViewModel</code>
+property in the <code>TMainForm</code> class is
+declared as <code>IMainViewModelInterface.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+The <code>fSubscriber</code>
+property in the <code>TMainForm</code> class is
+declared as <code>ISubscriberInterface.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+The property <code>ViewModel</code> is declared
+as <code>IMainViewModelInterface.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Use <code>procedure SetViewModel (const newViewModel: IMainViewModelInterface)</code> in
+both the definition of the class and the implementation of the
+procedure.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>the project file</code>, change the declaration of <code>mainViewModel</code>:
+
+
+
+
+<pre>var
+...
+mainViewModel: IMainViewModelInterface;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the project file, <code>mainViewModel:=CreateMainViewModelClass;</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>TMainForm.Create</code>,
+<code>fSubscriber:= CreateProSuSubscriberClass;</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Remove the <code>TMainForm.FormDestroy</code>
+event.
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+One last move before we continue to the <code>InvoiceForm</code>; when we
+developed the ProSu units, we created a dedicated unit to keep all the
+declarations of the interfaces. This is good practice and now we will
+also move the interface declarations of the Model, the ViewModel, and
+the database to a new unit.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Create a new unit and save it as <code>Model.Interfaces</code> in
+the <code>Models</code>
+folder.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Move the <code>IDatabaseInterface</code>
+declaration from the <code>Model.Database</code> unit
+to the <code>Model.Interfaces</code>
+unit.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add the <code>Model.Declarations</code>
+unit in the <code>uses</code> clause of <code>Model.Databases.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add <code>System.Generics.Collections</code>
+in the <code>uses</code>
+clause of <code>Model.Interfaces</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add <code>Model.Interfaces</code> in
+the <code>Implementation uses</code> clause of <code>Model.Main.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Move the <code>IMainModelInterface</code>
+declaration from the <code>Model.Main</code> unit to
+<code>Model.Interfaces</code>
+unit.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add the <code>Model.Interfaces</code> unit
+in the <code>Interface uses</code> clause of <code>Model.Main</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add the <code>Model.Interfaces</code> unit
+in the <code>Implementation uses</code> clause of <code>ViewModel.Main.</code>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Move the <code>IMainViewModelInterface</code>
+declaration from the <code>ViewModel.Main</code> unit
+to the <code>Model.Interfaces</code>
+unit.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add the <code>Model.Interfaces</code> unit
+in the <code>uses</code>
+clause of the <code>View.MainForm</code> file.
+
+
+
+
+ 
+</li>
+</ol>
+
+
+
+Note
+
+<p>
+At this stage, we have organized our code into small, manageable units.
+Interfaces helped a lot in this regard. We converted all the core
+classes that are linked to the MVVM; however, we didn’t touch the
+classes in the <code>Model.Declarations</code>
+unit. In a real-world application, you may also want to use interfaces
+for those classes. In the rest of the book, we will use the original
+version of <code>Model.Declarations</code>
+(without interfaces), because converting those classes to use interfaces
+requires additional work that is not related to the scope of this book.
+This can be a challenge to you!
+</p>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+The ProSu framework (observer pattern) provides a way to establish
+bi-directional communication between the different components of the
+MVVM. Basic implementation of S.O.L.I.D principles and the knowledge and
+methodology we developed in the previous chapters provide the tools to
+continue the conversion of the last part of the application, the <code>InvoiceForm</code>. This is
+the focus of the next chapter.
+</p>
+
+
+<h2 class="Heading">References</h2>
+<p>
+Csaba, P., 2013. “The SOLID Principles: Envato Tuts+ Code Tutorials,”
+available at <a href="http://code.tutsplus.com/series/the-solid-principles%2D%2Dcms-634"> <code>http://code.tutsplus.com/series/the-solid-principles--cms-634</code>
+</a>.
+</p>
+<p>
+DocWiki, 2015. “Interface References (Delphi),” available at <a href="http://docwiki.embarcadero.com/RADStudio/Seattle/en/Interface_References">h<code>ttp://docwiki.embarcadero.com/RADStudio/Seattle/en/Interface_References</code>
+</a> [Accessed 08/07/ 2016].
+</p>
+<p>
+Gamma, E., Helm, R., Johnson, R., Vlissidis, J., and Booch, G., 1994.
+Design Patterns: Elements of Resusable
+Object-Oriented Software, Addison-Wesley Professional.
+</p>
+<p>
+Hodges, N., 2016. “Why you Should Be Using Interfaces and Not Direct
+References,” Available at <a href="http://www.nickhodges.com/page/Why-You-Should-be-Using-Interfaces-and-not-Direct-References.aspx"> <code>http://www.nickhodges.com/page/Why-You-Should-be-Using-Interfaces-and-not-Direct-References.aspx</code>
+</a> [Accessed 24/06/2016].
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">5. Converting the InvoiceForm</h1>
+
+
+<!--End Abstract-->
+
+<p>
+In the previous chapters, we developed a methodology to guide us in
+converting an application to follow the MVVM design. In summary, those
+steps are the following:
+
+</p>
+
+<ol>
+<li>
+
+
+
+Identify the different tasks for each procedure, class, and view the
+application performs.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Identify which of those tasks are duties of the Model, the ViewModel,
+and the View, according to the MVVM paradigm.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Consider moving procedures and functions from the View to the ViewModel
+and the Model.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Build the required links to make the new code functional on the normal
+direction View-ViewModel-Model by developing the necessary properties,
+procedures, and functions.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add functionality to the new code to support two-way communication
+between the View-ViewModel-Model according to the design needs of the
+application.
+
+
+
+
+ 
+</li>
+</ol>
+
+
+<h2 class="Heading">The View of the InvoiceForm</h2>
+<p>
+This section starts the convertion of the <code>InvoiceForm</code> by
+parameterizing the labels and the button captions of the form, as we did
+with the main screen. Figure <a href="#A371064_1_En_5_Chapter.html#Fig1">5-1</a> shows how the
+View retrieves the captions of the labels and buttons from the ViewModel
+and the Model. The approach is similar to Figure <a href="#A371064_1_En_3_Chapter.html#Fig1">3-1</a>. We will also use dummy label
+values as we did before (Figure <a href="#A371064_1_En_3_Chapter.html#Fig1">3-1</a>).
+
+</p>
+
+<p>
+<img src="A371064_1_En_5_Fig1_HTML.jpg" alt="A371064_1_En_5_Fig1_HTML.jpg"/>
+</p>
+
+
+<p>Figure 5-1.</p>
+
+InvoiceForm in the MVVM design
+
+
+
+
+<p>
+Follow these steps:
+
+</p>
+
+<ol>
+<li>
+
+
+
+Open the project you developed in the previous chapter or load <code>POSAppMVVMFullInterfaces</code>
+from the code files that come with the book.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add a new form to the project and save it as <code>View.InvoiceForm</code> in
+the <code>Views</code>
+folder.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Open the form in the IDE and add the components (labels, group boxes,
+and buttons) as you did in Figure <a href="#A371064_1_En_2_Chapter.html#Fig6">2-6</a> using “dummy” labels.
+
+
+
+
+ 
+</li>
+</ol>
+
+
+
+Tip
+
+<p>
+In the book’s code files, you will find the <code>InvoiceForm</code> files
+(<code>View.InvoiceForm.fmx</code>
+and <code>View.InvoiceForm.pas</code>)
+in the <code>Thin Forms</code> folder. For convenience, you can import them into your
+project instead of creating the form from scratch.
+</p>
+
+<p>
+
+</p>
+
+<ol>
+<li>
+
+
+
+Open <code>View.MainForm</code>, click
+on the <code>ButtonInvoice</code> button,
+and add the following code to the <code>ButtonInvoiceClick</code>
+event. You also need to add the <code>View.InvoiceForm</code> in
+the <code>Implementation uses</code> clause.
+
+
+
+
+<pre>unit View.MainForm;
+interface
+...
+type
+TMainForm = class(TForm)
+...
+procedure ButtonInvoiceClick(Sender: TObject);
+...
+end;
+...
+implementation
+uses
+..., View.InvoiceForm;
+{$R *.fmx}
+{ TMainForm }
+procedure TMainForm.ButtonInvoiceClick(Sender: TObject);
+var
+tmpInvoiceForm: TSalesInvoiceForm;
+begin
+tmpInvoiceForm:=TSalesInvoiceForm.Create(self);
+try
+tmpInvoiceForm.ShowModal;
+finally
+tmpInvoiceForm.Free;
+end;
+end;
+...
+end.</pre>
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+If you compile and run the project at this stage, you can click on the
+Issue Invoice button in the main screen and get the invoice form with
+the “dummy” labels.
+</p>
+
+
+Tip
+
+<p>
+In the code files, you can open the <code>POSAppMVVMStart</code>
+project. This project implements the previous steps and you can use it
+to work on the changes introduced in the following pages. The <code>POSAppMVVMInvoiceForm</code>
+project includes the changes we will incorporate in this chapter.
+</p>
+
+
+
+<h2 class="Heading">The Model of the InvoiceForm</h2>
+<p>
+We now need to provide the captions and the text for <code>InvoiceForm</code>’s labels.
+As explained, we will use the same approach we implemented when we
+considered how to allow translations of the label captions in the <code>MainScreen</code> form.
+</p>
+<p>
+Open the <code>Model.Declarations</code>
+unit and define a record to keep the labels’ values and the buttons’
+captions. You can use Figure <a href="#A371064_1_En_5_Chapter.html#Fig1">5-1</a> as a guide.
+</p>
+<p>
+
+
+</p>
+
+<ol>
+<li>
+
+
+
+Create a new unit and save it as <code>Model.Invoice.pas</code>
+under the <code>Models</code> folder. This
+hosts the Model of the <code>InvoiceForm</code>.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Load the <code>Model.Interfaces</code> unit
+and declare a new interface for the Model of the invoice form. For now,
+we need only one function, which provides access to the labels of the
+form.
+
+
+
+
+<pre>unit Model.Interfaces;
+interface
+...
+type
+...
+IInvoiceModelInterface = interface
+['{A286914B-7979-4726-8D9C-18865B47CD12}']
+function GetInvoiceFormLabelsText: TInvoiceFormLabelsText;
+end;
+implementation
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the <code>Model.Invoice</code> unit,
+add the following code. We define the class for the Model of the invoice
+form and a function to allow access.
+
+
+
+
+<pre>unit Model.Invoice;
+interface
+uses
+Model.Interfaces;
+function CreateInvoiceModelClass: IInvoiceModelInterface;
+implementation
+uses
+Model.Declarations;
+type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+private
+fInvoiceFormLabelsText: TInvoiceFormLabelsText;
+public
+function GetInvoiceFormLabelsText: TInvoiceFormLabelsText;
+end;
+function CreateInvoiceModelClass: IInvoiceModelInterface;
+begin
+result:=TInvoiceModel.Create;
+end;
+{ TInvoiceModel }
+function TInvoiceModel.GetInvoiceFormLabelsText: TInvoiceFormLabelsText;
+begin
+fInvoiceFormLabelsText.Title:='Sales Invoice';
+fInvoiceFormLabelsText.CustomerDetailsGroupText:='Customer Details';
+fInvoiceFormLabelsText.CustomerText:='Customer:';
+fInvoiceFormLabelsText.CustomerDiscountRateText:='Discount Rate:';
+fInvoiceFormLabelsText.CustomerOutstandingBalanceText:='Outstanding Balance:';
+fInvoiceFormLabelsText.InvoiceItemsGroupText:='Invoice Items';
+fInvoiceFormLabelsText.InvoiceItemsText:='Item:';
+fInvoiceFormLabelsText.InvoiceItemsQuantityText:='Quantity:';
+fInvoiceFormLabelsText.InvoiceItemsAddItemButtonText:='Add Item';
+fInvoiceFormLabelsText.InvoiceItemsGridItemText:='Item';
+fInvoiceFormLabelsText.InvoiceItemsGridQuantityText:='Quantity';
+fInvoiceFormLabelsText.InvoiceItemsGridUnitPriceText:='Unit Price';
+fInvoiceFormLabelsText.InvoiceItemsGridAmountText:='Amount';
+fInvoiceFormLabelsText.BalanceGroupText:='Balance';
+fInvoiceFormLabelsText.BalanceInvoiceBalanceText:='Invoice Balance:';
+fInvoiceFormLabelsText.BalanceDiscountText:='Discount';
+fInvoiceFormLabelsText.BalanceTotalText:='Total:';
+fInvoiceFormLabelsText.PrintInvoiceButtonText:='Print Invoice';
+fInvoiceFormLabelsText.PrintingText:='Printing Invoice…';
+fInvoiceFormLabelsText.CancelButtonText:='Cancel';
+result:=fInvoiceFormLabelsText;
+end;
+end.</pre>
+
+
+
+ 
+</li>
+</ol>
+
+<pre>unit Model.Declarations;
+interface
+...
+type
+...
+TInvoiceFormLabelsText = record
+Title,
+CustomerDetailsGroupText,
+CustomerText,
+CustomerDiscountRateText,
+CustomerOutstandingBalanceText,
+InvoiceItemsGroupText,
+InvoiceItemsText,
+InvoiceItemsQuantityText,
+InvoiceItemsAddItemButtonText,
+InvoiceItemsGridItemText,
+InvoiceItemsGridQuantityText,
+InvoiceItemsGridUnitPriceText,
+InvoiceItemsGridAmountText,
+BalanceGroupText,
+BalanceInvoiceBalanceText,
+BalanceDiscountText,
+BalanceTotalText,
+PrintInvoiceButtonText,
+PrintingText,
+CancelButtonText: string;
+end;
+implementation
+...
+end.</pre>
+
+
+<h2 class="Heading">The ViewModel of the InvoiceForm</h2>
+<p>
+We have created the two side components of the design (Model and View).
+Now we need to bring these two together. This is the job of the <code>ViewModel</code> of the
+invoice form, which will fetch the labels and the captions from the
+Model and feed them to the View. In order for this to happen, we need
+access to the Model and a way to retrieve the labels. We will do the
+last part by declaring a property.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Open the <code>Model.Interfaces</code> unit
+and declare the appropriate interface.
+
+
+
+
+<pre>unit Model.Interfaces;
+interface
+...
+type
+IInvoiceViewModelInterface = interface
+['{87D2F27E-8B33-46C5-B44C-DBFC58A871BC}']
+function GetModel: IInvoiceModelInterface;
+procedure SetModel(const newModel: IInvoiceModelInterface);
+function GetLabelsText: TInvoiceFormLabelsText;
+property Model: IInvoiceModelInterface read GetModel write SetModel;
+property LabelsText: TInvoiceFormLabelsText read GetLabelsText;
+end;
+implementation
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Create a new unit called <code>ViewModel.Invoice</code> and
+develop the ViewModel as per the following code.
+
+
+
+
+<pre>unit ViewModel.Invoice;
+interface
+uses
+Model.Interfaces;
+function CreateInvoiceViewModelClass: IInvoiceViewModelInterface;
+implementation
+uses
+Model.Declarations;
+type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+fModel: IInvoiceModelInterface;
+fLabelsText: TInvoiceFormLabelsText;
+function GetModel: IInvoiceModelInterface;
+procedure SetModel(const newModel: IInvoiceModelInterface);
+function GetLabelsText: TInvoiceFormLabelsText;
+public
+property Model: IInvoiceModelInterface read GetModel write SetModel;
+property LabelsText: TInvoiceFormLabelsText read GetLabelsText;
+end;
+function CreateInvoiceViewModelClass: IInvoiceViewModelInterface;
+begin
+result:=TInvoiceViewModel.Create;
+end;
+{ TInvoiceViewModel }
+function TInvoiceViewModel.GetLabelsText: TInvoiceFormLabelsText;
+begin
+result:=fModel.GetInvoiceFormLabelsText;
+end;
+function TInvoiceViewModel.GetModel: IInvoiceModelInterface;
+begin
+result:=fModel;
+end;
+procedure TInvoiceViewModel.SetModel(const newModel: IInvoiceModelInterface);
+begin
+fModel:=newModel;
+end;
+end.</pre>
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+This code follows the design patterns we developed in the previous
+chapters—it uses interfaces, hides the class implementation inside the
+units, and creates loose connections between the View, the ViewModel,
+and the Model.
+</p>
+
+
+<h2 class="Heading">Retrieving the Labels from the ViewModel</h2>
+<p>
+We are now ready to update the invoice form with the labels and the
+captions as they are provided by the ViewModel. Switch to the <code>View.InvoiceForm</code> unit
+and add the following code.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_5_Figb_HTML.gif" alt="A371064_1_En_5_Figb_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_5_Figa_HTML.gif" alt="A371064_1_En_5_Figa_HTML.gif"/>
+</p>
+
+<p>
+This code will change the labels and the captions of the components of
+the form but only when we make the form, the ViewModel, and the Model
+aware of each other. In the <code>View.MainForm</code> unit,
+update the <code>ButtonInvoiceClick</code>
+event to create the different elements.
+
+</p>
+
+<p>
+<img src="A371064_1_En_5_Figc_HTML.gif" alt="A371064_1_En_5_Figc_HTML.gif"/>
+</p>
+
+<p>
+If you execute <code>POSApp</code>, you should be
+able to see the correct labels and captions in the invoice form. There
+are a few points in the code to note:
+
+</p>
+
+<ul>
+<li>
+The <code>ButtonInvoiceClick</code>
+event declares the Model, the ViewModel, and the View of the invoice
+form as local variables. There are many developers who think that the
+Model and the ViewModel should be declared as private variables of the
+form. There is no doubt this can also be done. My choice is to use local
+variables because I prefer to have organized and neat code whenever the
+scope of the variables is limited, as it is in this case.
+</li>
+<li>
+In the same event, we independently create the Model, the ViewModel, and
+the View and then continue with the assignments. This is one approach to
+the issue of the order of creation. In the MVVM community, there are
+discussions regarding which part of the pattern you create next
+(View-ViewModel-Model). For example, in this case, you could create the
+ViewModel and assign it to the form. The ViewModel would then create the
+Model and assign it to itself. This approach has its place in MVVM
+coding, but it is not always easy to implement.
+</li>
+<li>
+The task of retrieving the values of the labels and the captions from
+the Model is quite trivial. As you can observe, in this case, the
+ViewModel just passes the values from the Model to the View without any
+processing. In the broader community of developers (not only among
+Delphi programmers), many feel that in cases like this, the MVVM pattern
+generates additional coding without offering any significant advantages.
+Sometimes, they refer to such situations with the term boilerplate code. It may be true that
+there are simple cases in which MVVM does not appear to increase
+efficiency. In general, MVVM thrives whenever significant manipulation
+of data and information is required to generate loosely coupled, complex
+outputs and sophisticated user interfaces. The pattern performs well in
+such cases because it offers a middle layer (ViewModel) that gives space
+to developers to maneuver according to their needs without touching the
+Model or the View. For example, in the case with the labels, imagine you
+have two separate models that offer English and Greek labels but that
+the Greek translation is incomplete. The ViewModel could retrieve the
+Greek labels and fill in the gaps from the English model.
+</li>
+</ul>
+
+
+
+<h2 class="Heading">Setting Up the Invoice Form</h2>
+<p>
+Following the current methodology, before we break up the different
+parts of the form to meet the MVVM design rules, we need to identify
+which steps the form is implementing. Looking at the <code>FormCreate</code> event, you
+can see that there are two major components that are being initialized
+when the form is created—the classes and the graphical elements of the
+form (see Figure <a href="#A371064_1_En_5_Chapter.html#Fig2">5-2</a>).
+
+</p>
+
+<p>
+<img src="A371064_1_En_5_Fig2_HTML.gif" alt="A371064_1_En_5_Fig2_HTML.gif"/>
+</p>
+
+
+<p>Figure 5-2.</p>
+
+Initial set up of InvoiceForm
+
+
+
+
+<p>
+<code>FormCreate</code>
+initializes the required classes to track an invoice (the database,
+invoice, and invoice items classes). Then, the <code>SetupGUI</code> procedure is
+called, which changes the title of the form, initializes the popup boxes
+(the customer and items), disables the invoice items (the group box, the
+balance group box, and the Print Invoice button), and initializes the
+invoice balance label. The procedure then retrieves the customer and
+items lists from the database, populates the lists in the relevant popup
+boxes, and sets the initial values of those elements. It sets the
+quantity to one, clears the grid and, then hides the animated indicator
+and the label with the “<code>Printing...</code>” text.
+</p>
+<p>
+Next, we need to clarify which components of the MVVM pattern are
+responsible for performing these tasks. This may be straightforward in
+some cases, but in other situations a more complicated approach may be
+required. Figure <a href="#A371064_1_En_5_Chapter.html#Fig3">5-3</a> inspects the
+<code>FormCreate</code>
+event and identifies that the event defines three classes that are part
+of the business logic (the Model) of the invoice form. Therefore, we
+need to declare and initialize these classes in the Model.
+
+</p>
+
+<p>
+<img src="A371064_1_En_5_Fig3_HTML.gif" alt="A371064_1_En_5_Fig3_HTML.gif"/>
+</p>
+
+
+<p>Figure 5-3.</p>
+
+The FormCreate event in the MVVM design
+
+
+
+
+<p>
+Open the <code>Model.Invoice</code> unit
+and declare the following variables in the <code>private</code> section of
+the <code>TInvoiceModel</code> class.
+You also need to add <code>System.Generics.Collections</code>
+in the <code>Implementation uses</code> clause and implement the constructor and the destructor of
+the class.
+</p>
+<p>
+
+</p>
+<pre>unit Model.Invoice;
+interface
+...
+implementation
+uses
+..., System.Generics.Collections;
+type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+private
+...
+fDatabase: IDatabaseInterface;
+fInvoice: TInvoice;
+fCurrentInvoiceItems: TObjectList;
+public
+...
+constructor Create;
+destructor Destroy; override;
+end;
+constructor TInvoiceModel.Create;
+begin
+fDatabase:=CreateDatabaseClass;
+fInvoice:=TInvoice.Create;
+fInvoice.ID:=1;
+fInvoice.Number:=Random(3000);
+fCurrentInvoiceItems:=TObjectList.Create;
+end;
+destructor TInvoiceModel.Destroy;
+begin
+fCurrentInvoiceItems.Free;
+fInvoice.Free;
+inherited;
+end;</pre>
+
+
+Note
+
+<p>
+In the <code>Create</code>
+event, we used an interfaced class for the <code>TDatabase</code> but a
+normal class for the <code>TInvoice</code>. This is
+because we decided in Chapter <a href="#A371064_1_En_4_Chapter.html">4</a> to keep that class (and a few
+others) in their normal form.
+</p>
+
+<p>
+You may also notice that we use a new database class in the <code>TInvoiceModel</code> class.
+This means that every time an invoice form is created, a new database
+class is going to be instantiated as well. Admittedly, this is not
+optimal design for a line-of-business application. In such cases, you
+typically have a separate class that provides access to the database and
+you inject it into every class,
+component, or procedure that requires access to the database. In some
+cases, you may keep the database connection open during the lifetime of
+the application. In <code>POSApp</code>, the database
+class is very generic and limited in scope, but it allows us to focus on
+the design pattern.
+</p>
+<p>
+<code>FormCreate</code>
+calls <code>SetupGUI</code>
+procedure, which changes the title label of the invoice form to include
+the invoice number (see Figure <a href="#A371064_1_En_5_Chapter.html#Fig4">5-4</a>). Changing the
+title is something that falls under the View and the invoice number
+comes from the Model. The choice of including the invoice number in the
+title is a very simple example of what is called View state and it is performed by the
+ViewModel.
+
+</p>
+
+<p>
+<img src="A371064_1_En_5_Fig4_HTML.jpg" alt="A371064_1_En_5_Fig4_HTML.jpg"/>
+</p>
+
+
+<p>Figure 5-4.</p>
+
+The first part of SetupGUI in MVVM
+
+
+
+
+<p>
+Open the <code>Model.Interfaces</code> unit
+and add the following function and property to the declarations of <code>IInvoiceModelInterface</code>
+and <code>IInvoiceViewModelInterface</code>.
+</p>
+<p>
+
+</p>
+<pre>type
+...
+IInvoiceModelInterface = interface
+...
+procedure SetInvoice(const newInvoice: TInvoice);
+procedure GetInvoice(var invoice: TInvoice);
+end;
+...
+IInvoiceViewModelInterface = interface
+...
+function GetTitleText: string;
+...
+property TitleText: string read GetTitleText;
+end;</pre>
+<p>
+Move to the <code>Model.Invoice</code> unit
+and develop the <code>GetInvoice</code> and <code>SetInvoice</code> procedures
+as in the following code. Then, open <code>ViewModel.Invoice</code> and
+create the <code>GetTitleText</code>.
+</p>
+<p>
+
+</p>
+<pre>unit Model.Invoice;
+interface
+...
+implementation
+...
+type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+...
+public
+...
+procedure SetInvoice(const newInvoice: TInvoice);
+procedure GetInvoice(var invoice: TInvoice);
+end;
+...
+procedure TInvoiceModel.GetInvoice(var invoice: TInvoice);
+begin
+invoice:=fInvoice;
+end;
+procedure TInvoiceModel.SetInvoice(const newInvoice: TInvoice);
+begin
+fInvoice:=newInvoice;
+end;
+...
+end.
+unit ViewModel.Invoice;
+interface
+...
+implementation
+...
+type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+function GetTitleText: string;
+public
+...
+end;
+...
+function TInvoiceViewModel.GetTitleText: string;
+var
+tmpInvoice: TInvoice;
+begin
+fModel.GetInvoice(tmpInvoice);
+result:=fModel.GetInvoiceFormLabelsText.Title+' #'+IntToStr(tmpInvoice.Number)
+end;
+...
+end.</pre>
+<p>
+<code>GetTitleText</code>
+creates the correct title for the <code>InvoiceForm</code> by
+accessing the invoice Model. The last step we need to implement is to
+call <code>GetTitleText</code> from the
+<code>InvoiceForm</code>. In
+the <code>View.InvoiceForm</code>,
+create a new private procedure called <code>SetupGUI</code>. In the
+initial version of the invoice form, <code>SetupGUI</code> is called in
+the constructor of the form. In this implementation, this will not work
+because we assign the ViewModel of the invoice form after we create the
+form. The appropriate location to call <code>SetupGUI</code> is at the
+end of the assignment of the ViewModel (<code>SetViewModel</code>). In
+addition, according to Figure <a href="#A371064_1_En_5_Chapter.html#Fig4">5-4</a>, <code>SetupGUI</code> clears the
+two popup boxes and the string grid and sets the default value of the
+quantity edit field.
+
+</p>
+
+<p>
+<img src="A371064_1_En_5_Figd_HTML.gif" alt="A371064_1_En_5_Figd_HTML.gif"/>
+</p>
+
+<p>
+Run <code>POSApp</code> and
+open an invoice form. You can now see the number of the invoice at the
+top of the form.
+</p>
+
+
+<h2 class="Heading">Disabling and Hiding Elements</h2>
+<p>
+The rest of the actions in the original <code>SetupGUI</code> follow the
+pattern used to update the title of the <code>InvoiceForm</code>. This
+section looks at how we can disable and hide elements of the form.
+Disabling and hiding are two states of the View components. Therefore,
+they represent <code>view</code> state and, as a
+consequence, they must be controlled by the ViewModel. It is this
+ViewModel which determines the View state by looking at data from the
+Model.
+</p>
+<p>
+Open <code>Model.Interfaces</code> and
+declare the following properties and functions in <code>IInvoiceViewModelInterface</code>.
+</p>
+<p>
+
+</p>
+<pre>...
+IInvoiceViewModelInterface = interface
+...
+function GetGroupBoxInvoiceItemsEnabled: Boolean;
+function GetGroupBoxBalanceEnabled: Boolean;
+function GetButtonPrintInvoiceEnabled: Boolean;
+function GetAniIndicatorProgressVisible: Boolean;
+function GetLabelPrintingVisible: Boolean;
+...
+property GroupBoxInvoiceItemsEnabled: boolean read GetGroupBoxInvoiceItemsEnabled;
+property GroupBoxBalanceEnabled: boolean read GetGroupBoxBalanceEnabled;
+property ButtonPrintInvoiceEnabled: Boolean read GetButtonPrintInvoiceEnabled;
+property AniIndicatorProgressVisible: Boolean read GetAniIndicatorProgressVisible;
+property LabelPrintingVisible: Boolean read GetLabelPrintingVisible;
+end;</pre>
+<p>
+Then, write the implementations of these functions in the <code>ViewModel.Invoice</code>
+unit. In this unit, you need to create the constructor of the class in
+order to set up the initial state of the components.
+</p>
+<p>
+
+</p>
+<pre>unit ViewModel.Invoice;
+interface
+...
+implementation
+...
+type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+fInvoiceItemsEnabled,
+fBalanceEnabled,
+fPrintButtonEnabled,
+fAniIndicatorVisible,
+fPrintingLabelVisible: boolean;
+...
+function GetGroupBoxInvoiceItemsEnabled: Boolean;
+function GetGroupBoxBalanceEnabled: Boolean;
+function GetButtonPrintInvoiceEnabled: Boolean;
+function GetAniIndicatorProgressVisible: Boolean;
+function GetLabelPrintingVisible: Boolean;
+public
+constructor Create;
+...
+end;
+...
+{ TInvoiceViewModel }
+constructor TInvoiceViewModel.Create;
+begin
+fInvoiceItemsEnabled:=false;
+fBalanceEnabled:=false;
+fPrintButtonEnabled:=false;
+fAniIndicatorVisible:=false;
+fPrintingLabelVisible:=false;
+end;
+function TInvoiceViewModel.GetAniIndicatorProgressVisible: Boolean;
+begin
+result:=fAniIndicatorVisible;
+end;
+function TInvoiceViewModel.GetButtonPrintInvoiceEnabled: Boolean;
+begin
+result:=fPrintButtonEnabled;
+end;
+function TInvoiceViewModel.GetGroupBoxBalanceEnabled: Boolean;
+begin
+result:=fBalanceEnabled;
+end;
+function TInvoiceViewModel.GetGroupBoxInvoiceItemsEnabled: Boolean;
+begin
+Result:=fInvoiceItemsEnabled;
+end;
+function TInvoiceViewModel.GetLabelPrintingVisible: Boolean;
+begin
+result:=fPrintingLabelVisible;
+end;
+...
+end.</pre>
+<p>
+<code>View.InvoiceForm</code>
+includes two procedures—<code>UpdateGroups</code> and
+<code>UpdatePrinting</code>.
+This gives us the flexibility to update the printing labels
+independently of the groups. The initial call of the procedures is done
+in <code>SetViewModel</code>.
+</p>
+<p>
+
+</p>
+<pre>unit View.InvoiceForm;
+interface
+...
+type
+TSalesInvoiceForm = class(TForm)
+...
+private
+...
+procedure UpdateGroups;
+procedure UpdatePrintingStatus;
+public
+...
+end;
+implementation
+...
+procedure TSalesInvoiceForm.SetViewModel(
+const newViewModel: IInvoiceViewModelInterface);
+begin
+...
+UpdateGroups;
+UpdatePrintingStatus;
+end;
+procedure TSalesInvoiceForm.UpdateGroups;
+begin
+GroupBoxInvoiceItems.Enabled:=fViewModel.GroupBoxInvoiceItemsEnabled;
+GroupBoxBalance.Enabled:=fViewModel.GroupBoxBalanceEnabled;
+ButtonPrintInvoice.Enabled:=fViewModel.ButtonPrintInvoiceEnabled;
+end;
+procedure TSalesInvoiceForm.UpdatePrintingStatus;
+begin
+AniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;
+LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;
+end;
+...
+end.</pre>
+
+
+<h2 class="Heading">Getting the Customer and Items Lists</h2>
+<p>
+We follow similar steps as before in order to get the lists of the
+customers and the items. We start from the interface of the <code>Model.Invoice</code> unit,
+where we expose procedures to retrieve data from the database. Then, we
+declare new properties and procedures in the <code>ViewModel.Invoice</code>
+interface and develop the relevant code in the units.
+</p>
+<p>
+
+</p>
+<pre>unit Model.Interfaces
+...
+IInvoiceModelInterface = interface
+['{A286914B-7979-4726-8D9C-18865B47CD12}']
+function GetInvoiceFormLabelsText: TInvoiceFormLabelsText;
+procedure SetInvoice(const newInvoice: TInvoice);
+procedure GetInvoice(var invoice: TInvoice);
+procedure GetCustomerList(var customers: TObjectList);
+procedure GetItems(var items: TObjectList);
+end;
+IInvoiceViewModelInterface = interface
+procedure GetCustomerList(var customers: TObjectList);
+procedure GetItems(var items: TObjectList);
+...
+end;
+...
+end.
+unit Model.Invoice;
+interface
+...
+implementation
+...
+type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+private
+...
+public
+...
+procedure GetCustomerList(var customers: TObjectList);
+procedure GetItems(var items: TObjectList);
+end;
+...
+procedure TInvoiceModel.GetCustomerList(var customers: TObjectList);
+begin
+customers:=fDatabase.GetCustomerList
+end;
+procedure TInvoiceModel.GetItems(var items: TObjectList);
+begin
+items:=fDatabase.GetItems
+end;
+...
+end.
+unit ViewModel.Invoice;
+interface
+...
+implementation
+...
+type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+procedure GetCustomerList(var customers: TObjectList);
+procedure GetItems(var items: TObjectList);
+public
+...
+end;
+...
+procedure TInvoiceViewModel.GetCustomerList(
+var customers: TObjectList);
+begin
+if not Assigned(fModel) then
+Exit;
+fModel.GetCustomerList(customers);
+end;
+procedure TInvoiceViewModel.GetItems(var items: TObjectList);
+begin
+if not Assigned(fModel) then
+Exit;
+fModel.GetItems(items);
+end;
+end.</pre>
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+In this chapter, we started bringing the tools and skills developed in
+the previous chapters together. We formalized a methodology to convert
+code to the MVVM pattern and started applying it to the <code>InvoiceForm</code>. This
+transformation looked at content that does not change according to user
+interactions. In the following chapter, we will learn how to make the
+MVVM responsive to user events.
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">6. User Interaction</h1>
+
+
+<!--End Abstract-->
+
+<p>
+Views (including forms, the console, and other means of data
+presentation) are created to present information and data to users and
+to allow them to interact with the software. User interaction is an
+integral part of every design pattern, including MVVM. As presented in
+Chapter <a href="#A371064_1_En_4_Chapter.html">4</a>, the way this project implements
+two-way communication between the different elements of the pattern is
+by using the Provider-Subscriber (ProSu) framework. In this chapter, we
+learn how to put ProSu into action and implement user interaction.
+</p>
+
+<h2 class="Heading">Selecting a Customer</h2>
+<p>
+When the user selects a customer from the popup box, <code>POSApp</code> retrieves the
+discount rate and the outstanding balance from the database and updates
+the relevant fields in the <code>InvoiceForm</code>. It
+enables the group boxes for the invoice items and the balances, clears
+the grid of any items left, and resets the discount check box.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Following Figure <a href="#A371064_1_En_4_Chapter.html#Fig2">4-2</a>, the View (<code>InvoiceForm)</code> works as
+the subscriber and the ViewModel
+is the provider. Use the project we developed in the previous chapter or
+open <code>POSAppMVVMInvoiceForm</code>
+from the code that comes with the book. Go to <code>Model.Interfaces</code> and
+declare a property to hold the provider class and a getter method. We
+also need to add the relevant units in the <code>uses</code> section.
+
+
+
+
+<pre>unit Model.Interfaces;
+interface
+uses
+..., Model.ProSu.Interfaces;
+type
+...
+IInvoiceViewModelInterface = interface
+...
+function GetProvider: IProviderInterface;
+...
+property Provider: IProviderInterface read GetProvider;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the <code>ViewModel.Invoice</code>
+unit, add the <code>Model.ProSu.Interfaces</code>
+and <code>Model.ProSu.Provider</code>
+unit references, declare a <code>private</code> variable in
+the <code>TInvoiceViewModel</code>
+class to hold the provider class, and develop the method declared in the
+interface of the class. In addition, add the code in the constructor to
+initiate the provider class.
+
+
+
+
+<pre>unit ViewModel.Invoice;
+interface
+...
+implementation
+uses
+...
+Model.ProSu.Interfaces, Model.ProSu.Provider;
+type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+fProvider: IProSuProviderInterface;
+...
+function GetProvider: IProviderInterface;
+public
+…
+end;
+...
+constructor TInvoiceViewModel.Create;
+begin
+...
+fProvider:=CreateProSuProviderClass;
+end;
+function TInvoiceViewModel.GetProvider: IProviderInterface;
+begin
+result:=fProvider;
+end;
+...
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In the <code>View.InvoiceForm</code>
+unit, add the following code.
+
+
+
+
+<pre>unit View.InvoiceForm;
+interface
+...
+type
+TSalesInvoiceForm = class(TForm)
+...
+private
+...
+fSubscriber: ISubscriberInterface;
+...
+public
+...
+end;
+implementation
+...
+procedure TSalesInvoiceForm.SetViewModel(
+const newViewModel: IInvoiceViewModelInterface);
+begin
+fViewModel:=newViewModel;
+if not Assigned(fViewModel) then
+raise Exception.Create('Sales Invoice View Model is required');
+fSubscriber:=CreateProSuSubscriberClass;
+fViewModel.Provider.Subscribe(fSubscriber);
+...
+end;</pre>
+
+We have now a communication channel that starts from the ViewModel and
+ends to the View. Next, we need to retrieve the details of the customer
+who is selected in the customer popup box.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Go to <code>Model.Declarations</code>
+and create this record.
+
+
+
+
+<pre>unit Model.Declarations
+...
+interface
+...
+type
+...
+TCustomerDetailsText = record
+DiscountRate,
+OutstandingBalance: string;
+end;
+implementation
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>Model.Interfaces</code>,
+declare the <code>GetCustomer</code>
+procedure.
+
+
+
+
+<pre>unit Model.Interfaces
+...
+interface
+...
+type
+...
+IInvoiceModelInterface = interface
+...
+procedure GetCustomer (const customerName: string; var customer: TCustomer);
+end;
+IInvoiceViewModelInterface = interface
+...
+procedure GetCustomerDetails (const customerName: string; var customerDetails: TCustomerDetailsText);
+end;
+implementation
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>Model.Invoice</code>,
+develop the actual procedure.
+
+
+
+
+<pre>unit Model.Invoice;
+interface
+...
+implementation
+uses
+..., System.SysUtils;
+type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+private
+...
+public
+...
+procedure GetCustomer (const customerName: string; var customer: TCustomer);
+end;
+...
+procedure TInvoiceModel.GetCustomer(const customerName: string;
+var customer: TCustomer);
+begin
+if trim(customerName)='' then
+customer:=nil
+else
+begin
+customer.ID:=fDatabase.GetCustomerFromName(trim(customerName)).ID;
+customer.Name:=fDatabase.GetCustomerFromName(trim(customerName)).Name;
+customer.DiscountRate:=fDatabase.GetCustomerFromName(trim(customerName)).DiscountRate;customer.Balance:=fDatabase.GetCustomerFromName(trim(customerName)).Balance;
+fInvoice.CustomerID:=customer.ID;
+end;
+end;
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>ViewModel.Invoice</code>,
+retrieve the customer class and convert the data according to the View
+logic.
+
+
+
+<p>
+<img src="A371064_1_En_6_Figa_HTML.gif" alt="A371064_1_En_6_Figa_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Getting the labels for the components in the customer detail group box
+in <code>View.InvoiceForm</code> is
+very similar to initializing the text and captions of the <code>InvoiceForm</code>
+components. We write a new <code>UpdateCustomerDetails</code>
+procedure, which is initially called in <code>SetupGUI</code> to reset the
+fields. For this to work, I have declared a private <code>fCustomerDetailsText</code>
+field and move the <code>uses</code> declaration in
+the <code>interface</code>
+section. In addition, a method to reset the string grid is introduced
+(<code>CleanInvoiceGrid</code>).
+
+
+
+<p>
+<img src="A371064_1_En_6_Figb_HTML.gif" alt="A371064_1_En_6_Figb_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+The Model is the part of the design that accesses the persistent medium.
+Neither the ViewModel nor the View are aware how and from which sources
+datasets are retrieved. If you check the code of the <code>GetCustomerDetails</code> in
+the ViewModel, you can easily see that this is the part where we decide
+how information is going to be presented in the View. In other words, we
+have encapsulated the View logic of the information in the ViewModel.
+Similarly, the <code>UpdateCustomerDetails</code>
+method in the form is agnostic about the actual content of the fields to
+be presented and which group boxes should be activated, deactivated, or
+disabled; this is done at the ViewModel level.
+</p>
+
+
+<h2 class="Heading">Adding an Item to the Invoice</h2>
+<p>
+After a customer is selected, the user needs to add items in the
+invoice. We have a popup box menu with the items, a field for the
+quantity, and a button to add the item to the invoice. The added item
+appears in the string grid.
+</p>
+
+<h3 class="Heading">The Model</h3>
+<p>
+Managing the items of the invoice is part of the business logic and,
+thus, is the duty of the Model. Therefore, we need procedures to add an
+item to the invoice, to delete items, to retrieve the number of the
+items in an invoice, and to calculate the total amount of the invoice.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Add the following code in the <code>IInvoiceModelInterface</code>
+declaration in the <code>Model.Interfaces</code>
+unit.
+
+
+
+
+<pre>IInvoiceModelInterface = interface
+...
+procedure AddInvoiceItem(const itemDescription: string; const quantity: integer);
+procedure GetInvoiceItems (var itemsList: TObjectList);
+procedure DeleteAllInvoiceItems;
+procedure CalculateInvoiceAmounts;
+function GetInvoiceRunningBalance:Currency;
+function GetNumberOfInvoiceItems: integer;
+property InvoiceRunningBalance: Currency read GetInvoiceRunningBalance;
+property NumberOfInvoiceItems: integer read GetNumberOfInvoiceItems;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Develop the code in the <code>Model.Invoice</code> unit.
+
+
+
+
+<pre>type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+private
+...
+fRunningBalance: Currency;
+function GetInvoiceRunningBalance:Currency;
+function GetNumberOfInvoiceItems: integer;
+public
+...
+procedure AddInvoiceItem(const itemDescription: string; const quantity: integer);
+procedure GetInvoiceItems (var itemsList: TObjectList);
+procedure GetInvoiceItemFromID (const itemID: Integer; var item: TItem);
+procedure DeleteAllInvoiceItems;
+procedure CalculateInvoiceAmounts;
+end;
+...
+procedure TInvoiceModel.AddInvoiceItem(const itemDescription: string; const quantity: integer);
+var
+tmpInvoiceItem: TInvoiceItem;
+tmpItem: TItem;
+begin
+if trim(itemDescription)='' then
+Exit;
+tmpItem:=fDatabase.GetItemFromDescription(trim(itemDescription));
+if not Assigned(tmpItem) then
+Exit;
+tmpInvoiceItem:=TInvoiceItem.Create;
+tmpInvoiceItem.ID:=tmpItem.ID;
+tmpInvoiceItem.InvoiceID:=fInvoice.ID;
+tmpInvoiceItem.UnitPrice:=tmpItem.Price;
+tmpInvoiceItem.Quantity:=quantity;
+fCurrentInvoiceItems.Add(tmpInvoiceItem);
+end;
+procedure TInvoiceModel.GetInvoiceItems(
+var itemsList: TObjectList);
+var
+tmpInvoiceItem: TInvoiceItem;
+i: integer;
+begin
+if not Assigned(itemsList) then
+Exit;
+itemsList.Clear;
+for i:=0 to fCurrentInvoiceItems.Count-1 do
+begin
+tmpInvoiceItem:=TInvoiceItem.Create;
+tmpInvoiceItem.ID:=fCurrentInvoiceItems.Items[i].ID;
+tmpInvoiceItem.InvoiceID:=fCurrentInvoiceItems.Items[i].InvoiceID;
+tmpInvoiceItem.ItemID:=fCurrentInvoiceItems.Items[i].ItemID;
+tmpInvoiceItem.UnitPrice:=fCurrentInvoiceItems.Items[i].UnitPrice;
+tmpInvoiceItem.Quantity:=fCurrentInvoiceItems.Items[i].Quantity;
+itemsList.Add(tmpInvoiceItem);
+end;
+end;
+procedure TInvoiceModel.GetInvoiceItemFromID(const itemID: Integer;
+var item: TItem);
+var
+tmpItem: TItem;
+begin
+if not Assigned(item) then
+Exit;
+tmpItem:=fDatabase.GetItemFromID(itemID);
+if Assigned(tmpItem) then
+begin
+item.ID:=tmpItem.ID;
+item.Description:=tmpItem.Description;
+item.Price:=tmpItem.Price
+end;
+end;
+procedure TInvoiceModel.CalculateInvoiceAmounts;
+var
+tmpItem: TInvoiceItem;
+begin
+fRunningBalance:=0.00;
+for tmpItem in fCurrentInvoiceItems do
+fRunningBalance:=fRunningBalance+(tmpItem.Quantity*tmpItem.UnitPrice);
+end;
+function TInvoiceModel.GetInvoiceRunningBalance: Currency;
+begin
+CalculateInvoiceAmounts;
+Result:=fRunningBalance;
+end;
+procedure TInvoiceModel.DeleteAllInvoiceItems;
+begin
+fCurrentInvoiceItems.Clear;
+end;
+function TInvoiceModel.GetNumberOfInvoiceItems: integer;
+begin
+result:=fCurrentInvoiceItems.Count;
+end;</pre>
+
+
+
+ 
+</li>
+</ol>
+
+
+
+<h3 class="Heading">The ViewModel</h3>
+<p>
+
+</p>
+
+<ol>
+<li>
+
+
+
+Add and develop the following procedures in the <code>Model.Interface</code> and
+<code>ViewModel.Invoice</code>
+units.
+
+
+
+
+<pre>unit Model.Interface;
+implementation
+...
+type
+...
+IInvoiceViewModelInterface = interface
+...
+procedure AddInvoiceItem(const itemDescription: string; const quantity: integer);
+procedure DeleteAllInvoiceItems;
+end;
+implementation
+end.
+unit ViewModel.Invoice;
+interface
+...
+implementation
+...
+type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+public
+...
+procedure AddInvoiceItem(const itemDescription: string; const quantity: integer);
+procedure DeleteAllInvoiceItems;
+end;
+procedure TInvoiceViewModel.AddInvoiceItem(const itemDescription: string;
+const quantity: integer);
+begin
+fModel.AddInvoiceItem(itemDescription, quantity);
+end;
+procedure TInvoiceViewModel.DeleteAllInvoiceItems;
+begin
+fModel.DeleteAllInvoiceItems;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+The ViewModel is doing all the required work to prepare the data into a
+form suitable for presentation. Suitable in this case means that the
+ViewModel should present the data to the View in such way that it could
+be shown in the string grid of the form. This illustrates the
+flexibility of the MVVM pattern; we use the ViewModel layer to adjust
+and manipulate the presentation state of the data according to the
+requirements of the View without the need to change the structural
+elements of the View (or the Model).
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+The string grid has five columns and receives strings. There are many
+ways to prepare data for this constellation. I will use a set of arrays
+that map to the columns of the string grid. Admittedly, this is not the
+best way to achieve this effect, but in this case, it is adequate as a
+demonstration of the functionality of the ViewModel.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Open <code>Model.Declarations</code>
+and add the following record.
+
+
+
+
+<pre>unit Model.Declarations;
+interface
+...
+type
+...
+TInvoiceItemsText = record
+DescriptionText,
+QuantityText,
+UnitPriceText,
+PriceText,
+IDText: array of string;
+InvoiceRunningBalance,
+InvoiceTotalBalance: string;
+end;
+implementation
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Declare a property and a getter function in the <code>Model.Interfaces</code> unit
+and write the code for the procedure in <code>ViewModel.Invoice</code>.
+
+
+
+
+<pre>unit Model.Interfaces;
+interface
+...
+type
+...
+IInvoiceViewModelInterface = interface
+...
+function GetInvoiceItemsText: TInvoiceItemsText;
+...
+property InvoiceItemsText: TInvoiceItemsText read GetInvoiceItemsText;
+end;
+implementation
+end.
+unit ViewModel.Invoice;
+interface
+...
+implementation
+uses
+...
+type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+function GetInvoiceItemsText: TInvoiceItemsText;
+public
+...
+end;
+...
+function TInvoiceViewModel.GetInvoiceItemsText: TInvoiceItemsText;
+var
+tmpRunning: Currency;
+tmpInvoiceItems: TObjectList;
+i, tmpLen: integer;
+tmpItem: TItem;
+begin
+tmpLen:=0;
+SetLength(fInvoiceItemsText.DescriptionText,tmpLen);
+SetLength(fInvoiceItemsText.QuantityText,tmpLen);
+SetLength(fInvoiceItemsText.UnitPriceText,tmpLen);
+SetLength(fInvoiceItemsText.PriceText,tmpLen);
+SetLength(fInvoiceItemsText.IDText, tmpLen);
+tmpRunning:=0.00;
+tmpInvoiceItems:=TObjectList.Create;
+fModel.GetInvoiceItems(tmpInvoiceItems);
+for i := 0 to tmpInvoiceItems.Count-1 do
+begin
+tmpLen:=Length(fInvoiceItemsText.DescriptionText)+1;
+SetLength(fInvoiceItemsText.DescriptionText,tmpLen);
+SetLength(fInvoiceItemsText.QuantityText,tmpLen);
+SetLength(fInvoiceItemsText.UnitPriceText,tmpLen);
+SetLength(fInvoiceItemsText.PriceText,tmpLen);
+SetLength(fInvoiceItemsText.IDText, tmpLen);
+tmpItem:=TItem.Create;
+fModel.GetInvoiceItemFromID(tmpInvoiceItems.Items[i].ID, tmpItem);
+fInvoiceItemsText.DescriptionText[tmpLen-1]:=tmpItem.Description;
+tmpItem.Free;
+fInvoiceItemsText.QuantityText[tmpLen-1]:=tmpInvoiceItems.Items[i].Quantity.ToString;
+fInvoiceItemsText.UnitPriceText[tmpLen-1]:=format('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice]);
+fInvoiceItemsText.PriceText[tmpLen-1]:=
+format('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice*tmpInvoiceItems.items[i].Quantity]);
+fInvoiceItemsText.IDText[tmpLen-1]:=tmpInvoiceItems.Items[i].ID.ToString;
+end;
+tmpInvoiceItems.Free;
+tmpRunning:=fModel.InvoiceRunningBalance;
+fInvoiceItemsText.InvoiceRunningBalance:=Format('%10.2f', [tmpRunning]);
+fInvoiceItemsText.InvoiceTotalBalance:=Format('%10.2f', [tmpRunning]);
+fPrintButtonEnabled:=fModel.NumberOfInvoiceItems &gt; 0;
+Result:=fInvoiceItemsText;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+The last procedure demonstrates the typical manipulation of data from
+the Model at the level of the ViewModel to represent the View logic. It
+also changes the status of the Print button to synchronize the View
+state with the state of the data.
+
+
+
+
+ 
+</li>
+</ol>
+
+
+
+<h3 class="Heading">The View</h3>
+<p>
+In the <code>InvoiceForm</code>, we need
+to retrieve the updated data from the ViewModel and present it in the
+form.
+</p>
+<p>
+In <code>View.InvoiceForm</code>,
+declare a private variable called <code>fInvoiceItemsText</code> and
+add code to the click event of the Add button. We also need a procedure
+to update the items in the string grid (<code>UpdateInvoiceGrid</code>)
+and a procedure to update the total balances of the invoice (<code>UpdateBalances</code>). The
+following code (indicated in bold) also updates the <code>SetViewModel</code>
+procedure to call <code>UpdateBalances</code> in
+order to initialize the labels with the invoice’s balances.
+
+
+</p>
+
+<p>
+<img src="A371064_1_En_6_Figd_HTML.gif" alt="A371064_1_En_6_Figd_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_6_Figc_HTML.gif" alt="A371064_1_En_6_Figc_HTML.gif"/>
+</p>
+
+<p>
+The simplest way to update the grid with the invoice items is to call
+<code>UpdateInvoiceGrid</code> in
+the <code>ButtonAddItemClick</code>
+event. We are not going to follow this approach. Instead, we will ask
+the ViewModel to inform the View that there is a change to the invoice
+items and, therefore, it’s time to refresh the string grid.
+</p>
+<p>
+In order to achieve this effect, we will use the ProSu framework
+developed in Chapter <a href="#A371064_1_En_4_Chapter.html">4</a>.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Add an action (<code>actInvoiceItemsChanged</code>)
+in <code>Model.ProSu.InterfaceActions</code>
+to signify the need to update the grid with the invoice items.
+
+
+
+
+<pre>unit Model.ProSu.InterfaceActions;
+interface
+type
+TInterfaceAction = (actUpdateTotalSalesFigure, actInvoiceItemsChanged);
+TInterfaceActions = set of TInterfaceAction;
+implementation
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>View.InvoiceForm</code>,
+declare a new procedure (<code>NotificationFromProvider</code>)
+that will be used to trigger actions from the message provider, register
+it with the provider, and write code to update the grid.
+
+
+
+<p>
+<img src="A371064_1_En_6_Fige_HTML.gif" alt="A371064_1_En_6_Fige_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>ViewModel.Invoice</code>,
+create a new procedure to send out messages to subscribers (<code>SendNotification</code>).
+Call it from the <code>AddInvoiceItem</code> and
+<code>DeleteAllInvoiceItems</code>,
+as follows.
+
+
+
+<p>
+<img src="A371064_1_En_6_Figf_HTML.gif" alt="A371064_1_En_6_Figf_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+Compile <code>POSApp</code>
+and execute it. Choose a customer from the popup box. Select an item and
+try to add it to the invoice. You should be able to see that the grid
+updates the items and balances.
+</p>
+<p>
+You may argue that there is no need to create the notification loop to
+get an update of the invoice items’ grid in this View. We could very
+easily retrieve <code>fViewModel.InvoiceItemsText</code>
+in the View and publish the data. This is correct and it would work very
+well, too. The reason I chose to use ProSu here is because I wanted to
+show how the ViewModel (or the Model) could initiate communication.
+</p>
+<p>
+For example, in a real application, we may have a situation in which
+item prices change in real-time due to availability and demand. Because
+of the way we constructed this application, we could easily implement
+this scenario. The ViewModel would send an <code>actInvoiceItemsChanged</code>
+to report on any updates even if the user was in the middle of issuing
+an invoice.
+</p>
+
+
+Note
+
+<p>
+There is a small glitch in the GUI at this stage. If you select a
+customer and add a few items to the invoice, you can see the balance.
+Selecting another customer from the popup box clears the grid, but
+doesn't initialize the balance. This is because we don't delete the
+invoice items from the Model. To fix this, add the following lines in
+the <code>PopupBoxCustomerChange</code>
+procedure in <code>View.InvoiceForm</code>.
+</p>
+
+<p>
+
+</p>
+<pre>procedure TSalesInvoiceForm.PopupBoxCustomerChange(Sender: TObject);
+begin
+fViewModel.GetCustomerDetails(PopupBoxCustomer.Text,fCustomerDetailsText);
+fViewModel.DeleteAllInvoiceItems;
+PopupBoxItems.ItemIndex:=-1;
+UpdateCustomerDetails;
+end;</pre>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+We took some big steps in this chapter. We converted the most important
+parts of <code>InvoiceForm</code> in a way
+that builds boundaries between business logic, view state, and view
+logic. We also saw how the methodology we developed in the previous
+chapter, along with the tools and concepts we learned earlier in the
+book, all fit together to serve the purpose of MVVM design.
+</p>
+
+
+<p></p>
+
+<!--Begin Abstract-->
+
+<h1 class="ChapterTitle" lang="en">7. Input Validation</h1>
+
+
+<!--End Abstract-->
+
+<p>
+The <code>POSApp</code> at
+this stage illustrates how we can use the MVVM pattern to capture user
+interaction. In this implementation, it doesn’t perform any checks on
+data entered by the users. For example, users could enter a negative
+number or even a character in the quantity field. This will generate an
+error and will block the application. This chapter explains how we can
+deal with this situation.
+</p>
+
+<h2 class="Heading">Checking Inputs</h2>
+<p>
+This section shows how to check the user-entered data against three
+validation rules: users must select an item before they press the Add
+button, the quantity field must not be empty, and the quantity must be a
+non-zero positive number.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Use the project from the previous chapter (it’s also found in the code
+files as <code>POSAppMVVMUserInteraction</code>)
+and add new types. They will identify errors in <code>Model.ProSu.InterfaceActions</code>
+and declare a new class to handle notifications for errors in <code>Model.Declarations</code>.
+
+
+
+
+<pre>unit Model.ProSu.InterfaceActions;
+interface
+type
+...
+TInterfaceError = (errInvoiceItemEmpty, errInvoiceItemQuantityEmpty,
+errInvoiceItemQuantityNonPositive,
+errInvoiceItemQuantityNotNumber, errNoError);
+TInterfaceErrors = set of TInterfaceError;
+Implementation
+end.
+unit Model.Declarations;
+interface
+...
+type
+...
+TErrorNotificationClass = class (TInterfacedObject, INotificationClass)
+private
+fActions: TInterfaceErrors;
+fActionMessage: string;
+public
+property Actions: TInterfaceErrors read fActions write fActions;
+property ActionMessage: string read fActionMessage write fActionMessage;
+end;
+implementation
+end.</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add two procedures in the interface part of <code>IInvoiceViewModelInterface</code>
+in <code>Model.Interfaces.</code>
+Both procedures accept a string as an argument. We will pass whatever
+the popup box and the edit field provide. Remember that the View (<code>InvoiceForm</code>) is not
+(and should not be) aware of the type of data users enter; in other
+words, the form does not know that the quantity edit field must be a
+number.
+
+
+
+
+<pre>IInvoiceViewModelInterface = interface
+...
+procedure ValidateItem (const newItem: string);
+procedure ValidateQuantity (const newQuantityText: string);
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+The ViewModel performs the checks on the strings. In bigger and more
+complex applications, the Model can do validation and perform checks as
+well.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Create a procedure in <code>ViewModel.Invoice</code> to
+send error messages to subscribers.
+
+
+
+
+<pre>type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+procedure SendErrorNotification (const errorType: TInterfaceErrors;
+const errorMessage: string);
+public
+...
+end;
+...
+procedure TInvoiceViewModel.SendErrorNotification (const errorType: TInterfaceErrors;
+const errorMessage: string);
+var
+tmpErrorNotificationClass: TErrorNotificationClass;
+begin
+tmpErrorNotificationClass:=TErrorNotificationClass.Create;
+try
+tmpErrorNotificationClass.Actions:=errorType;
+tmpErrorNotificationClass.ActionMessage:=errorMessage;
+fProvider.NotifySubscribers(tmpErrorNotificationClass);
+finally
+tmpErrorNotificationClass.Free;
+end;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Write the following code in the validation procedures.
+
+
+
+
+<pre>procedure TInvoiceViewModel.ValidateItem(const newItem: string);
+begin
+if trim(newItem)='' then
+SendErrorNotification([errInvoiceItemEmpty], 'Please choose an item')
+else
+SendErrorNotification([errNoError], '');
+end;
+procedure TInvoiceViewModel.ValidateQuantity(const newQuantityText: string);
+var
+value,
+code: integer;
+begin
+if trim(newQuantityText)='' then
+begin
+SendErrorNotification([errInvoiceItemQuantityEmpty], 'Please enter quantity');
+Exit;
+end;
+Val(trim(newQuantityText), value, code);
+if code0 then
+begin
+SendErrorNotification([errInvoiceItemQuantityNotNumber], 'Quantity must be a number');
+Exit;
+end;
+if trim(newQuantityText).ToInteger&lt;=0 then
+begin
+SendErrorNotification([errInvoiceItemQuantityNonPositive],
+'The quantity must be positive number');
+Exit;
+end;
+SendErrorNotification([errNoError], '');
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Now the only thing we need to do is process the error signals in <code>View.InvoiceForm</code>. We
+already have a procedure to manage signals from the provider (<code>NotificationFromProvider</code>);
+thus, we just update it accordingly.
+
+
+
+<p>
+<img src="A371064_1_En_7_Figa_HTML.gif" alt="A371064_1_En_7_Figa_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In this design, the validation check reports on any errors by sending
+out an action that indicates an error (<code>errInvoiceItemEmpty</code>,
+<code>errInvoiceItemQuantityEmpty</code>,
+<code>errInvoiceItemQuantityNonPositive</code>,
+or <code>errInvoiceItemQuantityNotNumber</code>)
+or <code>errNoError</code>
+to show there is no error. The process takes place in the <code>NotificationFromProvider</code>
+procedure, so we must not add the item in the <code>ButtonAddClick</code> event.
+The process of adding the item is now handled by the <code>NotificationFromProvider</code>
+method.
+
+
+
+<p>
+<img src="A371064_1_En_7_Figb_HTML.gif" alt="A371064_1_En_7_Figb_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+</ol>
+
+
+
+<h2 class="Heading">Bits and Pieces</h2>
+<p>
+We have now completed the major tasks in the InvoiceForm. There are a
+few left before we have a fully rewritten version of the initial
+monolithic design of POSApp. These last tasks include a way to delete
+items from an invoice, apply discount to the total amount of the
+invoice, print the invoice and close the form.
+</p>
+
+<h3 class="Heading">Deleting an Item from the Invoice</h3>
+<p>
+When the user right-clicks on the invoice item list, a popup menu
+appears with an option to delete the selected item. In order to
+implement this functionality, follow the next steps:
+
+</p>
+
+<ol>
+<li>
+
+
+
+Add <code>DeleteInvoiceItem</code> in
+<code>IInvoiceModelInterface</code>
+in <code>Model.Interfaces</code>.
+
+
+
+
+<pre>IInvoiceModelInterface = interface
+...
+procedure DeleteInvoiceItem (const delItemID: integer);
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Develop the procedure in <code>Model.Invoice</code>.
+
+
+
+
+<pre>implementation
+...
+type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+private
+...
+public
+...
+procedure DeleteInvoiceItem (const delItemID: integer);
+...
+end;
+...
+procedure TInvoiceModel.DeleteInvoiceItem(const delItemID: integer);
+var
+i: integer;
+begin
+if delItemID&lt;=0 then
+Exit;
+for i := 0 to fCurrentInvoiceItems.Count-1 do
+begin
+if fCurrentInvoiceItems.Items[i].ID=delItemID then
+begin
+fCurrentInvoiceItems.Delete(i);
+break;
+end;
+end;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Back in <code>Model.Interfaces</code>, add
+a similar <code>DeleteInvoiceItem</code> for
+the ViewModel. Notice that this time, the procedure gets text as an
+argument because this is what the View can feed in to the ViewModel as
+it gets data from a string grid.
+
+
+
+
+<pre>IInvoiceViewModelInterface = interface
+...
+procedure DeleteInvoiceItem (const delItemIDAsText: string);
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>ViewModel.Invoice</code>,
+add the code to <code>DeleteInvoiceItem</code>.
+
+
+
+
+<pre>type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+public
+...
+procedure DeleteInvoiceItem (const delItemIDAsText: string);
+end;
+...
+procedure TInvoiceViewModel.DeleteInvoiceItem(const delItemIDAsText: string);
+begin
+if (trim(delItemIDAsText)='') then
+Exit;
+fModel.DeleteInvoiceItem(delItemIDAsText.ToInteger);
+SendNotification([actInvoiceItemsChanges]);
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>View.Invoice</code>, we only
+need to call the <code>DeleteInvoiceItem</code>
+from the ViewModel. Then, the ViewModel will notify the View that there
+is a change to the invoice items and the balances.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add an event handler to the <code>MenuItemDeleteItem</code>
+menu item of the <code>PopupMenuItems</code> popup
+menu component in <code>View.InvoiceForm</code>.
+
+
+
+
+<pre>type
+TSalesInvoiceForm = class(TForm)
+...
+procedure MenuItemDeleteItemClick(Sender: TObject);
+private
+...
+public
+...
+end;
+...
+procedure TSalesInvoiceForm.MenuItemDeleteItemClick(Sender: TObject);
+begin
+if (StringGridItems.Selected&gt;=0) and
+(StringGridItems.Selected&lt;=StringGridItems.RowCount-1) then
+fViewModel.DeleteInvoiceItem(StringGridItems.Cells[4, StringGridItems.Selected]);
+end;</pre>
+
+
+
+ 
+</li>
+</ol>
+
+
+
+<h3 class="Heading">Applying Discounts to the Invoices</h3>
+<p>
+The discount check box signals <code>POSApp</code> to apply the
+customer discount, which then appears in the top part of the form. We
+will implement this functionality by declaring a property in the
+ViewModel and the Model and changing the ViewModel’s property from the
+View.
+
+</p>
+
+<ol>
+<li>
+
+
+
+Declare a property in <code>Model.Interfaces</code> for
+the <code>IInvoiceModelInterface</code>
+and <code>IInvoiceViewModelInterface</code>.
+
+
+
+
+<pre>IInvoiceModelInterface = interface
+...
+function GetInvoiceDiscount: Currency;
+...
+property InvoiceDiscount: Currency read GetInvoiceDiscount;
+end;
+IInvoiceViewModelInterface = interface
+...
+procedure SetDiscountApplied (const discount: boolean);
+function GetDiscountApplied: boolean;
+...
+property DiscountApplied: boolean read GetDiscountApplied write SetDiscountApplied;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Add the code for the procedure and the function in the <code>ViewModel.Invoice</code>
+unit.
+
+
+
+
+<pre>type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+fDiscountChecked: boolean;
+...
+procedure SetDiscountApplied (const discount: boolean);
+function GetDiscountApplied: boolean;
+public
+...
+end;
+...
+function TInvoiceViewModel.GetDiscountApplied: boolean;
+begin
+result:=fDiscountChecked;
+end;
+procedure TInvoiceViewModel.SetDiscountApplied(const discount: boolean);
+begin
+fDiscountChecked:=discount;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>Model.Declarations</code>,
+add a field to <code>TInvoiceItemsText</code>.
+
+
+
+
+<pre>TInvoiceItemsText = record
+...
+InvoiceDiscountFigure,
+InvoiceTotalBalance: string;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Develop the procedures declared in the <code>Model.Invoice</code> unit.
+Notice the auxiliary procedure, which provides the customer record based
+on <code>customerID</code>
+(<code>GetCustomerFromID</code>).
+
+
+
+<p>
+<img src="A371064_1_En_7_Figc_HTML.gif" alt="A371064_1_En_7_Figc_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>ViewModel.Invoice</code>, we
+need to develop the getter and setter of the <code>DiscountApplied</code>
+property. We also need to update the <code>GetInvoiceItemsText</code>
+function to include the discount in the calculations.
+
+
+
+
+<pre>type
+TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)
+private
+...
+procedure SetDiscountApplied (const discount: boolean);
+function GetDiscountApplied: boolean;
+public
+...
+end;
+...
+function TInvoiceViewModel.GetDiscountApplied: boolean;
+begin
+result:=fDiscountChecked;
+end;
+procedure TInvoiceViewModel.SetDiscountApplied(const discount: boolean);
+begin
+fDiscountChecked:=discount;
+end;
+function TInvoiceViewModel.GetInvoiceItemsText: TInvoiceItemsText;
+var
+...
+tmpDiscount: Currency;
+begin
+...
+tmpRunning:=0.00;
+tmpDiscount:=0.00;
+tmpInvoiceItems:=TObjectList.Create;
+fModel.GetInvoiceItems(tmpInvoiceItems);
+for i := 0 to tmpInvoiceItems.Count-1 do
+begin
+tmpLen:=Length(fInvoiceItemsText.DescriptionText)+1;
+SetLength(fInvoiceItemsText.DescriptionText,tmpLen);
+SetLength(fInvoiceItemsText.QuantityText,tmpLen);
+SetLength(fInvoiceItemsText.UnitPriceText,tmpLen);
+SetLength(fInvoiceItemsText.PriceText,tmpLen);    SetLength(fInvoiceItemsText.IDText, tmpLen);
+tmpItem:=TItem.Create;
+fModel.GetInvoiceItemFromID(tmpInvoiceItems.Items[i].ID, tmpItem);
+fInvoiceItemsText.DescriptionText[tmpLen-1]:=tmpItem.Description;
+tmpItem.Free;
+fInvoiceItemsText.QuantityText[tmpLen-1]:=tmpInvoiceItems.Items[i].Quantity.ToString;
+fInvoiceItemsText.UnitPriceText[tmpLen-1]:=format('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice]);
+fInvoiceItemsText.PriceText[tmpLen-1]:=
+format('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice*tmpInvoiceItems.items[i].Quantity]);
+fInvoiceItemsText.IDText[tmpLen-1]:=tmpInvoiceItems.Items[i].ID.ToString;
+end;
+tmpInvoiceItems.Free;
+tmpRunning:=fModel.InvoiceRunningBalance;
+if fDiscountChecked then
+tmpDiscount:=fModel.InvoiceDiscount;
+fInvoiceItemsText.InvoiceRunningBalance:=Format('%10.2f', [tmpRunning]);
+fInvoiceItemsText.InvoiceDiscountFigure:=Format('%10.2f', [tmpDiscount]);
+fInvoiceItemsText.InvoiceTotalBalance:=Format('%10.2f', [tmpRunning-tmpDiscount]);
+fPrintButtonEnabled:=fModel.NumberOfInvoiceItems &gt; 0;
+Result:=fInvoiceItemsText;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Move to <code>View.InvoiceForm</code> and
+write the change event of the <code>CheckBoxDiscount</code>.
+Then update the <code>UpdateBalances</code> to
+include the discount figure and the status of the check box.
+
+
+
+
+<pre>type
+TSalesInvoiceForm = class(TForm)
+...
+procedure CheckBoxDiscountChange(Sender: TObject);
+private
+...
+public
+...
+end;
+...
+procedure TSalesInvoiceForm.CheckBoxDiscountChange(Sender: TObject);
+begin
+fViewModel.DiscountApplied:=CheckBoxDiscount.IsChecked;
+fInvoiceItemsText:=fViewModel.InvoiceItemsText;
+UpdateBalances;
+end;
+procedure TSalesInvoiceForm.UpdateBalances;
+begin
+...
+LabelDiscount.Text:=fInvoiceItemsText.InvoiceDiscountFigure;
+CheckBoxDiscount.IsChecked:=fViewModel.DiscountApplied;
+end;</pre>
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+Compile the project and execute it. Add a customer who has a discount,
+add a few items, and check and uncheck the discount check box. You
+should be able to see that the amount is updated.
+</p>
+
+
+<h3 class="Heading">Printing the Invoice and Closing the Form</h3>
+<p>
+When the user attempts to print an invoice, the ViewModel changes the
+visibility of the animated indicator and the printing label and pushes
+the request to the Model. Then, the ViewModel informs the View that the
+process is complete. A confirmation message appears and the invoice form
+sends a message to the main form to update the sales figure. Eventually,
+the form closes. Once again, the starting point is the interface
+declarations.
+
+</p>
+
+<ol>
+<li>
+
+
+
+In <code>Model.Interfaces</code>,
+declare two identical procedures (<code>PrintInvoice</code>), one
+for the Model and one for the ViewModel.
+
+
+
+
+<pre>IInvoiceModelInterface = interface
+...
+procedure PrintInvoice;
+end;
+IInvoiceViewModelInterface = interface
+...
+procedure PrintInvoice;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Implement <code>PrintInvoice</code> in the
+<code>Model.Invoice</code>
+unit.
+
+
+
+
+<pre>type
+TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)
+private
+...
+procedure PrintInvoice;
+public
+...
+end;
+...
+procedure TInvoiceModel.PrintInvoice;
+begin
+fDatabase.SaveCurrentSales(fRunningBalance-fDiscount);
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Based on the original <code>POSApp</code> developed in
+Chapter <a href="#A371064_1_En_2_Chapter.html">2</a>, we want the animated indicator
+and printing label to appear when the user prints an invoice. In the
+MVVM design, this means that the View needs to know when to update the
+status of the controls, which is received from the ViewModel. Once
+again, the ProSu framework developed earlier is handy here. The
+ViewModel will notify the View to update the status of the components.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+A similar behavior is expected after the invoice has been printed. We
+need to declare a new interface action in <code>Model.ProSu.InterfaceActions</code>,
+as follows.
+
+
+
+<p>
+<img src="A371064_1_En_7_Figd_HTML.gif" alt="A371064_1_En_7_Figd_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+The <code>ViewModel.Invoice</code>
+unit manipulates the state of the View, accesses the Model, and
+implements the View logic.
+
+
+
+<p>
+<img src="A371064_1_En_7_Fige_HTML.gif" alt="A371064_1_En_7_Fige_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>View.Invoice</code>, we
+process the notifications in the <code>NotificationFromProvider</code>
+procedure and write the <code>PrintInvoice</code> click
+event.
+
+
+
+
+<pre>type
+TSalesInvoiceForm = class(TForm)
+...
+procedure ButtonPrintInvoiceClick(Sender: TObject);
+private
+...
+end;
+...
+procedure TSalesInvoiceForm.ButtonPrintInvoiceClick(Sender: TObject);
+begin
+fViewModel.PrintInvoice;
+end;
+...
+procedure TSalesInvoiceForm.NotificationFromProvider(
+const notifyClass: INotificationClass);
+...
+begin
+if notifyClass is TNotificationClass then
+begin
+tmpNotifClass:=notifyClass as TNotificationClass;
+if actInvoiceItemsChanges in tmpNotifClass.Actions then
+UpdateInvoiceGrid;
+if actPrintingStart in tmpNotifClass.Actions then
+begin
+AniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;
+LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;
+end;
+if actPrintingFinish in tmpNotifClass.Actions then
+begin
+ShowMessage('Invoice Printed');
+AniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;
+LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;
+self.Close;
+end;
+end;
+...
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+The last thing we need to do is update the total sales figure in the
+<code>MainForm</code>. This
+time, the <code>InvoiceForm</code> sends a
+message to the <code>MainForm</code> to perform
+the update. In the ProSu design, the <code>InvoiceForm</code> is the
+provider and the <code>MainForm</code> plays the
+role of the subscriber.
+
+
+
+
+ 
+</li>
+<li>
+
+
+
+In <code>View.InvoiceForm</code>, add
+the following code. We also need to declare <code>Model.ProSu.Provider</code>
+in the <code>uses</code>
+clause.
+
+
+
+
+<pre>type
+TSalesInvoiceForm = class(TForm)
+...
+private
+...
+fProvider: IProviderInterface
+...
+procedure UpdateMainBalance;
+public
+property Provider: IProviderInterface read fProvider;
+end;
+...
+implementation
+uses
+...,  Model.ProSu.Provider;
+...
+procedure TSalesInvoiceForm.NotificationFromProvider(
+const notifyClass: INotificationClass);
+...
+begin
+if notifyClass is TNotificationClass then
+begin
+tmpNotifClass:=notifyClass as TNotificationClass;
+if actInvoiceItemsChanges in tmpNotifClass.Actions then
+UpdateInvoiceGrid;
+if actPrintingStart in tmpNotifClass.Actions then
+begin
+AniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;
+LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;
+end;
+if actPrintingFinish in tmpNotifClass.Actions then
+begin
+ShowMessage('Invoice Printed');
+AniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;
+LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;
+UpdateMainBalance;
+self.Close;
+end;
+end;
+...
+end;
+...
+procedure TSalesInvoiceForm.SetViewModel(
+const newViewModel: IInvoiceViewModelInterface);
+begin
+...
+fProvider:=CreateProSuProviderClass;
+end;
+procedure TSalesInvoiceForm.UpdateMainBalance;
+var
+tmpNotificationClass: TNotificationClass;
+begin
+tmpNotificationClass:=TNotificationClass.Create;
+tmpNotificationClass.Actions:=[actUpdateTotalSalesFigure];
+if Assigned(fProvider) then
+fProvider.NotifySubscribers(tmpNotificationClass);
+tmpNotificationClass.Free;
+end;</pre>
+
+
+
+ 
+</li>
+<li>
+
+
+
+Finally, in <code>View.MainForm</code>,
+subscribe the form to the <code>InvoiceForm</code>’s
+provider and retrieve the total sales figure directly from the
+ViewModel.
+
+
+
+
+<p>
+<img src="A371064_1_En_7_Figg_HTML.gif" alt="A371064_1_En_7_Figg_HTML.gif"/>
+</p>
+
+
+<p>
+<img src="A371064_1_En_7_Figf_HTML.gif" alt="A371064_1_En_7_Figf_HTML.gif"/>
+</p>
+
+
+
+
+ 
+</li>
+</ol>
+
+<p>
+The final touch is to create the event for the Cancel button. This is a
+straightforward call to close the <code>View.InvoiceForm</code>.
+</p>
+<p>
+
+</p>
+<pre>type
+TSalesInvoiceForm = class(TForm)
+...
+procedure ButtonCancelClick(Sender: TObject);
+private
+...
+end;
+...
+procedure TSalesInvoiceForm.ButtonCancelClick(Sender: TObject);
+begin
+self.Close;
+end;</pre>
+
+
+
+<h2 class="Heading">Summary</h2>
+<p>
+We have now completed the development of <code>POSApp</code> under the MVVM
+approach. In this chapter, we moved one step ahead from user interaction
+and saw how the MVVM paradigm, the ProSu pattern, and the bi-directional
+exchange of messages among the components of MVVM can help validate user
+input. We implemented different types of validations and evaluated how
+the View and ViewModel can sync when we need to complete processes
+involving different steps, such as when printing an invoice.
+</p>
+
+
+<p></p>
+
+
+
+
+Index
+
+
+
+
+
+A, B, C, D, E, F, G, H
+
+
+
+
+Concept2 performance monitor
+
+
+
+
+
+
+I, J, K
+
+
+
+
+Invoice form
+
+
+deleting an item
+
+
+model
+
+
+view
+
+
+viewmodel
+
+
+dummy variables
+
+
+model
+
+
+setting up
+
+
+view
+
+
+viewmodel
+
+
+
+
+
+
+L
+
+
+
+
+Legacy code
+
+
+
+
+
+
+M, N
+
+
+
+
+Main form
+
+
+dummy variables
+
+
+model
+
+
+view
+
+
+viewmodel
+
+
+
+
+Model-View-ViewModel (MVVM)
+
+
+disabling and hiding elements
+
+
+input validation
+
+
+two-way communication
+
+
+user interaction
+
+
+
+
+Monolithic design
+
+
+
+
+
+
+O
+
+
+
+
+Observer pattern
+
+
+
+
+
+
+P, Q, R
+
+
+
+
+Presentation patterns
+
+
+MVC
+
+
+MVP
+
+
+MVVM
+
+
+
+
+Provider-Subscriber (ProSu) Framework
+
+
+
+
+
+
+S
+
+
+
+
+Separation of concerns (SoC)
+
+
+
+
+
+
+T, U
+
+
+
+
+3-tier application architecture
+
+
+business layer
+
+
+data access layer
+
+
+presentation layer
+
+
+
+
+3-tier application architecture and MVC
+
+
+
+
+3-tier application architecture and MVP
+
+
+
+
+3-tier application architecture and MVVM
+
+
+
+
+
+
+V, W, X, Y, Z
+
+
+
+
+View logic
+
+
+
+
+View state
+
+
+
+
+

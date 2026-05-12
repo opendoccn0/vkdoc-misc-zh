@@ -1,0 +1,3134 @@
+- '
+
+  ![](img/A978-1-4842-2550-9_CoverFigure.jpg)
+
+
+  '
+- "# 面向开发者的 Leap Motion\n\n阿布舍克·南迪\n\n![A434794_1_En_BookFrontmatter_Figa_HTML.png](img/A434794_1_En_BookFrontmatter_Figa_HTML.png)\n\
+  \n作者在本书中引用的所有源代码或其他补充材料均可供读者在[`www.apress.com`](http://www.apress.com)获取。有关如何找到本书源代码的详细信息，请访问[`www.apress.com/source-code/`](http://www.apress.com/source-code/)。读者也可以在\
+  \ SpringerLink 上每章的“补充材料”部分访问源代码。\n\nISBN 978-1-4842-2549-3  \ne-ISBN 978-1-4842-2550-9\
+  \  \nDOI 10.1007/978-1-4842-2550-9  \n美国国会图书馆控制号：2016961313\n\n© 阿布舍克·南迪 2016  \n\
+  本作品受版权保护。出版者保留所有权利，包括全部或部分材料的翻译、重印、插图复用、朗诵、广播、微缩胶片或其他任何物理形式的复制、信息存储与检索的传输、电子改编、计算机软件，或目前已知或今后开发的任何类似或不同方法的权利。\n\
+  \n本书中可能出现商标名称、标识和图像。对于出现的每个商标名称、标识或图像，我们并不使用商标符号，而仅以编辑方式使用这些名称、标识和图像，以维护商标所有者的权益，无意侵犯其商标权。本出版物中使用的商品名称、商标、服务标志及类似术语，即使未被明确标识，也不应被视为对其是否受专有权利保护的立场表达。\n\
+  \n尽管本书中的建议和信息在出版时被认为是真实准确的，但作者、编辑和出版商均不对可能存在的任何错误或遗漏承担法律责任。出版商对本书所含内容不作任何明示或默示的保证。\n\
+  \n本书采用无酸纸印刷\n\n本书通过 Springer Science+Business Media New York 在全球图书贸易中发行，地址：233 Spring\
+  \ Street, 6th Floor, New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：orders-ny@springer-sbm.com，或访问\
+  \ www.springeronline.com。Apress Media, LLC 是一家加利福尼亚有限责任公司，其唯一成员（所有者）是 Springer Science\
+  \ + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是一家特拉华州公司。\n\n\
+  谨以此书献给我的父母。\n\n## 致谢\n\n致我的母亲、父亲、兄弟，以及合著者黛巴什里·昌达。致整个英特尔软件创新者团队、英特尔黑队、微软 MVP 社区。特别感谢鲍勃·达菲，他为我指明了为英特尔做贡献的道路；感谢乌贾瓦尔·库马尔、阿布舍克·纳拉因、我的朋友苏拉夫·拉霍蒂，以及我的另一位创新者同行鲁帕姆·达斯；同时感谢\
+  \ Platino 公司首席执行官皮奇·伊卡萨·佩伦和 Black Gate Games 公司首席执行官约翰·古尔德。\n\n> ——阿布舍克·南迪\n\n致我非常钦佩的皮奇·伊卡萨·佩伦。我喜欢她在游戏开发者社区中声名鹊起的方式，并愿意追随她的脚步。\n\
+  \n> ——黛巴什里·昌达\n\n\n\n## 目录\n\n1.  第 1 章：Leap Motion 简介\n2.  Leap Motion 基础\n3. \
+  \ 轴功能\n4.  Leap Motion 的运动追踪能力\n5.  帧\n6.  手部模型\n7.  手指与工具模型\n8.  手势\n9.  Leap Motion\
+  \ 类型\n10. 小结\n11. 第 2 章：设置 Leap Motion\n12. 下载 Leap Motion SDK\n13. 安装 Leap Motion\
+  \ SDK\n14. Leap Motion 控制面板\n15. 软件日志\n16. 诊断可视化工具\n17. 校准工具\n18. Leap Motion 应用主页\n\
+  19. 小结\n20. 第 3 章：为 Python 设置 Leap Motion\n21. Leap Motion 与 Python\n22. 安装 Python\
+  \ 2.7\n23. 未找到 Python 的问题\n24. 为 Leap Motion 设置 Python\n25. 设置 Sublime Text 编辑器\n\
+  26. 开始编码\n27. 编写一个基本的 Leap Motion 程序\n28. 从 Leap Motion 设备获取数值\n29. 小结\n30. 第 4\
+  \ 章：Leap Motion 与 Java\n31. Java 简述\n32. Eclipse IDE 与 Leap Motion 入门\n33. 安装 Eclipse\n\
+  34. 配置 Eclipse\n35. 在 Eclipse 中开始编码\n36. 小结\n37. 第 5 章：Unity 与 Leap Motion 入门\n\
+  38. Unity 游戏引擎\n39. 下载 Unity\n40. Unity 入门\n41. Google Cardboard 与 Leap Motion 集成\n\
+  42. 小结\n43. 第 6 章：Leap Motion 与 Processing\n44. Processing 简介\n45. 环境\n46. 第一个 Processing\
+  \ 应用\n47. 库\n48. Leap Motion 与 Processing 集成\n49. 导出应用\n50. 小结\n51. 第 7 章：Leap Motion\
+  \ 与 Unreal Engine 4\n52. Unreal Engine 4.13\n53. 创建项目\n54. 启动新项目\n55. 默认 Pawn 类\n\
+  56. 小结\n57. 第 8 章：更多关于 Unreal Engine 4 与 Leap Motion 的内容\n58. 扩展项目\n59. 小结\n60.\
+  \ 第 9 章：为 JavaScript 设置 Leap Motion\n61. JavaScript 与 Leap Motion 传感器\n62. CSS 可视化工具\n\
+  63. 使用 ThreeJS\n64. Windows 10 UWP 与 Leap Motion 控制器\n65. 小结\n66. 索引\n67. 内容概览\n\
+  68. 关于作者\n69. 关于技术审校者\n70. 致谢\n71. 第 1 章：Leap Motion 简介\n72. 第 2 章：设置 Leap Motion\n\
+  73. 第 3 章：为 Python 设置 Leap Motion\n74. 第 4 章：Leap Motion 与 Java\n75. 第 5 章：Unity\
+  \ 与 Leap Motion 入门\n76. 第 6 章：Leap Motion 与 Processing\n77. 第 7 章：Leap Motion 与\
+  \ Unreal Engine 4\n78. 第 8 章：更多关于 Unreal Engine 4 与 Leap Motion 的内容\n79. 第 9 章：为\
+  \ JavaScript 设置 Leap Motion\n80. 索引\n81. 关于作者与关于技术审校者\n    - 关于作者\n    - 关于技术审校者\n\
+  \n"
+- '# 1. Leap Motion 简介
+
+
+  电子补充材料 本章在线版本 (doi:[10.1007/978-1-4842-2550-9_1](http://dx.doi.org/10.1007/978-1-4842-2550-9_1))
+  包含补充材料，仅供授权用户使用。
+
+
+  本书致力于展示 Leap Motion 的工作原理以及支持 Leap Motion 的不同编程语言，以及它们所使用的交互技术。我们将提供一份完整指南，帮助您开始使用
+  Unreal 4.13（本书撰写时的最新版本）以及 Unity 进行 Leap Motion 开发。在本书中，我们首先介绍 Leap Motion 控制器（或称传感器），然后介绍不同的
+  Leap Motion 版本。本书将涵盖 Leap Motion 控制器所支持的大量编程语言。
+
+
+  在本章中，我们将介绍 Leap Motion 的基础知识并介绍该设备。然后，我们将讨论它的用途，并介绍 Leap Motion 支持的不同手势。最后，我们将指出本书所涵盖的
+  Leap Motion 的变体。
+
+
+  ## Leap Motion 基础
+
+
+  Leap Motion 控制器是一款独一无二的设备，因为它属于第一代非接触式计算设备。该设备的核心能力是检测手指和手部运动，并生成可用于 VR 游戏开发的空间坐标。
+
+
+  该传感器是一个硬件设备，通过 USB 数据线连接到您的计算机（见图 1-1）。
+
+
+  ![A434794_1_En_1_Fig1_HTML.jpg](img/A434794_1_En_1_Fig1_HTML.jpg)
+
+
+  **图 1-1.** 带 USB 的 Leap Motion 设备
+
+
+  Leap Motion 设备的外观如图 1-2 所示。
+
+
+  ![A434794_1_En_1_Fig2_HTML.jpg](img/A434794_1_En_1_Fig2_HTML.jpg)
+
+
+  **图 1-2.** Leap Motion 设备
+
+
+  您可以看到该设备有多小巧，但它非常强大，能够非常轻松且精确地检测到手和手指传感器的运动。
+
+
+
+
+  '
+- "# 轴功能\n\n让我们来看看 Leap 传感器的轴功能。\n\n学习使用 Leap Motion 最重要的部分是掌握其坐标系统的工作原理。该设备完全支持三维坐标，即\
+  \ `X`、`Y` 和 `Z` 轴。\n\n坐标工作原理如图 1-3 所示。\n\n![A434794_1_En_1_Fig3_HTML.jpg](img/A434794_1_En_1_Fig3_HTML.jpg)\n\
+  \n图 1-3. Leap Motion 的坐标映射\n\nLeap Motion 控制器是参照中心。Leap Motion 坐标的原点位于传感器的顶部中央（见图\
+  \ 1-4）。\n\n![A434794_1_En_1_Fig4_HTML.jpg](img/A434794_1_En_1_Fig4_HTML.jpg)\n\n\
+  图 1-4. Leap Motion 中心原点\n\n对于您正在规划的任何应用程序，您都需要确定哪些坐标值效果最佳。Leap Motion 传感器的范围是一个倒金字塔形，其顶点始于\
+  \ Leap Motion 传感器的中心。\n\n交互框为 Leap Motion 的范围创建了一个矩形区域，可供您的应用程序使用，称为直线区域。\n\n要映射\
+  \ 2D 和 3D 坐标，必须首先对需要映射的点进行归一化。我们获得的归一化值有助于确定范围。乘法在调整应用程序的可访问性方面起着至关重要的作用。以下代码展示了如何在\
+  \ 2D 中进行映射；这只是默认代码。\n\n```\nint appWidth = 800;\nint appHeight = 600;\nInteractionBox\
+  \ iBox = leap.Frame().InteractionBox;\nif(leap.Frame().Hands.Count > 0){\n    Hand\
+  \ hand = leap.Frame().Hands[0];\n    Finger finger = hand.Fingers[1];\n    Leap.Vector\
+  \ leapPoint = finger.StabilizedTipPosition;\n    Leap.Vector normalizedPoint = iBox.NormalizePoint(leapPoint,\
+  \ false);\n    float appX = normalizedPoint.x * appWidth;\n    float appY = (1 -\
+  \ normalizedPoint.y) * appHeight;\n    //z 坐标在此未使用\n}\n```\n\n清单 1-1. 在 C# 中进行 2D\
+  \ 映射的默认代码\n\n在示例代码中，您可以看到我们首先使用高度和宽度声明了范围。然后，我们像所示那样声明交互框，读取 `Hand` 和 `Finger` 值，最后归一化交互框点的范围。\n\
+  \n下一个代码示例展示了我们如何进行三维映射。在第一个示例中，我们没有使用 `Z` 轴，因为我们在 2D 环境中工作。当使用 3D 映射时，我们需要更多信息，因为首先需要决定应用哪一条手部规则——左手规则还是右手规则——然后我们必须相应地缩放数值。让我们检查清单\
+  \ 1-2 中的默认代码。\n\n```\nLeap.Vector leapToWorld(Leap.Vector leapPoint, InteractionBox\
+  \ iBox)\n{\n    leapPoint.z *= -1.0f; //右手规则转换为左手规则\n    Leap.Vector normalized\
+  \ = iBox.NormalizePoint(leapPoint, false);\n    normalized += new Leap.Vector(0.5f,\
+  \ 0f, 0.5f); //重新定位原点\n    return normalized * 100.0f; //缩放\n}\n```\n\n上面的代码将交互框缩放到\
+  \ 200 个 3D 单位。\n\n清单 1-2. 坐标的 3D 映射\n\n如果我们想在自由空间中工作，3D 映射至关重要。如果我们想让应用程序更直观、更实用，就必须精确管理交互框及其坐标。当我们查看应用商店（Leap\
+  \ Motion App Home）中的示例应用程序时，我们发现这些应用程序在自由空间中管理得很好。手在自由空间中的可及性非常重要（见图 1-5）。\n\n![A434794_1_En_1_Fig5_HTML.jpg](img/A434794_1_En_1_Fig5_HTML.jpg)\n\
+  \n图 1-5. 在自由空间中管理手部\n\n"
+- '# Leap Motion 的动作追踪能力
+
+
+  在 Leap Motion 的上下文中，动作追踪是一个非常重要的术语。图 1-6 展示了根据 Leap Motion 传感器范围定义的 3D 和 2D 空间能力。
+
+
+  ![A434794_1_En_1_Fig6_HTML.jpg](img/A434794_1_En_1_Fig6_HTML.jpg)
+
+
+  图 1-6. Leap Motion 控制器的动作追踪能力
+
+
+  ## 帧
+
+
+  `Frame` 对象描述了由 Leap Motion 传感器范围描绘的整体运动。它为 Leap Motion 的工作原理增添了逻辑。
+
+
+  ## 手部模型
+
+
+  手部模型提供了关于检测到的手部的位置、特征和运动的信息，包括与该手部关联的手指和工具列表。
+
+
+  ## 手指与工具模型
+
+
+  Leap Motion 控制器的活动通过手指和工具使用三个列表之一来捕获：`Pointables`、`Fingers` 和 `Tools`。
+
+
+  ## 手势
+
+
+  Leap Motion 传感器旨在识别一些预定义的手势，并相应地捕获数据帧（见图 1-7）。
+
+
+  ![A434794_1_En_1_Fig7_HTML.jpg](img/A434794_1_En_1_Fig7_HTML.jpg)
+
+
+  图 1-7. Leap Motion 手势
+
+
+  ### 圆形手势
+
+
+  图 1-8 展示了一根手指正在做出圆形手势。Leap Motion 的圆形手势可以由左手和右手的手指执行。
+
+
+  ![A434794_1_En_1_Fig8_HTML.jpg](img/A434794_1_En_1_Fig8_HTML.jpg)
+
+
+  图 1-8. 圆形手势
+
+
+  ### 滑动手势
+
+
+  手或手指的线性运动称为滑动手势（图 1-9）。滑动有四种类型：上、下、左、右。
+
+
+  ![A434794_1_En_1_Fig9_HTML.jpg](img/A434794_1_En_1_Fig9_HTML.jpg)
+
+
+  图 1-9. 滑动手势
+
+
+  ### 按键手势
+
+
+  Leap 传感器可以识别手指在按键上的敲击手势，它逻辑上称之为按键手势（图 1-10）。
+
+
+  ![A434794_1_En_1_Fig10_HTML.jpg](img/A434794_1_En_1_Fig10_HTML.jpg)
+
+
+  图 1-10. 按键手势
+
+
+  ### 屏幕点按手势
+
+
+  Leap Motion 传感器也能识别快速点按其屏幕作为一个移动手势（图 1-11）。
+
+
+  ![A434794_1_En_1_Fig11_HTML.jpg](img/A434794_1_En_1_Fig11_HTML.jpg)
+
+
+  图 1-11. 屏幕点按手势
+
+
+  '
+- '# Leap Motion 类型
+
+
+  Leap Motion 传感器自首次发布以来已经历了变化。随着 Orion 单元（其虚拟现实偏移组件）的推出，它又向前迈进了一步。本书通常涵盖较早版本的 Leap
+  Motion 设备——V2。我们将使用新的 SDK，它集成了对 Orion VR 的支持，但也适用于较早版本的 Leap Motion。
+
+
+  您将在第 2 章下载新的 SDK；您会看到它集成了 Orion 功能；虽然我们也可以在 Leap Motion V2 上使用它，但它与 Orion 配合使用效果最佳。
+
+
+  Leap Motion 网站（[`www.leapmotion.com/`](https://www.leapmotion.com/)）现已反映了 Orion
+  版本（图 1-12）。
+
+
+  ![A434794_1_En_1_Fig12_HTML.jpg](img/A434794_1_En_1_Fig12_HTML.jpg)
+
+
+  图 1-12. Leap Motion Orion VR
+
+
+  Orion 是硬件和软件的结合，为 VR 应用提供了非常便捷的手部追踪技术。它运行在较低的延迟上，从而支持更广的范围。
+
+
+  Orion 目前支持以下 VR 设备：
+
+
+  *   Oculus Rift DK2
+
+  *   Oculus Rift CV1
+
+  *   HTC Vive
+
+
+  '
+- '# 总结
+
+
+  在本章中，我们介绍了 Leap Motion 控制器以及目前可用的类型。我们还概述了由 Leap Motion 控制的空间范围。最后，我们介绍了 Leap Motion
+  的 Orion Beta 版。
+
+
+
+
+  '
+- '# 2. 设置 Leap Motion
+
+
+  在上一章中，我们向您介绍了 Leap Motion 传感器的一些基础知识及其不同的硬件更新。在本章中，我们将详细介绍如何为 Windows SDK 设置 Leap
+  Motion，首先从获取 SDK 的位置开始。
+
+
+  本章将从 Leap Motion 网站（`https://www.leapmotion.com/`）开始，您可以在该网站找到开始使用的所有详细信息。通过该链接，我们将安装
+  Leap Motion 和 Orion SDK。安装完成后，我们将检查 Leap Motion SDK 控制面板上的工具。然后，我们将简要了解在哪里可以找到适用于
+  SDK 的其他软件，以扩展 Leap Motion 的功能。
+
+
+  ## 下载 Leap Motion SDK
+
+
+  我们将首先了解 Leap Motion 网站的外观，然后探讨网站中的重要信息。让我们看一下着陆页（图 2-1）。
+
+
+  ![A434794_1_En_2_Fig1_HTML.jpg](img/A434794_1_En_2_Fig1_HTML.jpg)
+
+
+  图 2-1. Leap Motion 网站
+
+
+  在 Leap Motion 的主页上，您可以看到两个开始的链接：一个是“观看视频”，另一个是“立即购买”（图 2-2）。“观看视频”链接将演示 Leap Motion
+  Orion 的工作原理；“立即购买”链接将带我们进入一个页面，我们可以在该页面购买 Leap Motion 传感器。
+
+
+  ![A434794_1_En_2_Fig2_HTML.jpg](img/A434794_1_En_2_Fig2_HTML.jpg)
+
+
+  图 2-2. 网站中引入 Orion 选项
+
+
+  网站的下一部分提供了有关 Leap Motion Orion 的详细信息。
+
+
+  单击“Introducing Orion-The Future Of VR”将带您进入一个包含 Orion 信息的页面（`https://developer.leapmotion.com/orion`）。在此处，您可以单击“下载
+  Beta 版”（图 2-3）。
+
+
+  ![A434794_1_En_2_Fig3_HTML.jpg](img/A434794_1_En_2_Fig3_HTML.jpg)
+
+
+  图 2-3. 关于 Orion Beta 版的信息
+
+
+  Orion Beta 页面提供了大量关于使用 Beta SDK 的信息。当您选择“下载 Beta 版”时，它将带您进入可以下载 Orion Beta SDK 的页面（图
+  2-4）。
+
+
+  ![A434794_1_En_2_Fig4_HTML.jpg](img/A434794_1_En_2_Fig4_HTML.jpg)
+
+
+  图 2-4. Orion Beta 下载链接
+
+
+  正如您在网站上所见，Leap Motion 传感器的重点正通过其最新发布的 Orion SDK 更多地转向 VR。在下一节中，您将看到如何为 Leap Motion
+  安装 SDK。
+
+
+  ## 安装 Leap Motion SDK
+
+
+  打开 Leap Motion 传感器包装，并通过 USB 线将其连接到您的 PC 或笔记本电脑，如图 2-5 所示。
+
+
+  ![A434794_1_En_2_Fig5_HTML.jpg](img/A434794_1_En_2_Fig5_HTML.jpg)
+
+
+  图 2-5. 已连接的 Leap Motion 控制器
+
+
+  您将看到一个信息屏幕，其中会引导您到一个链接（`https://www.leapmotion.com/setup`，如图 2-6 所示）。
+
+
+  ![A434794_1_En_2_Fig6_HTML.jpg](img/A434794_1_En_2_Fig6_HTML.jpg)
+
+
+  图 2-6. 下载 SDK 的链接
+
+
+  在此处，下载安装程序，然后运行 exe 文件（图 2-7）。
+
+
+  ![A434794_1_En_2_Fig7_HTML.jpg](img/A434794_1_En_2_Fig7_HTML.jpg)
+
+
+  图 2-7. 运行安装文件
+
+
+  安装将启动。您需要单击“下一步”，如图 2-8 所示。
+
+
+  ![A434794_1_En_2_Fig8_HTML.jpg](img/A434794_1_En_2_Fig8_HTML.jpg)
+
+
+  图 2-8. Leap Motion 控制器安装程序启动画面
+
+
+  接受许可协议，然后单击“我同意”（图 2-9）。
+
+
+  ![A434794_1_En_2_Fig9_HTML.jpg](img/A434794_1_En_2_Fig9_HTML.jpg)
+
+
+  图 2-9. 接受许可协议
+
+
+  上一步之后，安装开始；它将自动继续安装重要文件（图 2-10）。
+
+
+  ![A434794_1_En_2_Fig10_HTML.jpg](img/A434794_1_En_2_Fig10_HTML.jpg)
+
+
+  图 2-10. 安装开始
+
+
+  安装程序会告知您在安装过程中需要遵循的更多步骤（图 2-11）。
+
+
+  ![A434794_1_En_2_Fig11_HTML.jpg](img/A434794_1_En_2_Fig11_HTML.jpg)
+
+
+  图 2-11. 重要安装继续
+
+
+  在下一步中，您可以看到安装即将完成，接下来它将尝试安装 Leap Motion SDK 的硬件驱动程序（图 2-12）。您需要单击“安装”，以便 Leap Motion
+  SDK 和传感器同步并准备好使用。
+
+
+  ![A434794_1_En_2_Fig12_HTML.jpg](img/A434794_1_En_2_Fig12_HTML.jpg)
+
+
+  图 2-12. 使 Leap Motion 设备被识别
+
+
+  在最后一步中，您可以看到 Leap Motion SDK 已安装，您已准备好与 Leap Motion 传感器和编程接口一起工作（图 2-13）。
+
+
+  ![A434794_1_En_2_Fig13_HTML.jpg](img/A434794_1_En_2_Fig13_HTML.jpg)
+
+
+  图 2-13. SDK 安装完成
+
+
+  ## Leap Motion 控制面板
+
+
+  我们现在将查看 Leap Motion 控制面板。在您为 Orion 安装 SDK 后，更新后的 Leap Motion 控制面板即可使用。在系统托盘中，右键单击
+  Leap Motion 图标，然后选择“设置”，如图 2-14 所示。
+
+
+  ![A434794_1_En_2_Fig14_HTML.jpg](img/A434794_1_En_2_Fig14_HTML.jpg)
+
+
+  图 2-14. 右键单击 Leap Motion 图标以访问 Leap Motion 的设置
+
+
+  在控制面板中，您可以看到对校准和 Leap Motion 其他重要功能以及验证 Leap Motion 设备是否正常工作有用的选项卡。
+
+
+  “常规”选项卡提供了有关使用 Leap Motion 传感器 SDK 的重要介绍性信息。在设置 Leap Motion SDK 和 Leap Motion 时，您可以在“故障排除”选项卡上重新校准设备来检查进度详细信息，如图
+  2-15 所示。要重复该过程，请再次单击“重新校准设备”。
+
+
+  ![A434794_1_En_2_Fig15_HTML.jpg](img/A434794_1_En_2_Fig15_HTML.jpg)
+
+
+  图 2-15. 我们可以重新校准设备
+
+
+  当您首次设置 Leap Motion 设备时，校准状态即告完成（图 2-16）。
+
+
+  ![A434794_1_En_2_Fig16_HTML.jpg](img/A434794_1_En_2_Fig16_HTML.jpg)
+
+
+  图 2-16. 设备状态完美
+
+
+  ### 软件日志
+
+
+  在这里，您可以找到有关 Leap Motion 设备在您计算机上工作方式的所有信息。软件日志显示所有跟踪、软件更新、固件更新（根据需要）以及设备诊断信息。
+
+
+  要显示软件日志，请单击“显示软件日志”按钮，如图 2-17 所示。然后您将看到有关设备的有价值信息。
+
+
+  ![A434794_1_En_2_Fig17_HTML.jpg](img/A434794_1_En_2_Fig17_HTML.jpg)
+
+
+  图 2-17. Leap Motion 软件日志
+
+
+  ### 诊断可视化工具
+
+
+  诊断可视化工具显示 Leap Motion 的状态及其跟踪能力。要使用它，请在 Leap Motion 传感器前挥动您的手，以检查传感器是否工作（图 2-18）。
+
+
+  ![A434794_1_En_2_Fig18_HTML.jpg](img/A434794_1_En_2_Fig18_HTML.jpg)
+
+
+  图 2-18. 诊断可视化工具
+
+
+  ### 校准工具
+
+
+  我们要检查的下一个工具是 Leap Motion 校准工具（图 2-19）。在此工具中，您将被指示将 Leap Motion 对准一个平坦的反射面，以便您可以使用校准工具查看
+  Leap Motion 传感器的工作情况。如果通过分数为 80，则表明 Leap Motion 工作正常。要从 Leap 控制面板访问该工具，请单击“故障排除”，然后单击“重新校准设备”以启动校准工具。
+
+
+  ![A434794_1_En_2_Fig19_HTML.jpg](img/A434794_1_En_2_Fig19_HTML.jpg)
+
+
+  图 2-19. Leap Motion 校准工具
+
+
+
+
+  '
+- '# Leap Motion 应用程序主页
+
+
+  最后，让我们快速浏览一下 Leap Motion 应用程序主页。安装 SDK 时，系统会在桌面上创建一个该主页的图标。点击该图标即可启动 Leap Motion
+  应用程序主页；当它连接到互联网后，你会看到许多优秀的应用程序，可用于探索 Leap Motion 的工作原理（图 2-20）。在这里，你可以搜索“playground”、“forms”和“functioning
+  3D”等关键词，以及其他可供选择的选项。这是获取 Leap Motion 应用及其功能信息的绝佳起点。
+
+
+  ![A434794_1_En_2_Fig20_HTML.jpg](img/A434794_1_En_2_Fig20_HTML.jpg)
+
+
+  图 2-20. Leap Motion 应用程序主页
+
+
+  ## 本章小结
+
+
+  在本章中，你了解了如何在 Windows 操作系统中安装 Leap Motion SDK，以及如何使用 Leap Motion 提供的软件（用于校准 Leap
+  Motion 传感器）来获取其传感能力。既然你已经通过本章概述了解了 Leap Motion SDK 的工作原理，那么在下一章中，我们将开始学习编程语言。
+
+
+  '
+- '# 3. 为 Python 设置 Leap Motion
+
+
+  在上一章中，你了解了如何在 Windows 计算机上安装 Leap Motion SDK；现在，我们将着手为 Python 设置 Leap Motion SDK。首先，我们需要安装一些重要的
+  Python 更新，这些更新是让你的 Leap Motion 被识别并与之交互所必需的。需要注意的是，与 Leap Motion v1 版本兼容的 Python
+  安装版本是 Python 2.7。在本章中，我们将首先向你展示如何为 Python 设置 Leap Motion，然后介绍一些简单的程序，用以演示 Python
+  语言如何与 Leap Motion 传感器协同工作。
+
+
+  ## Leap Motion 与 Python
+
+
+  本书的 Leap Motion 开发之旅从 Python 语言开始。我们想展示 Leap Motion 如何与不同的编程语言协同工作，以及将 Leap Motion
+  与不同语言集成是多么容易。因此，我们选择从 Python 开始，因为它既简单，当然也非常强大。
+
+
+  Python 是一种强大的动态编程语言，在构建应用程序逻辑时，能够将面向对象的流程融入编程结构中。Python 最重要的是，我们可以用很少的代码行，非常简单地编写和表达我们的编码逻辑。Python
+  在不同操作系统中使用起来非常方便。Python 的另一个重要特点是它是一种开源语言。图 3-1 展示了我们如何将 Leap Motion SDK 与 Python
+  集成。
+
+
+  ![A434794_1_En_3_Fig1_HTML.jpg](img/A434794_1_En_3_Fig1_HTML.jpg)
+
+
+  图 3-1. Leap Motion Python 应用程序
+
+
+  要开始学习，我们先来看看 Leap Motion Python 应用程序的工作流程。
+
+
+  1.  首先，我们需要确保 Leap Motion 传感器已连接到计算机，并且已安装 Leap Motion SDK。
+
+  2.  由于我们使用的是早期版本的 Leap Motion，因此需要指定 Python 的安装版本。这个早期 Leap Motion 所需的 Python 版本是
+  Python 2.7。你需要确保计算机中已安装 Python 2.7 版本。
+
+  3.  下一步是创建一个文件夹，用于存放使用 Python 编写的 Leap Motion SDK 程序。
+
+  4.  接着，你必须将 Python 添加到计算机的环境变量路径中。完成后，将必要的 DLL 文件复制到你创建的文件夹中。
+
+  5.  使用文本编辑器，你可以开始用 Python 编写程序。由于 Leap Motion SDK 已将所有 DLL 文件就位，你可以使用命令提示符运行该程序并查看其输出。
+
+
+  这就是使用 Leap Motion SDK 的 Python 应用程序的完整流程。在接下来的几节中，我们将更详细地介绍每一步。
+
+
+  ## 安装 Python 2.7
+
+
+  在本节中，我们将安装并配置 Python 2.7，以便它可以用于 Leap Motion SDK。我们首先访问网页链接下载 Python 2.7（[`https://www.Python.org/downloads/release/Python-2710/`](https://www.python.org/downloads/release/python%2D2710/)）。
+
+
+  **注意**：你也可以在谷歌上搜索 Python 2.7。
+
+
+  现在，我们下载 Python 2.7 的安装程序（见图 3-2）。
+
+
+  ![A434794_1_En_3_Fig2_HTML.jpg](img/A434794_1_En_3_Fig2_HTML.jpg)
+
+
+  图 3-2. 下载 Python 2.7 安装程序
+
+
+  接下来，点击“Install”开始安装 Python MSI 包（图 3-3）。
+
+
+  ![A434794_1_En_3_Fig3_HTML.jpg](img/A434794_1_En_3_Fig3_HTML.jpg)
+
+
+  图 3-3. 安装 Python 2.7 的 MSI
+
+
+  在下一步中，安装开始，你可以选择“Install for All Users”（为所有用户安装）或“Install Just for Me”（仅为当前用户安装），然后点击“Next”（图
+  3-4）。
+
+
+  ![A434794_1_En_3_Fig4_HTML.jpg](img/A434794_1_En_3_Fig4_HTML.jpg)
+
+
+  图 3-4. 安装 Python 2.7
+
+
+  在接下来的步骤中，选择安装的目标目录，然后点击“Next”（图 3-5）。
+
+
+  ![A434794_1_En_3_Fig5_HTML.jpg](img/A434794_1_En_3_Fig5_HTML.jpg)
+
+
+  图 3-5. 选择目标目录
+
+
+  在下一步中，你可以自定义安装。自定义完成后，点击“Next”继续（图 3-6）。
+
+
+  ![A434794_1_En_3_Fig6_HTML.jpg](img/A434794_1_En_3_Fig6_HTML.jpg)
+
+
+  图 3-6. 自定义 Python 安装
+
+
+  在下一步中，Python 2.7 会配置必要的工具（图 3-7）。
+
+
+  ![A434794_1_En_3_Fig7_HTML.jpg](img/A434794_1_En_3_Fig7_HTML.jpg)
+
+
+  图 3-7. 配置 Python 工具
+
+
+  在最后一步，你将看到安装完成；点击“Finish”（图 3-8）。
+
+
+  ![A434794_1_En_3_Fig8_HTML.jpg](img/A434794_1_En_3_Fig8_HTML.jpg)
+
+
+  图 3-8. 安装完成
+
+
+  ## Python 未找到的问题
+
+
+  安装完 Python 2.7 后，第一步是检查安装和版本是否正常工作。因此，打开命令提示符并输入：
+
+
+  ```
+
+  Python --version
+
+  ```
+
+
+  如果你收到如下错误信息：
+
+
+  ```
+
+  ''Python'' is not recognized as an internal or external command, operable program
+  or batch file.
+
+  ```
+
+
+  问题在于需要添加操作系统的 Python 环境变量。
+
+
+  你需要复制计算机上 Python 的安装位置，并将其添加到 `path` 变量中。路径的复制方法如图 3-9 所示。
+
+
+  ![A434794_1_En_3_Fig9_HTML.jpg](img/A434794_1_En_3_Fig9_HTML.jpg)
+
+
+  图 3-9. 复制 Python 的位置
+
+
+  现在，进入计算机的环境变量选项添加路径。右键点击“此电脑”，然后依次进入“属性” → “高级系统设置” → “环境变量”（见图 3-10）。
+
+
+  ![A434794_1_En_3_Fig10_HTML.jpg](img/A434794_1_En_3_Fig10_HTML.jpg)
+
+
+  图 3-10. 进入环境变量选项
+
+
+  现在，将复制的 Python 位置添加到 `PATH` 变量中，然后点击“确定”，如图 3-11 所示。
+
+
+  ![A434794_1_En_3_Fig11_HTML.jpg](img/A434794_1_En_3_Fig11_HTML.jpg)
+
+
+  图 3-11. 编辑路径变量
+
+
+  重新启动命令提示符，你就可以开始使用 Python 2.7 了。
+
+
+
+
+  '
+- '# 为 Leap Motion 配置 Python
+
+
+  接下来，你需要创建一个文件夹来存放 Leap Motion 程序。进入你安装 Leap Motion SDK 的文件夹，如图 3-12 所示。
+
+
+  ![A434794_1_En_3_Fig12_HTML.jpg](img/A434794_1_En_3_Fig12_HTML.jpg)
+
+
+  图 3-12. 进入 Leap Motion SDK 文件夹内部
+
+
+  进入 `lib` 文件夹，从 `lib` 文件夹中复制 `Leap.py`，并从子文件夹 `x86` 或 `x64`（取决于你的目标架构）中复制 `Leap.DLL`
+  和 `Leap.lib` 文件到你创建的文件夹中（图 3-13）。这些文件有助于运行程序。
+
+
+  ![A434794_1_En_3_Fig13_HTML.jpg](img/A434794_1_En_3_Fig13_HTML.jpg)
+
+
+  图 3-13. 复制文件
+
+
+  现在，将这些文件粘贴到你创建的文件夹中（图 3-14）。
+
+
+  ![A434794_1_En_3_Fig14_HTML.jpg](img/A434794_1_En_3_Fig14_HTML.jpg)
+
+
+  图 3-14. 复制并粘贴必要文件
+
+
+  现在，你已经准备好为 Leap Motion 设备运行 Python 程序了。
+
+
+  '
+- '# 配置 Sublime Text 编辑器
+
+
+  要编写 Python 代码，你需要一个文本编辑器。请访问下载 Sublime Text 编辑器的网站（[`www.sublimetext.com/`](https://www.sublimetext.com/)）。点击安装程序来配置
+  Sublime Text（图 3-15）。
+
+
+  ![A434794_1_En_3_Fig15_HTML.jpg](img/A434794_1_En_3_Fig15_HTML.jpg)
+
+
+  图 3-15. 安装 Sublime
+
+
+  安装向导会逐步执行，直到安装完成（图 3-16）。
+
+
+  ![A434794_1_En_3_Fig16_HTML.jpg](img/A434794_1_En_3_Fig16_HTML.jpg)
+
+
+  图 3-16. 安装完成
+
+
+  现在，你可以从 Windows 搜索中运行 Sublime Text 程序（图 3-17）。
+
+
+  ![A434794_1_En_3_Fig17_HTML.jpg](img/A434794_1_En_3_Fig17_HTML.jpg)
+
+
+  图 3-17. 运行 Sublime Text 3
+
+
+  '
+- '# 开始编程
+
+
+  到目前为止，我们已经执行了以下步骤来为使用 Leap Motion 编写 Python 应用做好准备：
+
+
+  1. 创建了一个用于存储程序的文件夹。
+
+  2. 复制了使用 Leap Motion SDK 运行 Python 程序所需的 DLL 文件。
+
+  3. 将 Python 路径添加到了环境变量中。
+
+
+  现在，我们还需要完成三个步骤：
+
+
+  1. 使用 Sublime Text 等文本编辑器编写程序。
+
+  2. 使用命令提示符运行程序。
+
+  3. 检查输出结果。
+
+
+  ## 编写一个基本的 Leap Motion 程序
+
+
+  我们的第一个程序只是检查 Leap Motion 传感器是否连接或断开。如果用户按下回车键，程序退出。该程序通过命令提示符执行。
+
+
+  在 Sublime Text 编辑器中运行的代码如图 3-18 所示，你可以看到代码格式化增强了可读性。
+
+
+  ![A434794_1_En_3_Fig18_HTML.jpg](img/A434794_1_En_3_Fig18_HTML.jpg)
+
+
+  图 3-18. Sublime Text 中的程序
+
+
+  让我们尝试运行它。请确保你已经复制了所有必要的 DLL 文件（图 3-19）。
+
+
+  ![A434794_1_En_3_Fig19_HTML.jpg](img/A434794_1_En_3_Fig19_HTML.jpg)
+
+
+  图 3-19. 必要的 DLL 和重要文件
+
+
+  现在，你可以创建文件 `Sample1.py`，并打开命令提示符来运行该程序。
+
+
+  应用的代码如清单 3-1 所示。
+
+
+  ```
+
+  import Leap, sys, thread, time
+
+  from Leap import CircleGesture, KeyTapGesture, ScreenTapGesture, SwipeGesture
+
+  class SampleListener(Leap.Listener):
+
+  finger_names = [''Thumb'', ''Index'', ''Middle'', ''Ring'', ''Pinky'']
+
+  bone_names = [''Metacarpal'', ''Proximal'', ''Intermediate'', ''Distal'']
+
+  state_names = [''STATE_INVALID'', ''STATE_START'', ''STATE_UPDATE'', ''STATE_END'']
+
+  def on_init(self, controller):
+
+  print "Initialized"
+
+  def on_connect(self, controller):
+
+  print "Connected"
+
+  # Enable gestures
+
+  controller.enable_gesture(Leap.Gesture.TYPE_CIRCLE);
+
+  controller.enable_gesture(Leap.Gesture.TYPE_KEY_TAP);
+
+  controller.enable_gesture(Leap.Gesture.TYPE_SCREEN_TAP);
+
+  controller.enable_gesture(Leap.Gesture.TYPE_SWIPE);
+
+  def on_disconnect (self, controller):
+
+  # Note: not dispatched when running in a debugger.
+
+  print "Disconnected"
+
+  def on_exit(self, controller):
+
+  print "Exited"
+
+  def on_frame(self, controller):
+
+  pass
+
+  def state_string(self, state):
+
+  if state == Leap.Gesture.STATE_START:
+
+  return "STATE_START"
+
+  if state == Leap.Gesture.STATE_UPDATE:
+
+  return "STATE_UPDATE"
+
+  if state == Leap.Gesture.STATE_STOP:
+
+  return "STATE_STOP"
+
+  if state == Leap.Gesture.STATE_INVALID:
+
+  return "STATE_INVALID"
+
+  def main():
+
+  # Create a sample listener and controller
+
+  listener = SampleListener()
+
+  controller = Leap.Controller()
+
+  # Have the sample listener receive events from the controller
+
+  controller.add_listener(listener)
+
+  # Keep this process running until Enter is pressed
+
+  print "Press Enter to quit..."
+
+  try:
+
+  sys.stdin.readline()
+
+  except KeyboardInterrupt:
+
+  pass
+
+  finally:
+
+  # Remove the sample listener when done
+
+  controller.remove_listener(listener)
+
+  if __name__ == "__main__":
+
+  main()
+
+  ```
+
+
+  清单 3-1. 使用 Python 测试 Leap Motion 控制器的代码
+
+
+  首先，进入你创建的文件夹并复制必要的文件。
+
+
+  ```
+
+  Microsoft Windows [Version 10.0.10586]
+
+  (c) 2015 Microsoft Corporation . All rights reserved.
+
+  C:\Users\abhis>cd\
+
+  C:\>f:
+
+  F:\>cd F:\LeapPython
+
+  F:\LeapPython>
+
+  ```
+
+
+  接下来，我们使用 `dir` 命令检查目录结构（图 3-20）。这里，我们使用 `Python` 命令与 `Sample1.py` 文件一起运行程序。
+
+
+  ![A434794_1_En_3_Fig20_HTML.jpg](img/A434794_1_En_3_Fig20_HTML.jpg)
+
+
+  图 3-20. 检查文件
+
+
+  当程序运行时，检查 PC 上的连接和断开状态以验证应用的功能（图 3-21）。
+
+
+  ![A434794_1_En_3_Fig21_HTML.jpg](img/A434794_1_En_3_Fig21_HTML.jpg)
+
+
+  图 3-21. 检查功能
+
+
+
+
+  ### 从 Leap Motion 设备获取数据
+
+
+  在接下来的程序中，所有操作都发生在 `onFrame` 函数内。该函数会提供 Leap Motion 传感器的具体数值。程序如代码清单 3-2 所示。
+
+
+  ```
+
+  import Leap, sys, thread, time
+
+  from Leap import CircleGesture, KeyTapGesture, ScreenTapGesture, SwipeGesture
+
+  class SampleListener(Leap.Listener):
+
+  finger_names = [''Thumb'', ''Index'', ''Middle'', ''Ring'', ''Pinky'']
+
+  bone_names = [''Metacarpal'', ''Proximal'', ''Intermediate'', ''Distal'']
+
+  state_names = [''STATE_INVALID'', ''STATE_START'', ''STATE_UPDATE'', ''STATE_END'']
+
+  def on_init(self, controller):
+
+  print "Initialized"
+
+  def on_connect(self, controller):
+
+  print "Connected"
+
+  # Enable gestures
+
+  controller.enable_gesture(Leap.Gesture.TYPE_CIRCLE);
+
+  controller.enable_gesture(Leap.Gesture.TYPE_KEY_TAP);
+
+  controller.enable_gesture(Leap.Gesture.TYPE_SCREEN_TAP);
+
+  controller.enable_gesture (Leap.Gesture.TYPE_SWIPE);
+
+  def on_disconnect(self, controller):
+
+  # Note: not dispatched when running in a debugger.
+
+  print "Disconnected"
+
+  def on_exit(self, controller):
+
+  print "Exited"
+
+  def on_frame(self, controller):
+
+  frame = controller.frame()
+
+  print "Frame ID: " + str(frame.id) \
+
+  + "Timestamp: " + str(frame.timestamp) \
+
+  + "# of Hands: " + str(len(frame.hands)) \
+
+  + "# of Fingers: " + str(len(frame.fingers)) \
+
+  + "# no of Tools: " + str(len(frame.tools)) \
+
+  + "# of Gestures: " + str(len(frame.gestures())) \
+
+  def state_string(self, state):
+
+  if state == Leap.Gesture.STATE_START:
+
+  return "STATE_START"
+
+  if state == Leap.Gesture.STATE_UPDATE:
+
+  return "STATE_UPDATE"
+
+  if state == Leap.Gesture.STATE_STOP:
+
+  return "STATE_STOP"
+
+  if state == Leap.Gesture.STATE_INVALID:
+
+  return "STATE_INVALID"
+
+  def main():
+
+  # Create a sample listener and controller
+
+  listener = SampleListener()
+
+  controller = Leap.Controller()
+
+  # Have the sample listener receive events from the controller
+
+  controller.add_listener(listener)
+
+  # Keep this process running until Enter is pressed
+
+  print "Press Enter to quit..."
+
+  try:
+
+  sys.stdin.readline()
+
+  except KeyboardInterrupt:
+
+  pass
+
+  finally:
+
+  # Remove the sample listener when done
+
+  controller.remove_listener (listener)
+
+  if __name__ == "__main__":
+
+  main()
+
+  代码清单 3-2.
+
+  从 Leap Motion 访问不同参数值的程序
+
+  ```
+
+
+  输出结果如图 3-22 所示。
+
+
+  ![A434794_1_En_3_Fig22_HTML.jpg](img/A434794_1_En_3_Fig22_HTML.jpg)
+
+
+  图 3-22. 不同传感器活动的数值
+
+
+  ## 本章小结
+
+
+  在本章中，我们为 Python 语言配置了 Leap Motion。我们使用 Python 2.7 进行开发。此外，我们还安装了一个文本编辑器（此处为 Sublime
+  Text），以便于开展工作，并提高通过命令提示符运行的代码的可读性。
+
+
+  '
+- '# 结合 Java 使用 Leap Motion
+
+
+  在上一章中，您了解了如何开始使用 Leap Motion 为 Python 开发应用程序；现在，我们的重点将转向使用 Java 语言。本章将先简要介绍 Java，然后引入我们将用于编写
+  Java 应用程序的 IDE——Eclipse。您将看到如何从链接下载 Eclipse，并开始使用开发环境。
+
+
+  ## Java 简介
+
+
+  我们首先简要概述一下 Java 这门语言。Java 是一种跨平台的计算语言，可以扩展到任何操作系统。Java 用途广泛，既可用于嵌入式设备和手机，也可用于企业级服务乃至超级计算机。
+
+
+  Java 可以扩展到许多应用程序、小程序和沙盒环境中，并且可以集成到 HTML 页面中。Java 最重要的部分是 Java 虚拟机（JVM）规范；借助 JVM，Java
+  可以在许多操作系统上运行（见图 4-1）。
+
+
+  ![A434794_1_En_4_Fig1_HTML.jpg](img/A434794_1_En_4_Fig1_HTML.jpg)
+
+
+  图 4-1. JVM 如何帮助解析 Java 程序
+
+
+  Java 的核心理念是“一次编写，到处运行”。Java 是面向对象的、平台无关的、与架构无关的，并且具有很强的可移植性。
+
+
+  在 Java 中，程序不会被编译成可执行文件，而是编译成字节码并以这种形式执行。在文本编辑器或 Eclipse 中，您可以编写扩展名为 `*.java` 的 Java
+  程序；然后 Java 编译器会创建一个 `*.class` 文件，类加载器将 Java 类文件动态加载到 JVM。字节码验证器会在多个不同级别检查字节码。完成整个过程后，字节码就可以被任何原生操作系统使用。图
+  4-2 展示了 Java 程序编译的完整过程。
+
+
+  ![A434794_1_En_4_Fig2_HTML.jpg](img/A434794_1_En_4_Fig2_HTML.jpg)
+
+
+  图 4-2. Java 程序的编译过程
+
+
+  ## 开始使用 Eclipse IDE 和 Leap Motion
+
+
+  本节将介绍如何使用最新的 Eclipse 环境将 Leap Motion 与 Java 集成。我们将介绍 Eclipse Neon 版本，并演示如何从 Eclipse
+  网站下载并配置它。
+
+
+  ### 安装 Eclipse
+
+
+  前往下载 Eclipse Neon IDE 的链接（`https://eclipse.org/`）。点击“下载”按钮安装 IDE（图 4-3）。
+
+
+  ![A434794_1_En_4_Fig3_HTML.jpg](img/A434794_1_En_4_Fig3_HTML.jpg)
+
+
+  图 4-3. 下载 Eclipse Neon
+
+
+  现在以管理员身份运行 Eclipse Neon IDE 的安装程序（图 4-4）。
+
+
+  ![A434794_1_En_4_Fig4_HTML.jpg](img/A434794_1_En_4_Fig4_HTML.jpg)
+
+
+  图 4-4. Eclipse 安装程序
+
+
+  Eclipse Neon IDE 安装程序将开始安装（图 4-5）。
+
+
+  ![A434794_1_En_4_Fig5_HTML.jpg](img/A434794_1_En_4_Fig5_HTML.jpg)
+
+
+  图 4-5. 安装 Eclipse Neon IDE
+
+
+  由于我们将进行 Java 开发，请在下一个屏幕中选择“Eclipse IDE for Java Developers”（图 4-6）。选择此 Java 选项后，它将开始安装并配置
+  Eclipse Neon IDE。
+
+
+  ![A434794_1_En_4_Fig6_HTML.jpg](img/A434794_1_En_4_Fig6_HTML.jpg)
+
+
+  图 4-6. 选择 Java 安装包
+
+
+  现在，选择一个文件夹来存放 Eclipse Neon IDE 的安装文件。您可以选择现有文件夹，也可以创建一个新文件夹（图 4-7）。
+
+
+  ![A434794_1_En_4_Fig7_HTML.jpg](img/A434794_1_En_4_Fig7_HTML.jpg)
+
+
+  图 4-7. Eclipse Neon IDE 安装
+
+
+  现在您已准备好安装 Eclipse Neon IDE；点击“Install”开始安装（图 4-8）。
+
+
+  ![A434794_1_En_4_Fig8_HTML.jpg](img/A434794_1_En_4_Fig8_HTML.jpg)
+
+
+  图 4-8. 点击“Install”
+
+
+  在下一步中，接受协议以继续。准备就绪后，点击“Accept Now”（图 4-9）。
+
+
+  ![A434794_1_En_4_Fig9_HTML.jpg](img/A434794_1_En_4_Fig9_HTML.jpg)
+
+
+  图 4-9. 接受用户协议
+
+
+  安装完成后，您就可以启动 IDE 了（图 4-10）。
+
+
+  ![A434794_1_En_4_Fig10_HTML.jpg](img/A434794_1_En_4_Fig10_HTML.jpg)
+
+
+  图 4-10. 启动 IDE
+
+
+
+
+  ## 设置 Eclipse
+
+
+  点击“启动”后，您将在下一步看到 IDE 首次启动（图 4-11）。
+
+
+  ![A434794_1_En_4_Fig11_HTML.jpg](img/A434794_1_En_4_Fig11_HTML.jpg)
+
+
+  图 4-11. Eclipse Neon 启动
+
+
+  首次启动时，程序会要求选择一个工作区，您将在此保存项目（图 4-12）。
+
+
+  ![A434794_1_En_4_Fig12_HTML.jpg](img/A434794_1_En_4_Fig12_HTML.jpg)
+
+
+  图 4-12. 选择工作区
+
+
+  IDE 已打开，您可以开始使用它了（图 4-13）。
+
+
+  ![A434794_1_En_4_Fig13_HTML.jpg](img/A434794_1_En_4_Fig13_HTML.jpg)
+
+
+  图 4-13. 您已启动 IDE
+
+
+  要开始一个新项目，请点击**文件** → **新建** → **Java 项目**（图 4-14）。
+
+
+  ![A434794_1_En_4_Fig14_HTML.jpg](img/A434794_1_En_4_Fig14_HTML.jpg)
+
+
+  图 4-14. 启动新项目
+
+
+  为项目命名，例如“Example”，然后选择 JRE 版本并点击**下一步**（图 4-15）。
+
+
+  ![A434794_1_En_4_Fig15_HTML.jpg](img/A434794_1_En_4_Fig15_HTML.jpg)
+
+
+  图 4-15. 为项目命名，然后点击下一步
+
+
+  现在您需要进入**库**选项卡，在此处可以添加外部 JAR 文件（图 4-16）。
+
+
+  ![A434794_1_En_4_Fig16_HTML.jpg](img/A434794_1_En_4_Fig16_HTML.jpg)
+
+
+  图 4-16. 选择库选项
+
+
+  您现在可以从此选项卡添加外部 JAR 文件。从 Leap SDK 中选择 `LeapJava.jar` 文件（图 4-17）。
+
+
+  ![A434794_1_En_4_Fig17_HTML.jpg](img/A434794_1_En_4_Fig17_HTML.jpg)
+
+
+  图 4-17. 选择 `LeapJava.jar` 文件
+
+
+  查看 `LeapJava.jar` 文件的内容，最重要的部分是本地库位置（图 4-18）。在下一个界面中，您将看到为什么本地库位置很重要。
+
+
+  ![A434794_1_En_4_Fig18_HTML.jpg](img/A434794_1_En_4_Fig18_HTML.jpg)
+
+
+  图 4-18. 检查 jar 文件的内容
+
+
+  现在选择**本地库位置**选项并点击**编辑**（图 4-19）。我们选择此选项是因为我们需要确定目标构建平台，选项为 x86 或 x64。本书将使用 x64
+  作为目标平台，因为与我使用的机器一样，大多数现代计算机都是 64 位的。
+
+
+  ![A434794_1_En_4_Fig19_HTML.jpg](img/A434794_1_En_4_Fig19_HTML.jpg)
+
+
+  图 4-19. 编辑目标构建平台
+
+
+  选择编辑后，您可以为目标构建平台选择外部文件夹（图 4-20）。
+
+
+  ![A434794_1_En_4_Fig20_HTML.jpg](img/A434794_1_En_4_Fig20_HTML.jpg)
+
+
+  图 4-20. 选择外部文件夹
+
+
+  转到库文件夹，选择目标构建平台为 x86 或 x64（图 4-21）。这是一个重要步骤，因为它允许程序在编译后运行。
+
+
+  ![A434794_1_En_4_Fig21_HTML.jpg](img/A434794_1_En_4_Fig21_HTML.jpg)
+
+
+  图 4-21. 选择目标构建平台
+
+
+  选择构建平台后，点击**确定**（图 4-22）。您现在可以开始编写逻辑代码了。
+
+
+  ![A434794_1_En_4_Fig22_HTML.jpg](img/A434794_1_En_4_Fig22_HTML.jpg)
+
+
+  图 4-22. 点击确定继续
+
+
+  现在检查添加了 `LeapMotion.jar` 文件后创建的项目结构（图 4-23）。现在您可以轻松地为 Leap Motion 编写代码。集成已完成；现在是编码的时候了。
+
+
+  ![A434794_1_En_4_Fig23_HTML.jpg](img/A434794_1_En_4_Fig23_HTML.jpg)
+
+
+  图 4-23. 我们项目的文件结构
+
+
+  ## 开始在 Eclipse 中编码
+
+
+  在上一节中，您为 Leap Motion 传感器设置了 IDE。在本节中，我们将开始 Java 编码。我将向您展示让代码运行起来的基本步骤。最终代码将在本节稍后的代码清单
+  4-1 中展示。
+
+
+  第一步是创建一个类文件，您将在其中编写编码逻辑。这里重要的是添加 Leap Motion 库，以访问 Leap Motion 控制器的重要对象。
+
+
+  打开您的项目，右键点击 `src` 文件夹，然后创建一个新类（图 4-24）。
+
+
+  ![A434794_1_En_4_Fig24_HTML.jpg](img/A434794_1_En_4_Fig24_HTML.jpg)
+
+
+  图 4-24. 为项目创建一个新的类文件
+
+
+  下一步，将类文件命名为 `LeapC` 并为其添加 `main` 方法（图 4-25）。
+
+
+  ![A434794_1_En_4_Fig25_HTML.jpg](img/A434794_1_En_4_Fig25_HTML.jpg)
+
+
+  图 4-25. 为类文件命名
+
+
+  下一步是开始导入将在项目中用到的重要库。要启动导入选项，请输入以下内容：
+
+
+  ```
+
+  import com.leapmotion.leap.*;
+
+  ```
+
+
+  这将添加大多数与 Leap Motion 相关的库。
+
+
+  要捕获手势值，您需要通过该库添加手势功能：
+
+
+  ```
+
+  import java.io.IOException;
+
+  import com.leapmotion.leap.*;
+
+  import com.leapmotion.leap.Gesture.State;
+
+  ```
+
+
+  下一步，您需要扩展 `Listener` 类（图 4-26）。关键字 `extends` 在 Java 中用于实现继承（将父类的属性应用于子类）。一般来说，通过使用
+  `extends`，您可以向现有类添加功能。
+
+
+  ![A434794_1_En_4_Fig26_HTML.jpg](img/A434794_1_En_4_Fig26_HTML.jpg)
+
+
+  图 4-26. 扩展 `Listener` 类
+
+
+  现在您可以添加手势逻辑了（图 4-27）。
+
+
+  ![A434794_1_En_4_Fig27_HTML.jpg](img/A434794_1_En_4_Fig27_HTML.jpg)
+
+
+  图 4-27. 添加手势逻辑
+
+
+  使用 Leap Motion 控制器读取手势的完整代码如代码清单 4-1 所示。
+
+
+  ```
+
+  import java.io.IOException;
+
+  import com.leapmotion.leap.*;
+
+  import com.leapmotion.leap.Gesture.State;
+
+  class LListener extends Listener {
+
+  public void onInit(Controller controller){
+
+  System.out.println("Initialized");
+
+  }
+
+  public void onConnect(Controller controller){
+
+  System.out.println("Connected to Leap Motion");
+
+  controller.enableGesture(Gesture.Type.TYPE_CIRCLE);
+
+  controller.enableGesture(Gesture.Type.TYPE_SWIPE);
+
+  controller.enableGesture(Gesture.Type.TYPE_SCREEN_TAP);
+
+  controller.enableGesture(Gesture.Type.TYPE_INVALID);
+
+  controller.enableGesture(Gesture.Type.TYPE_KEY_TAP);
+
+  }
+
+  public void onDisconnect(Controller controller){
+
+  System.out.println("Leap Motion is disconnected");
+
+  }
+
+  public void onExit(Controller controller){
+
+  System.out.println("Exiting The app");
+
+  }
+
+  }
+
+  public class LeapC {
+
+  public static void main (String[] args) {
+
+  // TODO Auto-generated method stub
+
+  LListener listener =new LListener();
+
+  Controller controller = new Controller();
+
+  controller.addListener(listener);
+
+  System.out.println("Press enter to quit");
+
+  try {
+
+  System.in.read();
+
+  }catch(IOException e){
+
+  e.printStackTrace();
+
+  }
+
+  controller.removeListener(listener);
+
+  }
+
+  }
+
+  ```
+
+
+  **代码清单 4-1.** 通过 Leap Motion 访问手势的代码
+
+
+  程序从扩展 `Listener` 类开始。然后 `onConnect` 方法检查 Leap Motion 可用的所有手势。
+
+
+  如果 Leap Motion 传感器断开连接，我们使用 `onDisconnect` 方法显示一条相关消息。
+
+
+  当应用退出或关闭时，将调用 `onExit` 方法。
+
+
+  确保 Leap Motion 控制器已连接，然后通过 Eclipse 运行程序。输出如下：
+
+
+  ```
+
+  Initialized
+
+  Press enter to quit
+
+  Connected to Leap Motion
+
+  Leap Motion is disconnected
+
+  Connected to Leap Motion
+
+  ```
+
+
+  应用的完整生命周期至此结束。完整生命周期可见图 4-28。
+
+
+  ![A434794_1_En_4_Fig28_HTML.jpg](img/A434794_1_En_4_Fig28_HTML.jpg)
+
+
+  图 4-28. Leap Motion 应用生命周期
+
+
+
+
+  '
+- '# 摘要
+
+
+  本章我们使用 Eclipse IDE 开始接触 Leap Motion 与 Java。你了解了为 Java 使用 Leap Motion 而添加重要库的过程。本章以一个易于扩展的简单程序作为结尾。
+
+
+  '
+- '# 5. 开始使用 Unity 与 Leap Motion
+
+
+  前一章介绍了 Java 对 Leap Motion 的支持。本章我们将展示如何将 Leap Motion 与 Unity 游戏引擎集成。我们将首先了解 Unity
+  的基本功能，然后开始使用 Leap Motion 和 Google Cardboard。
+
+
+  ## Unity 游戏引擎
+
+
+  Unity 是当今业界用途最广泛的游戏引擎之一。它支持 21 个平台（`https://unity3d.com/`）。
+
+
+  Unity 与一些常见平台的控制流程如图 5-1 所示。
+
+
+  ![A434794_1_En_5_Fig1_HTML.jpg](img/A434794_1_En_5_Fig1_HTML.jpg)
+
+
+  图 5-1. Unity 的控制流程
+
+
+  如您所见，Unity 对基于 Windows 的应用程序使用 `Direct3D`，对 Linux 使用 `OpenGL`，对 Android 使用 `OpenGL
+  ES`。
+
+
+  Unity 功能丰富；其中一些最重要的功能如下：
+
+
+  - 逼真的动画
+
+  - 使用 C#、JavaScript 或 Boo 编写脚本
+
+  - 无与伦比的导入管线
+
+  - 完全可扩展的编辑器
+
+  - 状态机
+
+  - 混合树
+
+  - 反向运动学
+
+  - 基于物理的着色
+
+  - 基于 Shuriken 的粒子系统
+
+  - 2D 物理
+
+  - 精灵打包器
+
+  - 自动精灵动画
+
+  - 多线程模拟
+
+  - 高级车辆物理
+
+
+  ## 下载 Unity
+
+
+  你可以从其官网下载 Unity。下载页面如图 5-2 所示。
+
+
+  ![A434794_1_En_5_Fig2_HTML.jpg](img/A434794_1_En_5_Fig2_HTML.jpg)
+
+
+  图 5-2. 下载 Unity
+
+
+  确保 Unity 已安装并设置完毕。下一步，你需要下载 Leap Motion Orion 的核心 Unity 资源（`https://developer.leapmotion.com/unity`），如图
+  5-3 所示。
+
+
+  ![A434794_1_En_5_Fig3_HTML.jpg](img/A434794_1_En_5_Fig3_HTML.jpg)
+
+
+  图 5-3. 下载 Unity Leap Motion 核心资源
+
+
+  ## 开始使用 Unity
+
+
+  让我们从创建一个 Unity 项目开始。首先打开 Unity，为新项目命名，并保持开启 3D 切换选项。将项目命名为 `LeapProject4`（图 5-4）。
+
+
+  ![A434794_1_En_5_Fig4_HTML.jpg](img/A434794_1_En_5_Fig4_HTML.jpg)
+
+
+  图 5-4. 创建新项目
+
+
+  下一步，你会看到项目窗口打开；此时窗口内容为空白（图 5-5）。
+
+
+  ![A434794_1_En_5_Fig5_HTML.jpg](img/A434794_1_En_5_Fig5_HTML.jpg)
+
+
+  图 5-5. 项目窗口已打开
+
+
+  首先，你需要将下载的 Orion Unity 包作为自定义包导入（图 5-6）。
+
+
+  ![A434794_1_En_5_Fig6_HTML.jpg](img/A434794_1_En_5_Fig6_HTML.jpg)
+
+
+  图 5-6. 选择导入包选项
+
+
+  确保你复制了用于安装的正确包（图 5-7）。
+
+
+  ![A434794_1_En_5_Fig7_HTML.jpg](img/A434794_1_En_5_Fig7_HTML.jpg)
+
+
+  图 5-7. Leap Motion Orion 包
+
+
+  现在，将包中的所有文件导入到项目中，并仔细检查所有内容都已复制（图 5-8）。
+
+
+  ![A434794_1_En_5_Fig8_HTML.jpg](img/A434794_1_En_5_Fig8_HTML.jpg)
+
+
+  图 5-8. 导入整个包
+
+
+  复制文件后，你会看到已创建了一个完整的文件结构（图 5-9）。这些文件将用于我们的项目。`Scenes` 文件夹是最重要的一个。
+
+
+  ![A434794_1_En_5_Fig9_HTML.jpg](img/A434794_1_En_5_Fig9_HTML.jpg)
+
+
+  图 5-9. 文件结构
+
+
+  现在，你可以探索可用于 Leap Motion Unity 集成的不同场景（图 5-10）。首先确保 Leap Motion 控制器已连接。在最后一节演示 Google
+  VR 平台之前，我们将先完成 Leap Motion Orion Unity 包的集成。
+
+
+  ![A434794_1_En_5_Fig10_HTML.jpg](img/A434794_1_En_5_Fig10_HTML.jpg)
+
+
+  图 5-10. Leap Motion 项目场景
+
+
+  现在你可以运行项目。运行此场景时，你将通过 Leap Motion 看到如图 5-11 所示的输出。
+
+
+  ![A434794_1_En_5_Fig11_HTML.jpg](img/A434794_1_En_5_Fig11_HTML.jpg)
+
+
+  图 5-11. 项目运行中
+
+
+  现在，你可以通过下载一个包来扩展项目。进入 Unity 的资源商店，搜索“Spiders”。下载免费的“Fantasy Spider”包，如图 5-12 所示。
+
+
+  ![A434794_1_En_5_Fig12_HTML.jpg](img/A434794_1_En_5_Fig12_HTML.jpg)
+
+
+  图 5-12. 下载蜘蛛资源
+
+
+  导入包后，从我们正在处理项目的同一位置的 Assets 文件夹中打开 Fantasy Spider 资源（图 5-13）。
+
+
+  ![A434794_1_En_5_Fig13_HTML.jpg](img/A434794_1_En_5_Fig13_HTML.jpg)
+
+
+  图 5-13. 打开 fantasySpider 资源文件夹
+
+
+  从 Leap Motion 的 `scenes` 文件夹中打开 `Leap_Hands_Demo_AR` 场景，并将 `LMheadmountedRig_AR`
+  对象复制到 FantasySpider 场景中（图 5-14）。
+
+
+  ![A434794_1_En_5_Fig14_HTML.jpg](img/A434794_1_En_5_Fig14_HTML.jpg)
+
+
+  图 5-14. 复制文件
+
+
+  将其粘贴到 Fantasy Spider 场景中，并相应调整 `LMHeadmountedRig_AR` 视图，如图 5-15 所示。
+
+
+  ![A434794_1_En_5_Fig15_HTML.jpg](img/A434794_1_En_5_Fig15_HTML.jpg)
+
+
+  图 5-15. 调整视图
+
+
+  现在运行应用程序，即可看到由 Leap Motion 控制的手出现在蜘蛛群中（图 5-16）。
+
+
+  ![A434794_1_En_5_Fig16_HTML.jpg](img/A434794_1_En_5_Fig16_HTML.jpg)
+
+
+  图 5-16. 运行应用程序
+
+
+
+
+  '
+- '# Google Cardboard 与 Leap Motion 集成
+
+
+  本节将简要演示如何将`Google Cardboard SDK` for Unity（`https://developers.google.com/vr/unity/download`）与`Leap
+  Motion`集成。
+
+
+  **注意：** Google Cardboard 是一款简单且价格亲民的 VR 系统，设置简便且成本低廉。
+
+
+  首先，你需要下载`Google Cardboard Unity SDK`（图 5-17）。该 SDK 能助你在 Unity 中快速上手开发 VR 应用。
+
+
+  ![A434794_1_En_5_Fig17_HTML.jpg](img/A434794_1_En_5_Fig17_HTML.jpg)
+
+
+  图 5-17. Google Cardboard VR
+
+
+  其项目结构或控制流程如图 5-18 所示。
+
+
+  ![A434794_1_En_5_Fig18_HTML.jpg](img/A434794_1_En_5_Fig18_HTML.jpg)
+
+
+  图 5-18. Google Cardboard 完整项目结构
+
+
+  现在，可以开始将`Google VR`包导入 Unity（图 5-19）。
+
+
+  ![A434794_1_En_5_Fig19_HTML.jpg](img/A434794_1_En_5_Fig19_HTML.jpg)
+
+
+  图 5-19. 导入 Google VR Unity 包
+
+
+  打开我们将与`Leap Motion`场景集成的默认头戴式显示器项目文件（图 5-20）。
+
+
+  ![A434794_1_En_5_Fig20_HTML.jpg](img/A434794_1_En_5_Fig20_HTML.jpg)
+
+
+  图 5-20. 运行演示项目
+
+
+  要将`Leap Motion`与 Google Cardboard 集成，需要将演示场景中的某些对象复制到 Leap Motion 场景：`GVR View Main`、`Event
+  System`和`Overlay Canvas`，如图 5-21 所示。
+
+
+  ![A434794_1_En_5_Fig21_HTML.jpg](img/A434794_1_En_5_Fig21_HTML.jpg)
+
+
+  图 5-21. 从演示场景复制对象
+
+
+  粘贴对象后，Leap Motion 场景现在如图 5-22 所示。保存场景。
+
+
+  ![A434794_1_En_5_Fig22_HTML.jpg](img/A434794_1_En_5_Fig22_HTML.jpg)
+
+
+  图 5-22. 复制所有对象后的场景
+
+
+  最后，运行保存的项目，查看其在头戴式显示器中的效果（图 5-23）。
+
+
+  ![A434794_1_En_5_Fig23_HTML.jpg](img/A434794_1_En_5_Fig23_HTML.jpg)
+
+
+  图 5-23. 使用 Google Cardboard VR 包运行场景
+
+
+  ## 本章小结
+
+
+  本章我们介绍了针对 Unity 游戏引擎的`Leap Motion`支持，使用了名为`Orion`的 Unity 包。我们演示了如何在 Unity 中使用该包的示例，并进一步通过`Google
+  Cardboard`平台扩展了`Leap Motion`的 VR 支持功能。
+
+
+  '
+- '# 6. 结合 Processing 使用 Leap Motion
+
+
+  上一章我们讨论了 Unity 游戏平台与`Leap Motion`的集成。本章将简要介绍 Processing 语言，然后集成`Leap Motion`的 Processing
+  库，创建一个示例应用。
+
+
+  ## Processing 简介
+
+
+  Processing 是一种专为创意编程设计的编程语言。作为一门语言，Processing 最重要的特点是它能借助代码让视觉艺术生动起来。它通过让我们直观地看到结果，帮助我们学习计算机编程的基础知识。
+
+
+  Processing 是一门开源语言，可在多个平台上运行。你可以在 Windows、Linux 或 MAC 平台上轻松上手使用 Processing 环境。Processing
+  是一个集成开发环境（IDE），我们在此编程，输出结果是我们所写代码的视觉呈现。我们在 Processing 中编程的基本单元被称为一个草图（sketch）。Processing
+  中保存的文件扩展名为`.pde`。
+
+
+  开发 Processing 语言的灵感最初来源于`OpenGL`。它迅速发展出了一个活跃的社区，并且 Processing 已被扩展以支持多种编程语言（图 6-1）。
+
+
+  ![A434794_1_En_6_Fig1_HTML.jpg](img/A434794_1_En_6_Fig1_HTML.jpg)
+
+
+  图 6-1. Processing 支持的扩展
+
+
+  ### 环境搭建
+
+
+  在本节中，我将展示如何为使用 Processing 做好准备。
+
+
+  #### 在 Windows 中设置环境
+
+
+  Processing 完全免费且开源，你可以从以下链接下载：
+
+
+  `https://processing.org/download/?processing`
+
+
+  本书下载的是 Windows 版本；Processing 同时也支持 Mac 和 Linux 系统。
+
+
+  #### 配置
+
+
+  下载的文件是 Zip 压缩包，你需要将其解压。我使用 Winrar 进行解压。
+
+
+  解压 zip 文件后，会创建一个文件夹，如图 6-2 所示。
+
+
+  ![A434794_1_En_6_Fig2_HTML.jpg](img/A434794_1_En_6_Fig2_HTML.jpg)
+
+
+  图 6-2. Processing 文件夹
+
+
+  打开文件夹，你会看到一个用于运行 Processing 的可执行文件链接（图 6-3）。
+
+
+  ![A434794_1_En_6_Fig3_HTML.jpg](img/A434794_1_En_6_Fig3_HTML.jpg)
+
+
+  图 6-3. Processing 的可执行文件
+
+
+  ### 第一个 Processing 应用
+
+
+  一个 Processing 应用的结构如图 6-4 所示。
+
+
+  ![A434794_1_En_6_Fig4_HTML.jpg](img/A434794_1_En_6_Fig4_HTML.jpg)
+
+
+  图 6-4. Processing 应用的结构
+
+
+  当你开始处理一个 Processing 项目时，有两个函数很重要：`setup()`，用于声明屏幕窗口的大小；以及`draw()`，用于渲染输出。
+
+
+  让我们来看一个简单的示例（代码清单 6-1）。我们将绘制一个椭圆，当按下鼠标时，它会移动。
+
+
+  ```
+
+  void setup() {
+
+  size(1024, 768);
+
+  noSmooth();
+
+  fill(126);
+
+  background(102);
+
+  }
+
+  void draw() {
+
+  if (mousePressed) {
+
+  stroke(255);
+
+  } else {
+
+  stroke(0);
+
+  }
+
+  ellipse(mouseX-30, mouseY, mouseX+30, mouseY);
+
+  ellipse(mouseX, mouseY-30, mouseX, mouseY+30);
+
+  }
+
+  ```
+
+
+  代码清单 6-1. 第一个 Processing 示例的简单代码
+
+
+  单击 IDE 中的“运行”按钮查看输出（图 6-5）。
+
+
+  ![A434794_1_En_6_Fig5_HTML.jpg](img/A434794_1_En_6_Fig5_HTML.jpg)
+
+
+  图 6-5. 在 IDE 中运行程序
+
+
+  输出结果如图 6-6 所示。
+
+
+  ![A434794_1_En_6_Fig6_HTML.jpg](img/A434794_1_En_6_Fig6_HTML.jpg)
+
+
+  图 6-6. 输出结果
+
+
+  ### 库
+
+
+  Processing 的另一个重要方面是其可用的支持功能。这里有超过 100 个额外的库供我们在 Processing 中使用。让我们快速浏览一下 Processing
+  中一些重要的库选项。
+
+
+  从 IDE 中依次选择“草图” ➤ “导入库” ➤ “添加库”，如图 6-7 所示。
+
+
+  ![A434794_1_En_6_Fig7_HTML.jpg](img/A434794_1_En_6_Fig7_HTML.jpg)
+
+
+  图 6-7. 添加库
+
+
+  Processing IDE 中可用的库选项会列出，如图 6-8 所示。
+
+
+  ![A434794_1_En_6_Fig8_HTML.jpg](img/A434794_1_En_6_Fig8_HTML.jpg)
+
+
+  图 6-8. Processing 中的库选项
+
+
+  我们需要搜索的库应包含“Leap”关键字。这将验证 Leap Motion 库是否已安装。如果“状态”列显示绿色对勾，表示已安装（图 6-9）。
+
+
+  ![A434794_1_En_6_Fig9_HTML.jpg](img/A434794_1_En_6_Fig9_HTML.jpg)
+
+
+  图 6-9. 库选项
+
+
+  可以看到 Processing 中有两个库（图 6-10）。
+
+
+  ![A434794_1_En_6_Fig10_HTML.jpg](img/A434794_1_En_6_Fig10_HTML.jpg)
+
+
+  图 6-10. 两个 Leap Motion 库
+
+
+  添加库之后，下一步是添加对它们的引用。我们将为这两个库都提供示例。
+
+
+  ## Leap Motion 与 Processing 集成
+
+
+  图 6-11 展示了 Processing 与`Leap Motion`集成的过程。
+
+
+  ![A434794_1_En_6_Fig11_HTML.jpg](img/A434794_1_En_6_Fig11_HTML.jpg)
+
+
+  图 6-11. Processing Leap 应用流程
+
+
+  要尝试这个流程，让我们检查一个示例。确保 Leap Motion 控制器已连接。
+
+
+  程序代码如代码清单 6-2 所示。
+
+
+
+
+  ```java
+
+  import de.voidplus.leapmotion.*;
+
+  // ======================================================
+
+  // 目录：
+
+  // ├─ 1. 回调函数
+
+  // ├─ 2. 手部
+
+  // ├─ 3. 手臂
+
+  // ├─ 4. 手指
+
+  // ├─ 5. 骨骼
+
+  // ├─ 6. 工具
+
+  // └─ 7. 设备
+
+  // ======================================================
+
+  LeapMotion leap;
+
+  void setup() {
+
+  size(800, 500);
+
+  background(255);
+
+  // ...
+
+  leap = new LeapMotion(this);
+
+  }
+
+  // ======================================================
+
+  // 1. 回调函数
+
+  void leapOnInit() {
+
+  // println("Leap Motion Init");
+
+  }
+
+  void leapOnConnect() {
+
+  // println("Leap Motion Connect");
+
+  }
+
+  void leapOnFrame() {
+
+  // println("Leap Motion Frame");
+
+  }
+
+  void leapOnDisconnect() {
+
+  // println("Leap Motion Disconnect");
+
+  }
+
+  void leapOnExit() {
+
+  // println("Leap Motion Exit");
+
+  }
+
+  void draw() {
+
+  background(255);
+
+  // ...
+
+  int fps = leap.getFrameRate();
+
+  for (Hand hand : leap.getHands ()) {
+
+  // ==================================================
+
+  // 2. 手部
+
+  int     handId             = hand.getId();
+
+  PVector handPosition       = hand.getPosition();
+
+  PVector handStabilized     = hand.getStabilizedPosition();
+
+  PVector handDirection      = hand.getDirection();
+
+  PVector handDynamics       = hand.getDynamics();
+
+  float   handRoll           = hand.getRoll();
+
+  float   handPitch          = hand.getPitch();
+
+  float   handYaw            = hand.getYaw();
+
+  boolean handIsLeft         = hand.isLeft();
+
+  boolean handIsRight        = hand.isRight();
+
+  float   handGrab           = hand.getGrabStrength();
+
+  float   handPinch          = hand.getPinchStrength();
+
+  float   handTime           = hand.getTimeVisible();
+
+  PVector spherePosition     = hand.getSpherePosition();
+
+  float   sphereRadius       = hand.getSphereRadius();
+
+  // --------------------------------------------------
+
+  // 绘制
+
+  hand.draw();
+
+  // ==================================================
+
+  // 3. 手臂
+
+  if (hand.hasArm()) {
+
+  Arm     arm              = hand.getArm();
+
+  float   armWidth         = arm.getWidth();
+
+  PVector armWristPos      = arm.getWristPosition();
+
+  PVector armElbowPos      = arm.getElbowPosition();
+
+  }
+
+  // ==================================================
+
+  // 4. 手指
+
+  Finger  fingerThumb        = hand.getThumb();
+
+  // 或                        hand.getFinger("thumb");
+
+  // 或                        hand.getFinger(0);
+
+  Finger  fingerIndex        = hand.getIndexFinger();
+
+  // 或                        hand.getFinger("index");
+
+  // 或                        hand.getFinger(1);
+
+  Finger  fingerMiddle       = hand.getMiddleFinger();
+
+  // 或                        hand.getFinger("middle");
+
+  // 或                        hand.getFinger(2);
+
+  Finger  fingerRing         = hand.getRingFinger();
+
+  // 或                        hand.getFinger("ring");
+
+  // 或                        hand.getFinger(3);
+
+  Finger  fingerPink         = hand.getPinkyFinger();
+
+  // 或                        hand.getFinger("pinky");
+
+  // 或                        hand.getFinger(4);
+
+  for (Finger finger : hand.getFingers()) {
+
+  // 或              hand.getOutstretchedFingers();
+
+  // 或              hand.getOutstretchedFingersByAngle();
+
+  int     fingerId         = finger.getId();
+
+  PVector fingerPosition   = finger.getPosition();
+
+  PVector fingerStabilized = finger.getStabilizedPosition();
+
+  PVector fingerVelocity   = finger.getVelocity();
+
+  PVector fingerDirection  = finger.getDirection();
+
+  float   fingerTime       = finger.getTimeVisible();
+
+  // ------------------------------------------------
+
+  // 绘制
+
+  // 绘制:
+
+  // finger.draw();  // 执行 drawBones() 和 drawJoints()
+
+  // finger.drawBones();
+
+  // finger.drawJoints();
+
+  // ------------------------------------------------
+
+  // 选择
+
+  switch(finger.getType()) {
+
+  case 0:
+
+  // System.out.println("thumb");
+
+  break;
+
+  case 1:
+
+  // System.out.println("index");
+
+  break;
+
+  case 2:
+
+  // System.out.println("middle");
+
+  break;
+
+  case 3:
+
+  // System.out.println("ring");
+
+  break;
+
+  case 4:
+
+  // System.out.println("pinky");
+
+  break;
+
+  }
+
+  // ================================================
+
+  // 5. 骨骼
+
+  // --------
+
+  // https://developer.leapmotion.com/documentation/java/devguide/Leap_Overview.html#Layer_1
+
+  Bone    boneDistal       = finger.getDistalBone();
+
+  // 或                      finger.get("distal");
+
+  // 或                      finger.getBone(0);
+
+  Bone    boneIntermediate = finger.getIntermediateBone();
+
+  // 或                      finger.get("intermediate");
+
+  // 或                      finger.getBone(1);
+
+  Bone    boneProximal     = finger.getProximalBone();
+
+  // 或                      finger.get("proximal");
+
+  // 或                      finger.getBone(2);
+
+  Bone    boneMetacarpal   = finger.getMetacarpalBone();
+
+  // 或                      finger.get("metacarpal");
+
+  // 或                      finger.getBone(3);
+
+  // ------------------------------------------------
+
+  // 触摸模拟
+
+  int     touchZone        = finger.getTouchZone();
+
+  float   touchDistance    = finger.getTouchDistance();
+
+  switch(touchZone) {
+
+  case -1: // 无
+
+  break;
+
+  case 0: // 悬停
+
+  // println("Hovering (#" + fingerId + "): " + touchDistance);
+
+  break;
+
+  case 1: // 触摸
+
+  // println("Touching (#" + fingerId + ")");
+
+  break;
+
+  }
+
+  }
+
+  // ==================================================
+
+  // 6. 工具
+
+  for (Tool tool : hand.getTools()) {
+
+  int     toolId           = tool.getId();
+
+  PVector toolPosition     = tool.getPosition();
+
+  PVector toolStabilized   = tool.getStabilizedPosition();
+
+  PVector toolVelocity     = tool.getVelocity();
+
+  PVector toolDirection    = tool.getDirection();
+
+  float   toolTime         = tool.getTimeVisible();
+
+  // ------------------------------------------------
+
+  // 绘制:
+
+  // tool.draw();
+
+  // ------------------------------------------------
+
+  // 触摸模拟
+
+  int     touchZone        = tool.getTouchZone();
+
+  float   touchDistance    = tool.getTouchDistance();
+
+  switch(touchZone) {
+
+  case -1: // 无
+
+  break;
+
+  case 0: // 悬停
+
+  // println("Hovering (#" + toolId + "): " + touchDistance);
+
+  break;
+
+  case 1: // 触摸
+
+  // println("Touching (#" + toolId + ")");
+
+  break;
+
+  }
+
+  }
+
+  }
+
+  // ====================================================
+
+  // 7. 设备
+
+  for (Device device : leap.getDevices()) {
+
+  float deviceHorizontalViewAngle = device.getHorizontalViewAngle();
+
+  float deviceVericalViewAngle = device.getVerticalViewAngle();
+
+  float deviceRange = device.getRange();
+
+  }
+
+  }
+
+  ```
+
+
+  **清单 6-2.** 初始化 Processing 演示程序的代码
+
+
+  运行程序时，它首先显示交互运行所需的骨骼、手臂点等内容（图 6-12）。
+
+
+  ![A434794_1_En_6_Fig12_HTML.jpg](img/A434794_1_En_6_Fig12_HTML.jpg)
+
+
+  **图 6-12.** 运行程序
+
+
+  运行程序时，其输出将如图 6-13 所示渲染。
+
+
+  ![A434794_1_En_6_Fig13_HTML.jpg](img/A434794_1_En_6_Fig13_HTML.jpg)
+
+
+  **图 6-13.** 应用程序的输出
+
+
+
+
+  '
+- '# 导出应用程序
+
+
+  现在您可以保存应用程序（图 6-14），并了解如何针对不同操作系统进行导出。
+
+
+  ![A434794_1_En_6_Fig14_HTML.jpg](img/A434794_1_En_6_Fig14_HTML.jpg)
+
+
+  图 6-14. 保存文件
+
+
+  保存文件后，需要从 Processing IDE 中使用“导出”选项进行导出。在 Processing IDE 中，点击“文件” ➤ “导出”。点击“导出”后，将看到可同时导出到
+  Windows 和 Linux 的选项。如图 6-15 所示，勾选 Windows 和 Linux 两项。
+
+
+  ![A434794_1_En_6_Fig15_HTML.jpg](img/A434794_1_En_6_Fig15_HTML.jpg)
+
+
+  图 6-15. 我们将把应用程序导出到 Windows 和 Linux
+
+
+  导出完成后，您会看到 Linux 和 Windows 的文件夹已创建，如图 6-16 所示。
+
+
+  ![A434794_1_En_6_Fig16_HTML.jpg](img/A434794_1_En_6_Fig16_HTML.jpg)
+
+
+  图 6-16. 导出的应用程序
+
+
+  现在双击 `application.windows64`，验证导出后的应用程序能否正常运行。您将看到一个名为 `Example.exe` 的可执行文件（图 6-17），双击运行它。
+
+
+  ![A434794_1_En_6_Fig17_HTML.jpg](img/A434794_1_En_6_Fig17_HTML.jpg)
+
+
+  图 6-17. 导出的应用程序
+
+
+  当应用程序作为 exe 运行时，输出结果如图 6-18 所示。
+
+
+  ![A434794_1_En_6_Fig18_HTML.jpg](img/A434794_1_En_6_Fig18_HTML.jpg)
+
+
+  图 6-18. 运行 exe 文件
+
+
+  ## 本章小结
+
+
+  本章介绍了 Processing 语言，并将其与 Leap Motion 进行了集成。我们还将一个示例应用程序导出到了不同的操作系统。
+
+
+  '
+- '# 虚幻引擎 4 中的 Leap Motion
+
+
+  在上一章中，您学习了如何将 Leap Motion 与 Processing 语言 IDE 集成；本章我们将从游戏开发平台虚幻引擎 4.13 开始讲解。首先介绍如何下载最新版虚幻引擎
+  4 并快速上手，接着探索如何集成 Leap Motion 控制器，最后通过一些项目示例来实践 Leap Motion 与虚幻引擎 4 的集成。
+
+
+  ## 虚幻引擎 4.13
+
+
+  本节我们先获取虚幻引擎 4，并展示安装步骤。要下载虚幻引擎 4，请访问 [`https://www.unrealengine.com/what-is-unreal-engine-4`](https://www.unrealengine.com/what-is-unreal-engine-4)
+  并点击“获取 Unreal”（图 7-1）。
+
+
+  ![A434794_1_En_7_Fig1_HTML.jpg](img/A434794_1_En_7_Fig1_HTML.jpg)
+
+
+  图 7-1. 虚幻引擎 4 的下载链接
+
+
+  我们将使用最新版的虚幻引擎 4（目前为 v.4.13）来开始使用 Leap Motion 和虚幻引擎 4。
+
+
+  您需要提供凭据才能下载虚幻引擎 4。如果您没有 Epic Games 帐户，则需要创建一个。输入凭据后，点击“登录”（图 7-2）。
+
+
+  ![A434794_1_En_7_Fig2_HTML.jpg](img/A434794_1_En_7_Fig2_HTML.jpg)
+
+
+  图 7-2. 登录以开始下载
+
+
+  接受协议以继续（图 7-3）。
+
+
+  ![A434794_1_En_7_Fig3_HTML.jpg](img/A434794_1_En_7_Fig3_HTML.jpg)
+
+
+  图 7-3. 接受最终用户许可协议
+
+
+  下一步，接受最终用户许可协议后，系统会提示您继续进行安装。点击“下载”（图 7-4）。
+
+
+  ![A434794_1_En_7_Fig4_HTML.jpg](img/A434794_1_En_7_Fig4_HTML.jpg)
+
+
+  图 7-4. 下载开始
+
+
+  在下一步中，您将看到启动器已开始安装，并会要求指定安装位置。点击“确定”继续（图 7-5）。
+
+
+  ![A434794_1_En_7_Fig5_HTML.jpg](img/A434794_1_En_7_Fig5_HTML.jpg)
+
+
+  图 7-5. 下载开始
+
+
+  在下一个屏幕上，确认目标位置，然后点击“安装”按钮（图 7-6）。
+
+
+  ![A434794_1_En_7_Fig6_HTML.jpg](img/A434794_1_En_7_Fig6_HTML.jpg)
+
+
+  图 7-6. 确认目标位置正确后，点击“安装”
+
+
+  安装程序会显示其进度（图 7-7）。
+
+
+  ![A434794_1_En_7_Fig7_HTML.jpg](img/A434794_1_En_7_Fig7_HTML.jpg)
+
+
+  图 7-7. Epic Games 启动器正在安装
+
+
+  下一步，安装必备组件（图 7-8）。
+
+
+  ![A434794_1_En_7_Fig8_HTML.jpg](img/A434794_1_En_7_Fig8_HTML.jpg)
+
+
+  图 7-8. 正在安装必备组件
+
+
+  Epic Games 启动器将打开（图 7-9）。
+
+
+  ![A434794_1_En_7_Fig9_HTML.jpg](img/A434794_1_En_7_Fig9_HTML.jpg)
+
+
+  图 7-9. Epic Games 启动器
+
+
+  下一步，您可以选择安装虚幻引擎 4 游戏引擎的版本（图 7-10）。我安装了当前最新发布的版本 4.13。
+
+
+  ![A434794_1_En_7_Fig10_HTML.jpg](img/A434794_1_En_7_Fig10_HTML.jpg)
+
+
+  图 7-10. 虚幻引擎 4 的安装选项
+
+
+  最后一步，我们可以根据需要进行安装配置（图 7-11）。
+
+
+  ![A434794_1_En_7_Fig11_HTML.jpg](img/A434794_1_En_7_Fig11_HTML.jpg)
+
+
+  图 7-11. 虚幻引擎 4.13 正在初始化
+
+
+  ## 创建项目
+
+
+  初始化完成后，您就可以开始创建新项目了。按照以下步骤将 Leap Motion 与虚幻引擎 4 集成：
+
+
+  1. 创建一个新项目。
+
+  2. 打开该项目。
+
+  3. 启用 Leap Motion 插件。
+
+  4. 添加蓝图类。
+
+  5. 然后添加游戏模式。
+
+  6. 最后，添加 Leap Motion 选项。
+
+
+  以一个示例为例，步骤工作流程如图 7-12 所示。
+
+
+  ![A434794_1_En_7_Fig12_HTML.jpg](img/A434794_1_En_7_Fig12_HTML.jpg)
+
+
+  图 7-12. 虚幻引擎项目工作流程
+
+
+  让我们来看一个示例。
+
+
+  首先，创建一个包含空白内容和蓝图选项的新项目（图 7-13）。
+
+
+  ![A434794_1_En_7_Fig13_HTML.jpg](img/A434794_1_En_7_Fig13_HTML.jpg)
+
+
+  图 7-13. 创建一个新项目
+
+
+  您将看到项目按指定方式启动（图 7-14）。
+
+
+  ![A434794_1_En_7_Fig14_HTML.jpg](img/A434794_1_En_7_Fig14_HTML.jpg)
+
+
+  图 7-14. 新项目启动
+
+
+  现在我们来实践一些示例。
+
+
+
+
+  '
+- '# 开始新项目
+
+
+  首先创建一个新项目（图 7-15）。
+
+
+  ![A434794_1_En_7_Fig15_HTML.jpg](img/A434794_1_En_7_Fig15_HTML.jpg)
+
+
+  图 7-15. 创建新项目
+
+
+  选择一个空白项目，将其命名为 `LeapVariationHand`，然后点击 `Create Project`（图 7-16）。
+
+
+  ![A434794_1_En_7_Fig16_HTML.jpg](img/A434794_1_En_7_Fig16_HTML.jpg)
+
+
+  图 7-16. 为项目命名
+
+
+  项目打开后，界面如图 7-17 所示。
+
+
+  ![A434794_1_En_7_Fig17_HTML.jpg](img/A434794_1_En_7_Fig17_HTML.jpg)
+
+
+  图 7-17. 项目打开界面
+
+
+  下一步是搜索 Leap Motion 插件，该插件位于 `Edit ➤ Plugins` 中（图 7-18）。
+
+
+  ![A434794_1_En_7_Fig18_HTML.jpg](img/A434794_1_En_7_Fig18_HTML.jpg)
+
+
+  图 7-18. 初始状态的项目
+
+
+  你还需要在 `Plugins` 选项卡的 `Input Devices` 选项中启用 Leap Motion 插件（图 7-19）。
+
+
+  ![A434794_1_En_7_Fig19_HTML.jpg](img/A434794_1_En_7_Fig19_HTML.jpg)
+
+
+  图 7-19. 启用插件
+
+
+  启用插件后，虚幻引擎 4 需要重启。点击 `Restart Now`（图 7-20）。
+
+
+  ![A434794_1_En_7_Fig20_HTML.jpg](img/A434794_1_En_7_Fig20_HTML.jpg)
+
+
+  图 7-20. 重启虚幻引擎 4
+
+
+  为了保持场景为空，你需要删除椅子对象和桌子（图 7-21），以便看到用于识别的 Leap Motion 手的清晰视图。
+
+
+  ![A434794_1_En_7_Fig21_HTML.jpg](img/A434794_1_En_7_Fig21_HTML.jpg)
+
+
+  图 7-21. 移除物体以保持场景为空
+
+
+  下一步，你将看到场景已清空，此时可以创建一个蓝图类（图 7-22）。
+
+
+  ![A434794_1_En_7_Fig22_HTML.jpg](img/A434794_1_En_7_Fig22_HTML.jpg)
+
+
+  图 7-22. 添加蓝图类
+
+
+  添加蓝图类后，你可以选择添加一个父类；选择 `Game Mode` 并相应命名（图 7-23）。
+
+
+  ![A434794_1_En_7_Fig23_HTML.jpg](img/A434794_1_En_7_Fig23_HTML.jpg)
+
+
+  图 7-23. 选择 Game Mode 作为父类
+
+
+  将游戏模式命名为 `LeapEx`。创建完成后，你会看到一个游戏控制器图标，如图 7-24 所示。`Game Mode` 选项定义了游戏运行的方式，因此我们需要在此处实现
+  Leap Motion 逻辑。
+
+
+  ![A434794_1_En_7_Fig24_HTML.jpg](img/A434794_1_En_7_Fig24_HTML.jpg)
+
+
+  图 7-24. 游戏模式名称
+
+
+  现在进行项目设置，选择 `Maps & Modes ➤ Default Modes`，并将默认游戏模式更改为我们选择的游戏模式名称（图 7-25）。该名称是 `LeapEx`。
+
+
+  ![A434794_1_En_7_Fig25_HTML.jpg](img/A434794_1_En_7_Fig25_HTML.jpg)
+
+
+  图 7-25. 选择游戏模式选项
+
+
+  现在在 `Selected Game Mode` 选项中，你会找到许多可用于与 Leap Motion 传感器交互的已装配手的化身。作为示例，我们将介绍 Leap
+  Motion 传感器的 `Default Pawn Class` 选项。
+
+
+  ## 默认 Pawn 类
+
+
+  Pawn 类是虚幻引擎 4 中所有可由 AI 实现控制的 Actor 的基类，如同游戏场景中的角色一样。可以将 Pawn 组件添加到不同的移动绑定中。如图 7-26
+  所示，选择 Leap 绑定。
+
+
+  ![A434794_1_En_7_Fig26_HTML.jpg](img/A434794_1_En_7_Fig26_HTML.jpg)
+
+
+  图 7-26. 默认 Pawn 类选项
+
+
+  现在你可以从 `Play` 选项以独立模式运行修改后的游戏。游戏启动后如图 7-27 所示。
+
+
+  ![A434794_1_En_7_Fig27_HTML.jpg](img/A434794_1_En_7_Fig27_HTML.jpg)
+
+
+  图 7-27. 游戏开始运行
+
+
+  游戏与 Leap Motion 传感器交互的运行状态如图 7-28 所示。
+
+
+  ![A434794_1_En_7_Fig28_HTML.jpg](img/A434794_1_En_7_Fig28_HTML.jpg)
+
+
+  图 7-28. 游戏以游戏模式运行，并显示已装配的 Leap Motion 手
+
+
+  另一个我们可以尝试的具有不同设置的 Pawn 类变体是“已装配映射”。该选项允许 Leap Motion 传感器获得摄像头视角，因此当我们启用它时，我们将看到如图
+  7-29 所示的功能。它捕获了 Leap Motion 控制器可以覆盖的区域。
+
+
+  ![A434794_1_En_7_Fig29_HTML.jpg](img/A434794_1_En_7_Fig29_HTML.jpg)
+
+
+  图 7-29. Pawn 类的另一个变体
+
+
+  ## 小结
+
+
+  在本章中，我们首先下载并介绍了虚幻引擎 4。然后我们尝试了一个项目，并继续将 Leap Motion 传感器集成到其中。我们还使用了不同的示例来演示如何将 Leap
+  Motion 控制器与虚幻引擎 4 一起使用。
+
+
+  '
+- '# 8. 关于虚幻引擎 4 和 Leap Motion 的更多内容
+
+
+  在上一章中，我们展示了如何将 Leap Motion 与虚幻引擎 4 集成。本章我们将进一步拓展。
+
+
+  ## 扩展项目
+
+
+  将插件内容复制到我们正在处理的主项目中（图 8-1）。
+
+
+  ![A434794_1_En_8_Fig1_HTML.jpg](img/A434794_1_En_8_Fig1_HTML.jpg)
+
+
+  图 8-1. 为内容命名
+
+
+  现在打开插件内容，你会看到已经有一个预定义的蓝图（图 8-2）。
+
+
+  ![A434794_1_En_8_Fig2_HTML.jpg](img/A434794_1_En_8_Fig2_HTML.jpg)
+
+
+  图 8-2. 默认蓝图
+
+
+  在项目设置中，转到 `Engine ➤ Input ➤ Action Mappings`，并将蓝图命名为 `Change_hands`（图 8-3）。
+
+
+  ![A434794_1_En_8_Fig3_HTML.jpg](img/A434794_1_En_8_Fig3_HTML.jpg)
+
+
+  图 8-3. 更改手部绑定
+
+
+  该蓝图的逻辑原理是，每当我们按下键盘上的 `H` 键时，就会看到不同的手（图 8-4）。
+
+
+  ![A434794_1_En_8_Fig4_HTML.jpg](img/A434794_1_En_8_Fig4_HTML.jpg)
+
+
+  图 8-4. 更改引擎输入
+
+
+  现在你需要保存项目（图 8-5）。
+
+
+  ![A434794_1_En_8_Fig5_HTML.jpg](img/A434794_1_En_8_Fig5_HTML.jpg)
+
+
+  图 8-5. 保存项目
+
+
+  用于通过 `h` 键切换手的蓝图如图 8-6 所示。
+
+
+  ![A434794_1_En_8_Fig6_HTML.jpg](img/A434794_1_En_8_Fig6_HTML.jpg)
+
+
+  图 8-6. H 切换事件图
+
+
+  输出结果如图 8-7 所示。当通过 `H` 键切换时，手的外观会发生变化，以便进行 Leap Motion 交互。
+
+
+  ![A434794_1_En_8_Fig7_HTML.jpg](img/A434794_1_En_8_Fig7_HTML.jpg)
+
+
+  图 8-7. 按下 H 键切换手部
+
+
+  再次按下 `H` 键切换结果如图 8-8 所示。
+
+
+  ![A434794_1_En_8_Fig8_HTML.jpg](img/A434794_1_En_8_Fig8_HTML.jpg)
+
+
+  图 8-8. 手部映射的变体
+
+
+  ## 小结
+
+
+  我们在此处通过一个示例进一步扩展了虚幻引擎 4，为将游戏引擎与 Leap Motion 集成提供了更多选项。
+
+
+  '
+- '# 9. 使用 JavaScript 设置 Leap Motion
+
+
+  在本章中，我们将开始介绍 Leap Motion 与 JavaScript 的集成，并了解 ThreeJS 库的用途。最后，我们将在 Windows 10 UWP
+  应用中实现一个 Leap 光标。
+
+
+  ## JavaScript 与 Leap Motion 传感器
+
+
+  HTML5 和 JavaScript 是用于处理 Web 的最佳组合。因此，如果我们想将 Leap Motion 控制器与 Web 应用程序集成，JavaScript
+  是显而易见的选择。使用 JavaScript 和 Leap Motion 编写代码逻辑的简单方法是：在 HTML5 页面中包含 JavaScript 库，并实现你需要应用于
+  Leap Motion 的逻辑。这种方法的流程如图 9-1 所示。
+
+
+  ![A434794_1_En_9_Fig1_HTML.jpg](img/A434794_1_En_9_Fig1_HTML.jpg)
+
+
+  图 9-1. JavaScript 与 Leap Motion 的控制流
+
+
+
+
+  '
+- "# CSS 可视化工具\n\n要构建一个 JavaScript 应用，我们将实现图中概述的逻辑。让我们来看一个 CSS 可视化工具。\n\nCSS 可视化工具是一种使用\
+  \ DOM 元素以及 CSS3 动画和变换，通过 `LeapMotionJS` 框架创建的视觉效果。`LeapMotionJS` 框架可在 GitHub（`https://github.com/leapmotion/leapjs`）上下载。\n\
+  \n下载整个代码仓库，如图 9-2 所示。\n\n![A434794_1_En_9_Fig2_HTML.jpg](img/A434794_1_En_9_Fig2_HTML.jpg)\
+  \  \n_ 图 9-2. 下载仓库 _\n\n当保存完毕后，将得到一个名为 `Leap-js-master.zip` 的压缩文件。使用任意解压工具解压该文件。所有示例都将位于\
+  \ examples 文件夹中（图 9-3）。\n\n![A434794_1_En_9_Fig3_HTML.jpg](img/A434794_1_En_9_Fig3_HTML.jpg)\
+  \  \n_ 图 9-3. Examples 文件夹包含演示程序 _\n\n该应用的代码如程序清单 9-1 所示。我们将使用 `LeapMotion` JavaScript\
+  \ 库，它与 Leap Motion 控制器配合使用。\n\n动画通过使用 CSS3 进行样式设置来实现，手指检测和手部模块在 `style` 标签内完成。其中有\
+  \ `movefinger` 和 `movesphere` 两个函数，它们利用 `LeapJS` 框架进行手指和手部检测。\n\n我们使用 `Leap.loop`\
+  \ 捕获帧数据；在其内容中，我们同时捕获手指和手部数据。\n\n```\nLeap.loop(function (frame) {\n//content\n});\n\
+  ```\n\n_ 程序清单 9-1. Leap 循环 _\n\n代码的另一部分创建用于检测手指和手部运动的点，所有这些都在 CSS3 的能力范围内完成（程序清单\
+  \ 9-2）。\n\n```\nDOM Visualizer - Leap\n\nfunction moveFinger(Finger, posX, posY,\
+  \ posZ) {\nFinger.style.webkitTransform = \"translate3d(\"+posX+\"px, \"+posY+\"\
+  px, \"+posZ+\"px)\";\n}\nfunction moveSphere(Sphere, posX, posY, posZ, rotX, rotY,\
+  \ rotZ) {\nSphere.style.webkitTransform = Sphere.style.mozTransform =\nSphere.style.transform\
+  \ = \"translateX(\"+posX+\"px) translateY(\"+posY+\"px) translateZ(\"+posZ+\"px)\
+  \ rotateX(\"+rotX+\"deg) rotateY(0deg) rotateZ(0deg)\";\n}\nvar fingers = {};\n\
+  var spheres = {};\nLeap.loop(function(frame) {\nvar seenFingers = {};\nvar handIds\
+  \ = {};\nif (frame.hands === undefined ) {\nvar handsLength = 0\n} else {\nvar handsLength\
+  \ = frame.hands.length;\n}\nfor (var handId = 0, handCount = handsLength; handId\
+  \ != handCount; handId++) {\nvar hand = frame.hands[handId];\nvar posX = (hand.palmPosition[0]*3);\n\
+  var posY = (hand.palmPosition[2]*3)-200;\nvar posZ = (hand.palmPosition[1]*3)-400;\n\
+  var rotX = (hand._rotation[2]*90);\nvar rotY = (hand._rotation[1]*90);\nvar rotZ\
+  \ = (hand._rotation[0]*90);\nvar sphere = spheres[hand.id];\nif (!sphere) {\nvar\
+  \ sphereDiv = document.getElementById(\"sphere\").cloneNode(true);\nsphereDiv.setAttribute('id',hand.id);\n\
+  sphereDiv.style.backgroundColor='#'+Math.floor(Math.random()*16777215).toString(16);\n\
+  document.getElementById('scene').appendChild(sphereDiv);\nspheres[hand.id] = hand.id;\n\
+  } else {\nvar sphereDiv =  document.getElementById(hand.id);\nif (typeof(sphereDiv)\
+  \ != 'undefined' && sphereDiv != null) {\nmoveSphere(sphereDiv, posX, posY, posZ,\
+  \ rotX, rotY, rotZ);\n}\n}\nhandIds[hand.id] = true;\n}\nfor (handId in spheres)\
+  \ {\nif (!handIds[handId]) {\nvar sphereDiv =  document.getElementById(spheres[handId]);\n\
+  sphereDiv.parentNode.removeChild(sphereDiv);\ndelete spheres[handId];\n}\n}\nfor\
+  \ (var pointableId = 0, pointableCount = frame.pointables.length; pointableId !=\
+  \ pointableCount; pointableId++) {\nvar pointable = frame.pointables[pointableId];\n\
+  var newFinger = false;\nif (pointable.finger) {\nif (!fingers[pointable.id]) {\n\
+  fingers[pointable.id] = [];\nnewFinger = true;\n}\nfor (var partId = 0, length;\
+  \ partId != 4; partId++) {\nvar posX = (pointable.positions[partId][0]*3);\nvar\
+  \ posY = (pointable.positions[partId][2]*3)-200;\nvar posZ = (pointable.positions[partId][1]*3)-400;\n\
+  var id = pointable.id+'_'+partId;\nvar finger = fingers[id];\nif (newFinger) {\n\
+  var fingerDiv = document.getElementById(\"finger\").cloneNode(true);\nfingerDiv.setAttribute('id',\
+  \ id);\nfingerDiv.style.backgroundColor='#'+Math.floor(pointable.type*500).toString(16);\n\
+  document.getElementById('scene').appendChild(fingerDiv);\nfingers[pointable.id].push(id);\n\
+  } else  {\nvar fingerDiv =  document.getElementById(id);\nif (typeof(fingerDiv)\
+  \ != 'undefined' && fingerDiv != null) {\nmoveFinger(fingerDiv, posX, posY, posZ);\n\
+  }\n}\nseenFingers[pointable.id] = true;\n}\n//var dirX = -(pointable.direction[1]*90);\n\
+  //var dirY = -(pointable.direction[2]*90);\n//var dirZ = (pointable.direction[0]*90);\n\
+  }\n}\nfor (var fingerId in fingers) {\nif (!seenFingers[fingerId]) {\nvar ids =\
+  \ fingers[fingerId];\nfor (var index in ids) {\nvar fingerDiv =  document.getElementById(ids[index]);\n\
+  fingerDiv.parentNode.removeChild(fingerDiv);\n}\ndelete fingers[fingerId];\n}\n\
+  }\ndocument.getElementById('showHands').addEventListener('mousedown', function()\
+  \ {\ndocument.getElementById('app').setAttribute('class','show-hands');\n}, false);\n\
+  document.getElementById('hideHands').addEventListener('mousedown', function() {\n\
+  document.getElementById('app').setAttribute('class','');\n}, false);\n});\n```\n\
+  \n\n\n```css\n*,*:before,*:after {\n  margin: 0;\n  padding: 0;\n  border: 0;\n\
+  \  -webkit-box-sizing: border-box;\n  -moz-box-sizing: border-box;\n  box-sizing:\
+  \ border-box;\n}\nbutton {\n  padding: .5em;\n}\n#app {\n  position: absolute;\n\
+  \  width: 100%;\n  height: 100%;\n  font-size: 200%;\n  overflow: hidden;\n  background-color:\
+  \ #101010;\n  -webkit-perspective: 1000;\n}\n#scene,\n#scene:before {\n  position:\
+  \ absolute;\n  left: 50%;\n  top: 50%;\n  width: 40em;\n  height: 40em;\n  margin:\
+  \ -20em 0 0 -20em;\n  border: 4px solid #A0A0A0;\n  background-color: rgba(255,255,255,.1);\n\
+  \  background-image:\n    -webkit-linear-gradient(rgba(255,255,255,.4) .1em, transparent\
+  \ .1em),\n    -webkit-linear-gradient(0deg, rgba(255,255,255,.4) .1em, transparent\
+  \ .1em),\n    -webkit-linear-gradient(rgba(255,255,255,.3) .05em, transparent .05em),\n\
+  \    -webkit-linear-gradient(0deg, rgba(255,255,255,.3) .05em, transparent .05em);\n\
+  \  background-size: 5em 5em, 5em 5em, 1em 1em, 1em 1em;\n  background-position:\
+  \ -.1em -.1em, -.1em -.1em, -.05em -.05em, -.05em -.05em;\n  transform-style: preserve-3d;\n\
+  \  -moz-transform-style: preserve-3d;\n  -webkit-transform-style: preserve-3d;\n\
+  \  transform: rotateX(75deg);\n  -moz-transform: rotateX(75deg);\n  -webkit-transform:\
+  \ rotateX(75deg);\n}\n#scene {\n  transform: rotateX(75deg);\n  -moz-transform:\
+  \ rotateX(75deg);\n  -webkit-transform: rotateX(75deg);\n}\n#scene:before {\n  content:\
+  \ '';\n  transform: rotateX(90deg) translateZ(19.5em) translateY(20em);\n  -moz-transform:\
+  \ rotateX(90deg) translateZ(19.5em) translateY(20em);\n  -webkit-transform: rotateX(90deg)\
+  \ translateZ(19.5em) translateY(20em);\n}\n.cube {\n  background-color: red;\n \
+  \ transform-style: preserve-3d;\n  -moz-transform-style: preserve-3d;\n  -webkit-transform-style:\
+  \ preserve-3d;\n  transform: translateX(19.5em) translateY(19.5em) translateZ(0em);\n\
+  \  -moz-transform: translateX(19.5em) translateY(19.5em) translateZ(0em);\n  -webkit-transform:\
+  \ translateX(19.5em) translateY(19.5em) translateZ(0em);\n}\n.finger,\n.sphere {\n\
+  \  position: absolute;\n  left: 50%;\n  top: 50%;\n  width: 1em;\n  height: 1em;\n\
+  \  margin: -.5em 0 0 -.5em;\n  -webkit-transform-style: preserve-3d;\n  -moz-transform-style:\
+  \ preserve-3d;\n  transform-style: preserve-3d;\n  -webkit-transform: translateX(14.5em)\
+  \ translateY(14.5em) translateZ(0);\n  -moz-transform: translateX(14.5em) translateY(14.5em)\
+  \ translateZ(0);\n  transform: translateX(14.5em) translateY(14.5em) translateZ(0);\n\
+  }\n.finger {\n  opacity: .8;\n}\n.sphere {\n  opacity: .3;\n  display: none;\n \
+  \ font-size: 100px;\n}\n.show-hands .sphere {\n  display: block;\n}\n.face {\n \
+  \ position: absolute;\n  width: 1em;\n  height: 1em;\n  background-color: inherit;\n\
+  \  -webkit-transform-style: preserve-3d;\n  -moz-transform-style: preserve-3d;\n\
+  \  transform-style: preserve-3d;\n  -webkit-transform-origin: 0 0;\n  -moz-transform-origin:\
+  \ 0 0;\n  transform-origin: 0 0;\n  -webkit-box-shadow: inset 0 0 0 1px rgba(255,255,255,.9);\n\
+  \  -moz-box-shadow: inset 0 0 0 1px rgba(255,255,255,.9);\n  box-shadow: inset 0\
+  \ 0 0 1px rgba(255,255,255,.9);\n}\n.cube .face.tp {\n  -webkit-transform: translateZ(1em);\n\
+  \  -moz-transform: translateZ(1em);\n  transform: translateZ(1em);\n}\n.cube .face.ft\
+  \ {\n  -webkit-transform: rotateX(90deg) translateZ(-1em);\n  -moz-transform: rotateX(90deg)\
+  \ translateZ(-1em);\n  transform: rotateX(90deg) translateZ(-1em);\n}\n.cube .face.bk\
+  \ {\n  -webkit-transform: rotateX(90deg);\n  -moz-transform: rotateX(90deg);\n \
+  \ transform: rotateX(90deg);\n}\n.cube .face.lt {\n  -webkit-transform: rotateY(90deg)\
+  \ translateX(-1em);\n  -moz-transform: rotateY(90deg) translateX(-1em);\n  transform:\
+  \ rotateY(90deg) translateX(-1em);\n}\n.cube .face.rt {\n  -webkit-transform: rotateY(90deg)\
+  \ translateX(-1em) translateZ(1em);\n  -moz-transform: rotateY(90deg) translateX(-1em)\
+  \ translateZ(1em);\n  transform: rotateY(90deg) translateX(-1em) translateZ(1em);\n\
+  }\n.finger .face.tp {\n  -webkit-transform: translateZ(1em);\n  -moz-transform:\
+  \ translateZ(1em);\n  transform: translateZ(1em);\n  height: 3em;\n}\n.finger .face.ft\
+  \ {\n  -webkit-transform: rotateX(90deg) translateZ(-3em);\n  -moz-transform: rotateX(90deg)\
+  \ translateZ(-3em);\n  transform: rotateX(90deg) translateZ(-3em);\n}\n.finger .face.bk\
+  \ {\n  -webkit-transform: rotateX(90deg);\n  -moz-transform: rotateX(90deg);\n \
+  \ transform: rotateX(90deg);\n}\n.finger .face.lt {\n  -webkit-transform: rotateY(90deg)\
+  \ translateX(-1em);\n  -moz-transform: rotateY(90deg) translateX(-1em);\n  transform:\
+  \ rotateY(90deg) translateX(-1em);\n  height: 3em;\n}\n.finger .face.rt {\n  -webkit-transform:\
+  \ rotateY(90deg) translateX(-1em) translateZ(1em);\n  -moz-transform: rotateY(90deg)\
+  \ translateX(-1em) translateZ(1em);\n  transform: rotateY(90deg) translateX(-1em)\
+  \ translateZ(1em);\n  height: 3em;\n}\n```\n\n显示手掌\n隐藏手掌\n\n**清单 9-2.** 一个 CSS 可视化工具\n\
+  \n该应用将你的手掌输出为 Leap Motion 识别到的可视化图像（图 9-4）。\n\n![A434794_1_En_9_Fig4_HTML.jpg](img/A434794_1_En_9_Fig4_HTML.jpg)\n\
+  \n**图 9-4.** CSS 可视化工具\n\n## 使用 ThreeJS\n\n在下一个示例中，我们使用 ThreeJS 库。这个非常有用的 WebGL\
+  \ 库能够为网页创建出色的图形应用。ThreeJS 库可通过链接 [`https://threejs.org/`](https://threejs.org/)\
+  \ 获取。\n\n让我们将 ThreeJS 与 Leap Motion 结合使用。我们需要使用 ThreeJS 的必要库，并在此基础上添加 Leap Motion\
+  \ JS 库。\n\n我们将使用 LeapJS 框架，通过 ThreeJS 实现 WebGL 功能。\n\n首先，让我们看看一个场景在 ThreeJS 中是如何渲染的（图\
+  \ 9-5）。\n\n![A434794_1_En_9_Fig5_HTML.jpg](img/A434794_1_En_9_Fig5_HTML.jpg)\n\n\
+  **图 9-5.** ThreeJS 场景流程\n\n在 HTML5 页面中，我们添加 Three.js 库。然后在 `init()` 方法中声明我们将在场景中使用的变量。代码如下，用于创建一个场景：\n\
+  \n```javascript\nscene = new THREE.Scene();\n```\n\n之后，我们通过以下语句创建一个场景渲染器对象：\n\n\
+  ```javascript\nRenderer = new THREE.Canvasrenderer;\n```\n\n接下来创建一个相机对象：\n\n```javascript\n\
+  camera = new THREE.PerspectiveCamera();\n```\n\n最后，我们添加网格和几何体，并渲染最终输出。\n\n当我们添加\
+  \ LeapJS 框架库时，我们遵循声明 `Leap.loop` 函数的相同方法，如前一个示例所述，在该示例中我们捕获了手部和手指的帧数据。获取帧并显示其 GUI\
+  \ 输出是通过声明为 `bonemeshes` 和 `jointmeshes` 的变量来处理的。\n\n使用 LeapJS 插件（GitHub 下载包中包含所有插件）会提供两个入口：`handHold`\
+  \ 和 `handEntry`。`handHold` 变量提供手部数据，即当我们移动手时逐帧的坐标。`HandEntry` 跟踪手部何时进入 LeapMotion\
+  \ 控制器的范围以及何时离开范围。\n\n代码如下所示的清单 9-3。\n\n```html\n骨骼手 - Leap\n\n将手移过 Leap 上方以查看骨骼和骨骼基础。\n\
+  \n即使没有 Leap，你也应该看到一个旋转的蓝色矩形，以确认你的 WebGL 正在工作。\n```\n\n\n\n// 注意：在基于此方法实现之前，你也可以直接获取`boneHand`插件，它能为你完成所有工作，且比这里的方法更优。\n\
+  // https://developer.leapmotion.com/gallery/bone-hands\n// 如果你想详细了解其工作原理，请继续阅读……\n\
+  \n```javascript\nvar colors = [0xff0000, 0x00ff00, 0x0000ff];\nvar baseBoneRotation\
+  \ = (new THREE.Quaternion).setFromEuler(\n  new THREE.Euler(Math.PI / 2, 0, 0)\n\
+  );\nLeap.loop({background: true}, {\n  hand: function (hand) {\n    hand.fingers.forEach(function\
+  \ (finger) {\n      // 这是本示例的核心部分——在每一帧中定位圆柱体：\n      finger.data('boneMeshes').forEach(function(mesh,\
+  \ i){\n        var bone = finger.bones[i];\n        mesh.position.fromArray(bone.center());\n\
+  \        mesh.setRotationFromMatrix(\n          (new THREE.Matrix4).fromArray( bone.matrix()\
+  \ )\n        );\n        mesh.quaternion.multiply(baseBoneRotation);\n      });\n\
+  \      finger.data('jointMeshes').forEach(function(mesh, i){\n        var bone =\
+  \ finger.bones[i];\n        if (bone) {\n          mesh.position.fromArray(bone.prevJoint);\n\
+  \        } else {\n          // 指尖关节球体的特殊情况：\n          bone = finger.bones[i-1];\n\
+  \          mesh.position.fromArray(bone.nextJoint);\n        }\n      });\n    });\n\
+  \    var armMesh = hand.data('armMesh');\n    armMesh.position.fromArray(hand.arm.center());\n\
+  \    armMesh.setRotationFromMatrix(\n      (new THREE.Matrix4).fromArray( hand.arm.matrix()\
+  \ )\n    );\n    armMesh.quaternion.multiply(baseBoneRotation);\n    armMesh.scale.x\
+  \ = hand.arm.width / 2;\n    armMesh.scale.z = hand.arm.width / 4;\n    renderer.render(scene,\
+  \ camera);\n  }\n})\n// 这两个 LeapJS 插件，handHold 和 handEntry，均来自上面包含的 leapjs-plugins。\n\
+  // handHold 提供 hand.data\n// handEntry 提供 handFound/handLost 事件。\n.use('handHold')\n\
+  .use('handEntry')\n.on('handFound', function(hand){\n  hand.fingers.forEach(function\
+  \ (finger) {\n    var boneMeshes = [];\n    var jointMeshes = [];\n    finger.bones.forEach(function(bone)\
+  \ {\n      // 创建关节\n      // CylinderGeometry(radiusTop, radiusBottom, height, radiusSegments,\
+  \ heightSegments, openEnded)\n      var boneMesh = new THREE.Mesh(\n        new\
+  \ THREE.CylinderGeometry(5, 5, bone.length),\n        new THREE.MeshPhongMaterial()\n\
+  \      );\n      boneMesh.material.color.setHex(0xffffff);\n      scene.add(boneMesh);\n\
+  \      boneMeshes.push(boneMesh);\n    });\n    for (var i = 0; i < finger.bones.length;\
+  \ i++) {\n      // ...（代码其余部分）\n    }\n  });\n});\n```\n\n**清单 9-3.**  \n使用 ThreeJS\
+  \ 和 Leap Motion 集成的代码\n\n该应用的输出如图 9-6 所示。它通过酷炫的 3D 图形来追踪我们的手部动作。\n\n![A434794_1_En_9_Fig6_HTML.jpg](img/A434794_1_En_9_Fig6_HTML.jpg)\n\
+  \n**图 9-6.**  \n使用 Leap Motion 实现的 ThreeJS\n\n## Windows 10 UWP 和 Leap Motion 控制器\n\
+  \n在最后这部分，我们将使用 Windows 10 通用 Windows 平台 (UWP) 来实现 Leap Motion。我们将使用 `LeapCursorJS`\
+  \ 框架进行实现。我们将使用 Windows 10 UWP JavaScript 模板来完成工作。\n\n让我们开始吧。首先你需要从 GitHub 下载 `LeapCursor.js`\
+  \ 框架（[`github.com/roboleary/LeapCursor.js`](https://github.com/roboleary/LeapCursor.js)）。\n\
+  \n现在，你应该打开 `LeapCursor.js-master` 目录（图 9-7），并找到 `leapcursor-with-dependencies.min.js`\
+  \ 文件。稍后你需要将其复制到你创建的 Windows 10 UWP 项目的 JavaScript 文件夹中。\n\n![A434794_1_En_9_Fig7_HTML.jpg](img/A434794_1_En_9_Fig7_HTML.jpg)\n\
+  \n**图 9-7.**  \n复制所需的库\n\n打开 Visual Studio 2015 并扩展 WinJS 应用模板（图 9-8）。\n\n![A434794_1_En_9_Fig8_HTML.jpg](img/A434794_1_En_9_Fig8_HTML.jpg)\n\
+  \n**图 9-8.**  \n为项目命名\n\n在下一个屏幕中，设定目标版本并保持默认设置（图 9-9）。\n\n![A434794_1_En_9_Fig9_HTML.jpg](img/A434794_1_En_9_Fig9_HTML.jpg)\n\
+  \n**图 9-9.**  \n设定目标版本\n\n将 `leapcursor-with-dependencies.min.js` 文件（来自 `LeapCursor.js`\
+  \ 主目录）复制并粘贴到 `js` 文件夹中（图 9-10）。\n\n![A434794_1_En_9_Fig10_HTML.jpg](img/A434794_1_En_9_Fig10_HTML.jpg)\n\
+  \n**图 9-10.**  \n复制 Leap 光标 JS 库\n\n清单 9-4 展示了 `index.html` 页面中的编码逻辑。请注意我们如何通过包含以下依赖项来实现\
+  \ Leap 光标：\n\n```html\n<script src=\"js/leapcursor-with-dependencies.min.js\"></script>\n\
+  ```\n\n得益于这一包含，你将看到一个能穿越画布窗口的手部光标。该 JS 文件与 ThreeJS 实现集成，使得生成的 Leap Motion 光标具有良好的\
+  \ GUI 基础。\n\n`bind` 函数监听 Leap Motion 手部追踪，其作用类似于鼠标光标。\n\n```html\n<!DOCTYPE html>\n\
+  <html>\n<head>\n  <title>LeapWin10</title>\n  <style>\n    body {\n      overflow-x:\
+  \ hidden;\n    }\n    p {\n      font-family: Calibri;\n      font-size: 25px;\n\
+  \      width: 60%;\n      max-width: 750px;\n      margin: 0 auto;\n      padding:\
+  \ 10px;\n      border: 10px solid #FFF;\n      text-align: justify;\n    }\n   \
+  \ p.title {\n      font-size: 50px;\n      font-weight: bold;\n      color: #6DCC44;\n\
+  \    }\n    p a {\n      font-weight: bold;\n      color: #FFF;\n      text-decoration:\
+  \ none;\n      background: #47B6E0;\n    }\n    #click-notice {\n      display:\
+  \ none;\n      width: 550px;\n      height: 580px;\n      position: absolute;\n\
+  \      color: #6DCC44;\n    }\n    #click-notice .handlebar {\n      float: left;\n\
+  \      font-size: 480px;\n      line-height: 480px;\n      font-family: Times New\
+  \ Roman;\n    }\n    #click-notice .notice {\n      float: left;\n      margin-top:\
+  \ 240px;\n      padding: 10px;\n      margin-left: -30px;\n      background: #6DCC44;\n\
+  \      color: #FFF;\n      font-size: 80px;\n      line-height: 80px;\n    }\n \
+  \   /**\n    *\n    */\n    function bind(elm, evt, f) {\n      if (elm.addEventListener)\
+  \ { elm.addEventListener(evt, f, false);\n      } else if (elm.attachEvent) { elm.attachEvent('on'\
+  \ + evt, f); }\n    }\n  </style>\n</head>\n<body>\n  <div id=\"click-notice\">\n\
+  \    <div class=\"handlebar\">CLICK!</div>\n  </div>\n</body>\n</html>\n```\n\n\
+  **清单 9-4.**  \nUWP Leap 逻辑的代码\n\n该应用的输出效果如同你用手势控制移动（图 9-11）。它通过 Windows 10 UWP 使用\
+  \ Leap Motion 追踪。\n\n![A434794_1_En_9_Fig11_HTML.jpg](img/A434794_1_En_9_Fig11_HTML.jpg)\n\
+  \n**图 9-11.**  \nLeap 光标\n\n现在让我们对这个光标做一些有趣的操作；我们来增大它的尺寸。下面这行代码将相应地改变它：\n\n```javascript\n\
+  leapCursor.setSize(200);\n```\n\n输出结果如图 9-12 所示。\n\n![A434794_1_En_9_Fig12_HTML.jpg](img/A434794_1_En_9_Fig12_HTML.jpg)\n\
+  \n**图 9-12.**  \n巨型光标\n\n## 总结\n\n在本章中，我们带你了解了如何将 JavaScript 与 Leap Motion 控制器集成。在我们的代码示例中，我们使用了\
+  \ ThreeJS 平台与 Leap Motion 来获得最佳的图形效果。然后我们将 Leap Motion 与 Windows 10 UWP 进行了集成。\n\
+  \n\n\n"
+- '# 排版后的文本
+
+
+  整本书都是一段旅程，旨在将 Leap Motion 扩展到多种编程语言和平台。在此过程中，我们尝试了一些展示不同用例的示例。你可以自行进一步拓展这些应用，使其符合你的偏好。
+
+
+  '
+- "# 索引\n\n## A, B, C\n\n- `校准工具`\n- `画圆手势`\n- `命令提示符`\n- `控制面板`\n  - `校准工具`\n  -\
+  \ `诊断可视化工具`\n  - `软件日志`\n\n## D\n\n- `诊断可视化工具`\n\n## E\n\n- `Eclipse Neon IDE`\n\
+  \  - 编码\n  - 安装\n  - 设置\n- `环境变量`选项\n\n## F\n\n- `手指与工具模型`\n\n## G\n\n- `手势`\n-\
+  \ `Google Cardboard VR 包`\n  - 开发\n  - 导入\n  - 对象复制\n  - 项目结构\n  - 运行，演示项目\n  -\
+  \ 运行，已保存项目\n\n## H, I\n\n- `手部模型`\n\n## J\n\n- `Java`\n  - `Eclipse Neon IDE`\n\
+  \    - 编码\n    - 安装\n    - 设置\n  - 概述\n  - 程序编译\n- `Java 编译器`\n- `JavaScript`\n\
+  \  - 与 Leap Motion 传感器\n  - CSS 可视化工具\n  - ThreeJS\n  - Windows 10 UWP 与 Leap Motion\
+  \ 控制器\n- `Java 虚拟机 (JVM)`\n\n## K\n\n- `轻点手势`\n\n## L\n\n- `Leap Motion`\n  - App\
+  \ Home\n  - 应用生命周期\n  - 轴功能\n  - 基础知识\n  - 控制器\n    - 设置启动界面\n  - 控制面板\n    - 校准工具\n\
+  \    - 诊断可视化工具\n    - 软件日志\n  - 坐标映射\n  - 设备识别\n  - 3D 映射\n  - 运动追踪功能\n    - 画圆手势\n\
+  \    - 手指与工具模型\n    - 帧\n    - 手势\n    - 手部模型\n    - 轻点手势\n    - 点击手势\n    - 滑动手势\n\
+  \  - 中心原点\n  - Orion VR\n  - Python\n    - 代码\n    - 安装 Python 2.7\n    - 未找到问题\n\
+  \    - 设置\n    - Sublime Text 编辑器\n  - SDK\n    - 参见 `Leap Motion 的 SDK`\n  - 类型\n\
+  \  - 通过 USB\n- `Leap Motion 处理集成`\n  - 编码\n  - 导出，应用程序\n  - 输出\n  - 运行程序\n  - 结构\n\
+  \n## M, N\n\n- `运动追踪功能`\n  - 画圆手势\n  - 手指与工具模型\n  - 帧\n  - 手势\n  - 手部模型\n  - 轻点手势\n\
+  \  - 点击手势\n  - 滑动手势\n\n## O\n\n- `Orion Beta 版`\n  - 下载链接\n- `Orion VR`\n\n## P,\
+  \ Q, R\n\n- `路径变量`\n- `Processing`\n  - 配置\n  - 定义\n  - 椭圆程序\n  - 环境设置，Windows\n\
+  \  - 扩展\n  - 函数\n  - 库\n  - 平台\n  - 结构\n- `Python`，leap motion\n  - 代码\n    - 基本\
+  \ Leap Motion 程序\n    - 获取数值\n  - 安装 Python 2.7\n  - 未找到问题\n  - 设置\n  - Sublime\
+  \ Text 编辑器\n\n## S, T\n\n- `点击手势`\n- `Leap Motion 的 SDK`\n  - 下载\n  - 安装\n  - 许可协议\n\
+  \  - 下载链接\n  - 网站\n- `软件日志`\n- `Sublime Text 编辑器`\n- `滑动手势`\n\n## U, V, W, X, Y,\
+  \ Z\n\n- `Unity`\n  - 控制流\n  - 创建，新项目\n  - 自定义包\n  - 下载\n  - 幻想蜘蛛包\n    - 下载\n \
+  \   - 文件复制\n    - 打开\n    - 运行应用程序\n    - 视图调整\n  - 特性\n  - 文件结构\n  - Google Cardboard\n\
+  \    - 参见 `Google Cardboard VR 包`\n  - 导入，包\n  - Leap Motion Orion 包\n  - Leap Motion\
+  \ 项目场景\n  - 项目运行\n  - 项目窗口\n- `虚幻引擎 4`\n  - 接受协议\n  - 蓝图类\n  - 更改引擎输入\n  - 更改手部绑定\n\
+  \  - 创建，新项目\n  - 默认蓝图\n  - 默认 Pawn 类\n  - 下载链接\n  - 开始下载\n  - Epic Games 启动器\n \
+  \ - 游戏模式选项\n  - 游戏开始运行\n  - 安装选项\n  - 安装按钮\n  - 命名内容\n  - 命名项目\n  - 新项目启动\n  - 插件\n\
+  \  - 项目打开\n  - 项目工作流程\n  - 移除对象，场景为空\n  - 保存项目\n  - 选择游戏模式，父类\n  - 登录\n  - 切换“H”事件图表\n\
+  \  - 差异，手部映射\n  - 变体，Pawn 类\n\n```\n```\n"

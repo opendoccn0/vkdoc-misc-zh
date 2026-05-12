@@ -1,0 +1,2210 @@
+- "\n![](img/A978-1-4842-2214-0_CoverFigure.jpg)\n\n![A978-1-4842-2214-0_CoverFigure.jpg](img/A978-1-4842-2214-0_CoverFigure.jpg)\
+  \  \nJohn Kouraklis  \n《Delphi 中的 MVVM》  \n架构与构建 Model View ViewModel 应用程序\n\n![A371064_1_En_BookFrontmatter_Figa_HTML.png](img/A371064_1_En_BookFrontmatter_Figa_HTML.png)\n\
+  \n作者在本书中提及的任何源代码或其他补充材料，读者均可访问 [`www.apress.com/9781484222133`](http://www.apress.com/9781484222133)\
+  \ 获取。如需详细了解如何找到本书的源代码，请访问 [`www.apress.com/source-code/`](http://www.apress.com/source-code/)。读者也可以在\
+  \ SpringerLink 上各章的“补充材料”部分访问源代码。ISBN 978-1-4842-2213-3，电子版 ISBN 978-1-4842-2214-0，DOI\
+  \ 10.1007/978-1-4842-2214-0，美国国会图书馆控制号：2016956108。© John Kouraklis 2016。John Kouraklis。本作品受版权保护。出版商保留所有权利，涉及材料的全部或部分内容，特别是翻译权、重印权、插图再利用权、朗诵权、广播权、缩微胶片复制权或任何其他物理形式的复制权，以及信息存储与检索的传输权、电子改编权、计算机软件权，或目前已知或今后开发的任何类似或不同方法的权利。本书中可能出现的商标名称、徽标和图像。我们仅在编辑性场合中使用商标名称、徽标和图像，以利于商标所有者，并无意侵犯商标权，而非每次出现时都使用商标符号。本书中对商品名称、商标、服务标志及类似术语的使用（即使未明确标识）不应被视作对其是否受所有权保护的表述。尽管本书在出版时所提供的建议和信息被认为是真实准确的，但作者、编辑和出版商均不对可能出现的任何错误或遗漏承担法律责任。出版商对本材料内容不作任何明示或暗示的保证。本书印刷在无酸纸上。由\
+  \ Springer Science+Business Media New York 向全球图书发行。地址：233 Spring Street, 6th Floor,\
+  \ New York, NY 10013。电话：1-800-SPRINGER，传真：(201) 348-4505，电子邮件：`orders-ny@springer-sbm.com`，或访问\
+  \ `www.springeronline.com`。Apress Media, LLC 是加利福尼亚州的有限责任公司，其唯一成员（所有者）是 Springer\
+  \ Science + Business Media Finance Inc (SSBM Finance Inc)。SSBM Finance Inc 是特拉华州的一家公司。\n\
+  \n谨以此书献给我的父母，他们在计算机在我国尚处于起步阶段、许多人认为其对儿童有害的时候，为我购买了第一台电脑，展现了宽广的胸怀和远见卓识。\n\n"
+- '# 引言
+
+
+  便携式设备（平板电脑、智能手机和智能手表）的广泛使用以及它们之间的互联互通，为软件开发带来了全新的挑战。跨平台编程，即开发面向多个平台的应用程序，正作为软件开发的新浪潮而蓬勃发展。在此背景下，专业开发人员必须在开发多平台目标的同时，节省资源（时间、技能、基础设施、人力和知识）并最大化产出。公司和专业人士已通过提供新工具来响应这一发展趋势，这些工具有助于开发跨平台应用程序。
+
+
+  Delphi FireMonkey 框架就是这样的工具。它允许使用 Delphi（Object Pascal 的一种实现，也是开发者可用的最强大、最成熟的编程语言之一）开发跨平台应用程序。然而，拥有工具并不足以高效地开发跨平台应用程序。尽管它简化了编程，或许也使在不同设备上开发用户界面变得微不足道，但它并未解答我们如何设计软件，以便跨平台操作（例如跨平台迁移、切换数据提供程序、注入新的平台相关算法实现）能够以最大灵活性和质量、最小的编程工作和时间成本来完成。
+
+
+  这些思考有力地支持了编程模式，特别是设计模式，这也是本书的总体概念。设计模式将我们带到了设计前端 GUI 之前的一步；它们拓展了我们看待应用程序的角度和视野，并迫使我们以模块化的方式进行思考。
+
+
+  Model-View-ViewModel（MVVM）设计模式的特点在于其在不同条件下对各种情况的灵活性与适应性。本书试图为 Delphi 开发者开辟 MVVM
+  领域。它将深入的理论讨论和概念分析留给其他类型的出版物，而专注于根据 MVVM 的指导原则实现 Delphi 框架的实践。同时，本书还阐述了一种方法论，即如何将不遵循设计模式的应用程序转换为符合
+  MVVM 范式的应用程序。
+
+
+  与软件开发领域一贯的情况相同，几乎没有放之四海而皆准的通用解决方案；只有针对特定问题的有效解决方案。本书中的代码和建议旨在为您奠定基础，帮助您自行选择适合您需求、公司要求与政策以及您正在开发的应用程序规格的
+  MVVM 版本与实现。当然，有些领域您可以应用更复杂、更抽象的设计，而另一些领域则存在更简单的方法。
+
+
+  ## 本书读者对象
+
+
+  本书面向繁忙的、具备良好 Object Pascal 知识的 Delphi 开发者。尽管代码是使用 Delphi 开发的，但它并不依赖于其他版本的 Object
+  Pascal（包括标准窗体和可视化元素）中所找不到的特定功能。因此，本书的价值超越了 Delphi 领域，延伸到更广泛的 Object Pascal 范畴。
+
+
+  阅读本书后，您将能够：
+
+
+  -   识别 Model-View-ViewModel (MVVM) 设计模式的不同方面。
+
+  -   基于 MVVM 方法设计应用程序。
+
+  -   在 Delphi 中以一种符合您应用程序需求的方式实现框架的不同元素。
+
+  -   承担将现有应用程序转换为符合 MVVM 设计的任务。
+
+
+  ## 开发环境
+
+
+  本书中的代码是在以下环境中开发的：
+
+
+  -   Embarcadero Delphi 10 Seattle Architect
+
+  -   Microsoft Windows 7 Professional
+
+  -   FireMonkey 框架
+
+
+  我使用的是 Delphi 的 Architect 版本，但这并非必需条件。您可以使用任何您能访问的 Delphi 版本。我使用的是 FireMonkey，但同样，本书中讨论的所有内容也适用于
+  VCL。如果 VCL 的方法不同，我会在代码中标注。如前所述，本书中的代码使用的是纯 Object Pascal，这反过来意味着您可以使用不同版本的开发环境，例如
+  Lazarus 等。最后，如果与图形界面（窗体和视图）的链接不是您关注的重点或优先事项，您可以直接使用本书中介绍的 ViewModel 和 Model 类来开发控制台应用程序，无需任何修改。这就是
+  MVVM 模式简洁性与强大功能的第一点提示。
+
+
+  ## 本书结构
+
+
+  本书共有七章。在阅读各章的过程中，您将探索 MVVM 的不同方面，并逐步积累知识，以涵盖富内容应用程序中的常见情况。
+
+
+
+  '
+- '# 第 1 章：MVVM 作为设计模式
+
+
+  本章将建立在你对 MVVM 框架理解的基础之上。它以历史视角简要回顾了不同的表现模式，旨在展示表现模式的设计思路是如何向 MVVM 转变的。
+
+
+  '
+- '# 第 2 章：搭建 POSApp
+
+
+  在本章中，我们将创建 `POSApp`。这是一个类似于更复杂的发票系统的简单应用程序。我们将以不遵循任何设计模式的方式来构建这个应用程序。在后续章节中，我们将依赖
+  `POSApp` 来演示 MVVM 模式的实现。
+
+
+  '
+- '# 第 3 章：MVVM 作为设计哲学
+
+
+  在本章中，我们开始探索 MVVM 模式，首先研究如何按 MVVM 的理解来组织 `POSApp` 的不同方面。这是第一次看到其灵活性、各个部分的清晰分离以及松散通信。我们还将看到
+  MVVM 设计的各个部分之间是如何实现通信的。
+
+
+  '
+- '# 第 4 章：双向通信
+
+
+  本章在前一章的基础上进行扩展，实现了一种在不破坏松散连接原则的前提下，在 MVVM 组件之间完成双向通信的方法。在本章结束时，我们正式确立了将非 MVVM 应用程序转换为此范式的方法论。
+
+
+  '
+- '# 第 5 章：转换发票表单
+
+
+  第 5 章继续开发 `POSApp` 中最复杂的表单。在本章中，我们应用了在第 4 章中开发的方法论。本章提供了一种系统性的方法，来处理在将遗留（或单体）应用程序转换为现代模式时遇到的问题。
+
+
+  '
+- '# 第 6 章：用户交互
+
+
+  本章内容涉及如何在 MVVM 框架下管理用户交互（鼠标点击、弹出菜单等），并生成响应式操作。
+
+
+  '
+- '# 第 7 章：输入验证
+
+
+  本书的最后一章探讨如何使用 MVVM 框架来检查用户的输入，例如编辑框的情况。我们还将通过开发一些次要操作（如关闭和取消按钮）来完成 `POSApp` 的转换。
+
+
+  ## 代码文件
+
+
+  本书附带了 Delphi 代码文件。你可以从出版商网站通过以下地址下载代码：[`http://www.apress.com/9781484222133`](http://www.apress.com/9781484222133)。为方便起见，我提供了表
+  1，其中列出了每章的项目名称和简短描述。
+
+
+  **表 1.** 本书代码文件中每章对应的项目名称
+
+
+  | 章节 | 项目名称 | 备注 |
+
+  | --- | --- | --- |
+
+  | 2 | `POSApp` |  |
+
+  | 3 | `POSAppMVVM` | 视图模型和模型在主窗体内部创建 |
+
+  |  | `POSAppMVVMMainForm` | 视图模型和模型在主窗体外部创建 |
+
+  | 4 | `POSAppMVVMMainFormTest` | ProSu 框架的测试应用程序 |
+
+  |  | `POSAppMVVMMainFormInterfaces` | `POSApp` 使用本章中出现的接口 |
+
+  |  | `POSAppMVVMMainFormFullInterfaces` | `POSApp` 已完全转换为使用接口 |
+
+  | 5 | `View.InvoiceForm.fmx` `View.InvoiceForm.pas` | 空发票表单 |
+
+  |  | `POSAppMVVMStart` | 使用虚拟变量实现发票表单 |
+
+  |  | `POSAppMVVMInvoiceForm` | 实现第 5 章中的所有更改 |
+
+  | 6 | `POSAppMVVMUserInteraction` | 实现用户交互 |
+
+  | 7 | `POSAppMVVMFinal` | `POSApp` 的最终版本（已转换为 MVVM） |
+
+
+
+
+  '
+- "# 目录\n\n第 1 章：MVVM 作为设计模式 1  \n三层应用程序架构 2  \n模型-视图-控制器 (MVC) 3  \n模型-视图-展示器 (MVP)\
+  \ 6  \n模型-视图-视图模型 (MVVM) 7  \n小结 11  \n参考文献 11  \n\n第 2 章：设置 POSApp 13  \nPOSApp\
+  \ 表单 14  \n混合业务与表现层 22  \n类的声明 22  \n数据库单元 23  \n总销售额 26  \n主窗体 28  \n销售发票窗体 29\
+  \  \n检索数据 32  \n更新窗体 35  \n小结 42  \n参考文献 42  \n\n第 3 章：MVVM 作为设计哲学 43  \nMainScreen\
+  \ 的视图 43  \nMainScreen 的模型 45  \nMainScreen 的 ViewModel 48  \n创建类 51  \n代码工作原理 52\
+  \  \n在主窗体外部创建 ViewModel 和模型 53  \n关于代码的说明 55  \n我们如何转换 MainScreen 57  \n小结 58  \n\
+  \n第 4 章：双向通信 59  \n提供者-订阅者 (ProSu) 框架 60  \n双向通信（重新讨论） 65  \n使代码更高效 71  \n小结 77\
+  \  \n参考文献 77  \n\n第 5 章：转换 InvoiceForm 79  \nInvoiceForm 的视图 79  \nInvoiceForm 的模型\
+  \ 82  \nInvoiceForm 的 ViewModel 85  \n从 ViewModel 检索标签 87  \n设置发票窗体 90  \n禁用和隐藏元素\
+  \ 98  \n获取客户和商品列表 101  \n小结 103  \n\n第 6 章：用户交互 105  \n选择客户 105  \n向发票中添加商品 112\
+  \  \n模型 112  \nViewModel 115  \n视图 119  \n小结 124  \n\n第 7 章：输入验证 125  \n检查输入 125\
+  \  \n细节与补充 130  \n从发票中删除商品 130  \n对发票应用折扣 132  \n打印发票并关闭窗体 137  \n小结 142  \n\n索引\
+  \ 143  \n\n内容概览  \n关于作者 xi  \n关于技术审阅者 xiii  \n致谢 xv  \n\n第 1 章：MVVM 作为设计模式 1  \n\
+  第 2 章：设置 POSApp 13  \n第 3 章：MVVM 作为设计哲学 43  \n第 4 章：双向通信 59  \n第 5 章：转换 InvoiceForm\
+  \ 79  \n第 6 章：用户交互 105  \n第 7 章：输入验证 125  \n索引 143  \n\n关于作者与关于技术审阅者  \n关于作者  \n\
+  关于技术审阅者  \n\n"
+- "# 1. MVVM 作为设计模式\n\n**电子补充材料**  \n本章的在线版本（doi:[10.1007/978-1-4842-2214-0_1](http://dx.doi.org/10.1007/978-1-4842-2214-0_1)）包含仅供授权用户使用的补充材料。\n\
+  \n展示模式早已不是什么新鲜事。虽然很难确定是谁引入了它们，但似乎可以追溯到 20 世纪 70 年代的开创性编程语言 `SmallTalk` 促成了最早的一种展示模式的流行：模型-视图-控制器（`MVC`）设计（Kay,\
+  \ 1993; Timms, 2014）。\n\n`Krasner` 和 `Pope`（1988）对 `MVC` 模式进行了形式化的描述，他们基本上影响了一代程序员，这些程序员非常欣赏将应用程序前端展示的内容与后台发生的事情分离开来的优点。正如作者所言：\n\
+  \n> “尽可能地将功能单元彼此隔离，可以使应用程序设计者更容易理解和修改每个特定的单元。” ——Krasner 和 Pope（1988）\n\n从上述陈述中可以得出三点启示：首先是设计上的分离；其次，这种分离需要尽可能强，以产生独立的单元；最后，是提出分离的原因。开发者能够清晰地看到每个单元在做什么，并能修改它们的行为。\n\
+  \n将功能分开会创造一个环境，使得对应用程序不同部分的更改可以以受控的方式进行，错误也更容易被发现和修复。同时，它还迫使开发者形成一种特定的思维方式，即以模块化的方式思考应用程序。简而言之，这意味着软件是由单元和部分组成的，它们通过非常严格但简单的规则以适当的抽象层级相互连接。这个概念通常用术语**关注点分离**（`SoC`）来描述，它是现代软件开发与展示模式中最重要的概念之一。\n\
+  \n> **注意**  \n> 计算机科学中的一个**关注点**是指一组活动和数据，它们代表软件中不同但相关的功能。**关注点分离**（`SoC`）是一种思想流派，它将代码拆分为多个不同的关注点，并且尽量减少重叠（耦合）。如果你对\
+  \ `SoC` 不熟悉，或者需要复习相关知识，请查阅这些通用资源（Wikipedia, n.d.; Greer, 2008），并观看这个视频，了解 `SoC`\
+  \ 如何适应面向对象编程和面向服务架构（Lilleaas, 2013）。\n\n松散连接带来的好处包括：能够更好地测试、移动和在不同的项目间共享单元，且只需进行最少甚至为零的修改。**可重用性**成为保存资源（开发时间和精力）并工程化高度可维护代码的方式。\n\
+  \n\n\n## 三层应用架构\n\n尽管这种功能划分已在设计模式中出现过，但该方法已在企业应用中得到广泛运用，并具体化为所谓的三层架构。根据这一方法，应用程序中包含三个层级：\n\
+  \n-   **表示层**：向用户展示数据并呈现状态或不同形式数据的用户界面（UI）\n-   **业务层**：处理数据验证、业务规则与规范的部分\n-   **数据访问层**：将应用程序与所选存储介质连接起来的机制\n\
+  \n需要认识到，这些层级并不仅仅是我们为了归类而在应用程序的章节或文件上贴的标签。此前我们已明确，设计中的分离是为了实现不同功能。这些层级是封装各部分所执行逻辑的一种方式。逻辑不同于数据，而数据本身也不同于信息。以原始元素形式存在的数据（例如产品价格、银行账户交易或折扣率）可以在各层级间移动并出现在任意层级中，每个层级都能捕获数据并以自身理解的方式对其进行解读。在这一阶段，数据便转化为了信息。例如，如果你考虑客户有资格享受的折扣率以及产品的价格（两者均从数据库中提取），你只是在处理“数据”。现在，如果你想将折扣应用于客户订购的产品价格，你便将这些数据置于特定语境中，从而生成信息。\n\
+  \n数据和信息这两个要素都可能出现在上述任意层级中，具体取决于该层级的功能（见图 1-1）。逻辑可以看作是信息的具体化形式；在此例中，逻辑就是将折扣率与产品价格相乘。逻辑也可以看作是出现在各层级中的编程代码。\n\
+  \n![A371064_1_En_1_Fig1_HTML.jpg](img/A371064_1_En_1_Fig1_HTML.jpg)\n\n图 1-1. 三层应用结构\n\
+  \n表示模式构成了应用程序中执行任务的不同集合。它们倾向于定义一个供用户访问的清晰前端（View）。接着，这些模式定义了应用程序中处理数据、信息（沿用之前的术语）以及编程逻辑的部分。这部分通常被称为\
+  \ Model。此时出现的一个问题是 View 和 Model 之间如何实现通信。人们提出了许多方法，如今我们已有一组解决方案构成了 MV* 系列模式。\n\n\
+  在接下来的小节中，我们将探讨其中两个最著名的成员：Model-View-Controller (MVC) 和 Model-View-Presenter (MVP)。本书不会详尽讨论这些模式，而是在集中探讨\
+  \ Model-View-ViewModel (MVVM) 模式之前，先介绍其基础知识。\n\n## Model-View-Controller (MVC)\n\
+  \nModel-View-Controller (MVC) 模式包含三个部分：Model、View 和 Controller。Model 代表应用程序的状态（不仅仅是数据的状态），并且显然负责建立和维护与数据库及其他数据源的通信。View\
+  \ 则相当直观，它定义了用户看到并从应用程序获得的内容。这可能包括用户界面及不同形式的数据导出（例如 CSV 或 HTML 文件）。Controller 接收来自\
+  \ View 的事件并将其传递给 Model。Model 处理这些事件，而 View 则随 Model 中发生的任何变化同步自身（见图 1-2）。\n\n![A371064_1_En_1_Fig2_HTML.jpg](img/A371064_1_En_1_Fig2_HTML.jpg)\n\
+  \n图 1-2. Model-View-Controller (MVC) 模式\n\n图 1-2 表明 Controller 知晓 Model 的存在，并且在大多数情况下也知晓\
+  \ View。View 则知晓 Controller 和 Model。Model 作为一个独立且分离的实体运作，展现出最大的功能分离性。在实现 MV* 模式时的一个典型问题是各部分创建的顺序以及由谁负责创建。在最常见的\
+  \ MVC 方法中，Controller 负责创建 Model 并选择 View。\n\n从三层架构的角度思考，你可能会注意到 MVC 组件与三层设计中的组件之间的映射关系并非直接对应，因为存在功能和任务的交叉重叠。图\
+  \ 1-3 展示了这两种模式之间的关联。\n\n![A371064_1_En_1_Fig3_HTML.jpg](img/A371064_1_En_1_Fig3_HTML.jpg)\n\
+  \n图 1-3. 三层设计与 MVC 之间的关系\n\nMVC 被广泛用于生成丰富的用户界面。它在 Web 上相当流行，并且 Android 操作系统也实现了此模式\
+  \ (da Silva, 2014)。将 Model 作为与其他组件松散连接的组件引入，实现了清晰的关注点分离。开发者可以将 View 和 Controller\
+  \ 作为独立的实体进行测试。\n\n然而，View 与 Controller 之间的交互以及它们与 Model 的联系，模糊了 View、应用程序状态以及 View\
+  \ 状态之间的界限。例如，如果你想因为用户输入了错误的值而更改编辑字段的颜色，你需要针对用户输入联系 Controller，观察 Model 以进行验证，并在\
+  \ View 中实现编程逻辑，以便根据验证结果更改字段的颜色。这种“视图状态”横跨模式的不同层级，表明仍然存在一定程度的耦合。这反过来又引入了可迁移性问题。如果你想用另一个\
+  \ View 替换当前的 View，你需要重新开发 Controller (Vice and Siddique, 2012)。\n\n\n\n## 模型-视图-呈现器\
+  \ (MVP)\n\n`模型-视图-呈现器`模式解决了 MVC 模型的缺点。微软在 WPF 和 Silverlight 应用程序中广泛使用了这种模式。在这种方法中，控制器被`呈现器`替代，每个部分的职责、责任和能力也发生了变化。`视图`和`模型`之间有了清晰的分离，同步工作由`呈现器`执行（见图\
+  \ 1-4）。\n\n![A371064_1_En_1_Fig4_HTML.jpg](img/A371064_1_En_1_Fig4_HTML.jpg)\n\n\
+  图 1-4. `模型-视图-呈现器 (MVP)` 模式\n\n`视图`不知道`模型`的存在，反之亦然。`呈现器`起着关键作用，因为它从`视图`接收用户输入，处理`视图`和`模型`之间的映射，并执行复杂的业务逻辑（Syromiatnikov,\
+  \ 2014）。`呈现器`通常首先被创建。使用之前编辑字段颜色的例子，验证在`呈现器`中执行，并通过一系列设置方法更新`视图`。`呈现器`现在负责向视图提供正确的颜色。\n\
+  \n> **注：** 此处介绍的`MVP`模式版本表明`视图`和`模型`之间没有通信。这通常被称为`被动视图`。还有一种`MVP`的替代实现允许`视图`和`模型`之间进行通信，但其范围有限。这被称为`监督控制器`。有关这两种实现的详细介绍，请参见\
+  \ Martin Fowler 的网站（Fowler, 2006a; 2006b）。\n\n图 1-5 显示了`MVP`模式的三层结构。\n\n![A371064_1_En_1_Fig5_HTML.jpg](img/A371064_1_En_1_Fig5_HTML.jpg)\n\
+  \n图 1-5. 三层设计与`MVP`之间的关系\n\n这次，`呈现器`已深入到业务层。这是因为`呈现器`负责大部分验证工作，并保存了`视图`的大部分状态。在这个版本中，`模型`保持不变。三个元素的关联性减弱，且这种联系基于更灵活的结构（接口）。这种安排提供了更好的可测试性，因为`模型`和`视图`可以被模拟单元或不同的实现所替代。\n\
+  \n除了这些好处之外，开发人员发现，随着用户界面变得更加复杂，需要编写的代码也更多了。更多的代码意味着更多的 bug 机会，以及维护代码库所需的工作量增加。\n\
+  \n## 模型-视图-视图模型 (MVVM)\n\n`MVVM`作为`MVC`和`MVP`模式的一种替代方案出现。SmallTalk 在 20 世纪 80 年代引入了这个框架，最初名为`应用模型`，后来更名为`呈现模型`（Vice\
+  \ and Siddique, 2012）。支持`MVVM`的大多数论点基于这样一个事实：在之前的方法（`MVC`/`MVP`）中，`视图`和`视图`的状态仍然在某种程度上与`模型`相互关联，以至于很难实现独立的测试。这种关联违背了模块化编程的一般原则。\n\
+  \n在`MVVM`模式中，`ViewModel`替代了`呈现器`和`控制器`。`ViewModel`和`View`的职责现在有所不同。\n\n通常以线性方式呈现`MVVM`模式（图\
+  \ 1-6）。这种结构背后的原因是为了强调模式中每个部分所执行任务的变化，并指出数据和信息的流动。`模型`主要保持与`MVP`设计中的相同。它仍然负责访问不同的数据源（例如，数据库、文件或服务器）。通常，在`MVVM`实现中，`模型`倾向于非常精简。`视图`以适当的格式（图形化/非图形化）呈现数据，反映数据的状态，并收集用户交互和事件。与`模型`一样，`MVVM`中的`视图`包含最少的实现代码，仅包括使`视图`工作并允许用户操作所必需的代码。\n\
+  \n![A371064_1_En_1_Fig6_HTML.jpg](img/A371064_1_En_1_Fig6_HTML.jpg)\n\n图 1-6. `模型-视图-视图模型\
+  \ (MVVM)` 模式\n\n在`MVVM`中，大部分代码都存在于`ViewModel`中。`ViewModel`背后的概念是，该组件代表了视图应有的样子（视图状态）以及它对用户交互应有的行为方式（视图逻辑）。从某种意义上说，它是`视图`的`模型`，因为它描述了一组原则和结构，这些原则和结构呈现了通过`模型`检索到的特定数据。`ViewModel`通过将`视图`的所有必要数据以`模型`可以消化的形式传递给`模型`，来处理`视图`和`模型`之间的通信。验证工作是在`ViewModel`组件中执行的。\n\
+  \n在这种模式中，组件成对工作。`视图`知道`ViewModel`的存在，更新`ViewModel`的属性，并跟踪`ViewModel`中发生的任何变化。`ViewModel`不知道`视图`的存在。这种单向感知性解释了图\
+  \ 1-6 中该模式的线性呈现方式，这种呈现方式在许多书籍和文章中也可见到。类似地，模型不知道`viewmodel`（或视图本身），只有`viewmodel`可以访问模型。`ViewModel`将事件和数据传递给`模型`，这些事件和数据是由视图以模型可以解释的形式推送的。`ViewModel`跟踪`模型`产生的任何变化，并据此根据视图和业务规则向`视图`推送任何必要的信号。\n\
+  \n在许多关于`MVVM`模式的文章和演示中，作者常常试图通过暗示`视图`和`ViewModel`是可互换的或者它们执行等效的操作，来讨论组件之间的单向关系。例如，Timms\
+  \ (2014) 指出：“在`MVVM`中，视图认为`ViewModel`就是它的视图”。\n\n\n\n让我澄清一下这个陈述的含义，因为它如果被误解可能会带来一些设计上的影响。如前所述，`View`知道`ViewModel`的存在，但`ViewModel`并不知道`View`的存在。如果你遵循上述陈述，`View`将`ViewModel`视为一个管道，用于可视化或表达`View`中发生的事情。此外，它表明`View`可以根据所需的`View`逻辑执行过滤或转换。这在`MVVM`模式中并非如此，因为`ViewModel`负责“视图幕后”的工作。而且，一个`View`可以非常容易地响应、连接到多个`ViewModel`并将其可视化，而一个`ViewModel`只为一个`View`建模。\n\
+  \n考虑一个划船机的例子，它使用性能监测器向运动员展示各种形式的数据。出于本例的目的，我使用了`Concept2`划船机上的屏幕（见图 1-7）。\n\n![A371064_1_En_1_Fig7_HTML.jpg](img/A371064_1_En_1_Fig7_HTML.jpg)\n\
+  \n**图 1-7.** `Concept2`划船机性能监测器的不同屏幕（由`Concept2, Inc`提供；经许可使用）\n\n当运动员拉动把手时，力会传递到机器的内部机构。该机构采用圆形构造，可绕其垂直轴自由旋转。划船机允许运动员根据施加在把手上的力和节奏来旋转内部圆形机构。此外，机器还有一个接收运动员心跳的仪器。所有这些技术部件为机器提供了所需的元素（变量），以便开始进行计算，例如经过时间、消耗的卡路里、速度等。\n\
+  \n如果我们尝试以教学方式从`MVVM`范式的角度来审视划船机，该设备所做的是实现划船机（应用程序）的`Model`，它代表了“原始数据”的动态状态。性能监测器可以被视为`Model`的不同`View`的集合。你需要的是一个中间的环节，将数据转换成能向运动员揭示有意义信息的形式。例如，你需要获取内部机构的旋转速度和经过的时间（由`Model`提供），并将它们转化为如果运动员在真正的船上划船所能覆盖的距离。这种数据转换就是`MVVM`领域中`ViewModel`的工作。\n\
+  \n`Concept2`的屏幕（`View`）显示了几条信息（例如，经过时间、每分钟划桨次数、覆盖`500m`的预估时间、覆盖距离、心跳数以及当前速度下的预计距离）。根据计算的复杂性和它们之间的连接，这些信息可以被视为由不同的`ViewModel`提供的。图\
+  \ 1-8 展示了一种可能的架构。\n\n![A371064_1_En_1_Fig8_HTML.jpg](img/A371064_1_En_1_Fig8_HTML.jpg)\n\
+  \n**图 1-8.** `Concept2`划船机性能计算机的`MVVM`方法\n\n在这个设计中，你有两个`Model`（一个处理体育活动的数据，另一个捕获运动员的心跳）。这些`Model`被多个`ViewModel`使用，这些`ViewModel`生成数据的不同图形化解释（视图模型）。例如，第二个屏幕有一部分显示经过时间和速度，另一部分显示力曲线。`MVVM`方法所做的是让你理解应用程序的哪些部分做什么，并在数据的处理和信息的呈现方式之间创建松散连接。值得注意的一点是，图中所示的设计并不是你可以实现的唯一设计。这是`MVVM`方法的优势之一；它允许你设计适合你的`Model`和`View`的`ViewModel`，而不是像`MV*`领域的其他选项经常出现的那样，迫使你去调整`View`（可能还有你的`Model`）以适应模式。\n\
+  \n就三层架构而言，现在`Model`已经被推向了更底层的数据层，因为它主要处理数据（见图 1-9）。它仍然涵盖了业务层的某些方面，因为很多时候数据转换需要在业务层面完成。`View`像以前一样位于表示层，而`ViewModel`现在负责更广泛的活动，因此同时占据了表示层和业务层。图中的表示侧捕捉了这样一个事实：`ViewModel`实现了`View`的逻辑和状态，而业务层对应于允许以服务于`View`逻辑的方式操作数据的任何逻辑。\n\
+  \n![A371064_1_En_1_Fig9_HTML.jpg](img/A371064_1_En_1_Fig9_HTML.jpg)\n\n**图 1-9.**\
+  \ 三层设计与`MVVM`之间的关系\n\n显然，这是对`MVVM`各部分与三层架构之间关系的概括性描述。不同的应用程序、需求和约束，以及`MVVM`领域内的不同思想流派，可能会将`Model`和`ViewModel`置于更靠近业务层的位置，正如关于`Concept2`案例的替代设计的讨论所示。\n\
+  \n### 总结\n\n本章探讨了最常见的设计模式，并试图将它们与企业软件的三层架构设计联系起来。其中一个关键点是，`MVVM`非常灵活，开发者可以遵循多种设计来实现它。这种灵活性是该模式的强项之一。接下来将实现这样一个设计。下一章将开发一个示例应用程序，本书的其余部分将向你展示如何应用`MVVM`范式。\n\
+  \n"
+- '# 2. 设置`POSApp`
+
+
+  如引言所述，在本书中，我们将研究如何将应用程序转换为遵循`MVVM`模式。示例应用程序是一个用于购买服装的`POS`客户端。第一个版本将采用一种混合了用户界面和应用程序`Model`（业务逻辑）的方法。这种类型的设计被称为整体式设计，这基本上就是你在处理所谓的遗留代码时所遇到的情况，特别是如果你的应用程序是在
+  1980 年代和 1990 年代创建的。
+
+
+  > **注意**：你会在旧应用程序（遗留系统）中遇到整体式设计，但如果你在快速应用开发（`RAD`）环境（例如`Delphi`自带的`IDE`）中过于紧密地遵循开发工作流，也可能会形成这种结构。`RAD`使得为`GUI`元素生成的事件编写代码并在同一行中访问数据感知组件（非`GUI`元素）变得非常容易。这种编码的便利性会在应用程序的`Model`和表示层之间造成一种紧密耦合的设计思维。反过来，这与表示模式的理念相悖。关于`RAD`环境及其隐含方法的更多细节，请参见`Begel
+  (2007)`和`Gerber (2007)`。
+
+
+  让我们将这个应用程序称为`POSApp`。`POSApp`的需求如下：
+
+
+  *   用户可以为一次销售创建发票。
+
+  *   用户可以通过名称选择客户，并查看他们的未结余额和折扣率（基于每个客户的预定义费率）。还有一个“零售客户”用于一般（匿名）销售。
+
+  *   用户可以在每次销售的发票中添加和移除商品，并调整数量。
+
+  *   用户可以应用相关折扣率。
+
+  *   用户可以看到销售总额。
+
+
+
+
+  ## POSApp 表单
+
+
+  `POSApp` 包含两个屏幕。主屏幕（见图 2-1）显示销售总额，并包含一个允许用户开具发票的按钮。
+
+
+  ![A371064_1_En_2_Fig1_HTML.jpg](img/A371064_1_En_2_Fig1_HTML.jpg)
+
+
+  图 2-1. `POSApp` 的主屏幕
+
+
+  第二个屏幕更为复杂，如图 2-2 所示。它包含一个弹出菜单，允许用户选择客户。然后，用户可以查看该客户的未结余额以及其享有资格获得的折扣率。
+
+
+  ![A371064_1_En_2_Fig2_HTML.jpg](img/A371064_1_En_2_Fig2_HTML.jpg)
+
+
+  图 2-2. `POSApp` 的发票屏幕
+
+
+  表单中还有一个区域，用户可以在其中选择要销售的商品并设置数量。如果用户想从发票中删除某项，当他们右键单击商品列表时，会弹出一个弹出窗口（见图 2-3）。当前余额会显示；用户可以打印发票或取消发票。
+
+
+  ![A371064_1_En_2_Fig3_HTML.jpg](img/A371064_1_En_2_Fig3_HTML.jpg)
+
+
+  图 2-3. 右键单击发票项目以显示弹出菜单
+
+
+  如果你认为这些屏幕在用户体验和界面设计方面并非最佳，那你是对的。该应用程序的重点不是呈现一个漂亮、优化的用户界面，而是提供一个可运行的应用程序，用以演示 MVVM
+  框架。
+
+
+  让我们开始构建 `POSApp`。
+
+
+  1. 打开 Delphi IDE 并创建一个新的空白多设备项目（选择文件 ➤ 新建 ➤ 多设备应用程序 ➤ 空白应用程序）。
+
+  2. 你的项目只有一个表单（`Unit1.pas`）。将表单重命名为 `MainForm`，并将标题更改为 `POSApp`。保存表单并将其命名为 `MainScreenForm.pas`。
+
+  3. 在右侧边栏中，你可以看到项目管理器。如果你看不到项目管理器，请使用“视图”菜单并选择“项目管理器”菜单项。
+
+  4. 右键单击 `Project1.exe` 标签，然后单击“保存”并输入名称 `POSApp`。
+
+  5. 右键单击项目管理器中的 `ProjectGroup1` 标签，然后选择“保存项目组”。将项目组保存为 `POSAppProjectGroup`。你很可能在
+  `ProjectGroup` 标签中看到不同的编号。这不影响此处的代码，你可以继续执行后续步骤。
+
+  6. 向 `MainForm` 中添加三个 `TLabel` 组件和一个 `TButton` 组件。
+
+  7. 根据图 2-4 重命名组件并编辑其属性。
+
+
+  ![A371064_1_En_2_Fig4_HTML.jpg](img/A371064_1_En_2_Fig4_HTML.jpg)
+
+
+  图 2-4. `MainScreenForm` 的组件及其属性
+
+
+  8. 向项目中添加第二个多设备表单。除了执行第 1 步中的过程外，另一种方法是右键单击项目管理器中的 `POSApp.exe` 元素（见图 2-5），然后从向导中选择“HD
+  表单”。
+
+
+  ![A371064_1_En_2_Fig5_HTML.jpg](img/A371064_1_En_2_Fig5_HTML.jpg)
+
+
+  图 2-5. 用于向项目添加表单的弹出菜单
+
+
+  9. 将表单命名为 `SalesInvoiceForm` 并保存为 `InvoiceForm.pas`。然后，使用图 2-6 添加组件、重命名它们并调整其属性。
+
+
+  ![A371064_1_En_2_Fig6a_HTML.jpg](img/A371064_1_En_2_Fig6a_HTML.jpg) ![A371064_1_En_2_Fig6b_HTML.jpg](img/A371064_1_En_2_Fig6b_HTML.jpg)
+  ![A371064_1_En_2_Fig6c_HTML.jpg](img/A371064_1_En_2_Fig6c_HTML.jpg) ![A371064_1_En_2_Fig6d_HTML.jpg](img/A371064_1_En_2_Fig6d_HTML.jpg)
+
+
+  图 2-6. `InvoiceForm` 的组件及其属性
+
+
+  至此，我们已经为你的应用程序创建了用户界面。使用项目 ➤ 选项菜单项，然后单击“表单”。然后，从左侧列表中选择 `InvoiceForm`，并使用相关按钮将其传输到右侧列表，如图
+  2-7 所示。这将阻止应用程序自动创建 `InvoiceForm`。你也可以从 `InvoiceForm.pas` 中移除以下代码。我们将手动创建表单。
+
+
+  ![A371064_1_En_2_Fig7_HTML.jpg](img/A371064_1_En_2_Fig7_HTML.jpg)
+
+
+  图 2-7. `POSApp` 项目的表单选项
+
+
+  ![A371064_1_En_2_Figa_HTML.gif](img/A371064_1_En_2_Figa_HTML.gif)
+
+
+  切换到 `MainScreenForm.pas` 单元。我们现在将向 `ButtonInvoice` 添加代码，以便打开 `InvoiceForm`。选择 `ButtonInvoice`，单击
+  `OnClick` 事件（或直接单击按钮本身），并添加以下代码。你还需要确保在单元的 `uses` 子句中声明了 `InvoiceForm`。
+
+
+  ```pascal
+
+  uses
+
+  ..., InvoiceForm;
+
+  procedure TMainForm.ButtonInvoiceClick(Sender: TObject);
+
+  var
+
+  tmpInvoiceForm: TSalesInvoiceForm;
+
+  begin
+
+  tmpInvoiceForm:=TSalesInvoiceForm.Create(self);
+
+  tmpInvoiceForm.ShowModal;
+
+  end;
+
+  ```
+
+
+  编译并运行应用程序。单击“开具发票”按钮。现在你应该能够看到发票表单了。
+
+
+  ## 混合业务与表示层
+
+
+  在本节中，我们将以混合业务逻辑和表示层的方式来开发 `POSApp`。我们将遵循使用 RAD 工具且开发者不考虑任何设计模式（称为单体设计）时演变出的典型设计。然后，在本书的其余部分，我们将把这个应用程序重构为
+  MVVM 模式。
+
+
+  我们需要为 `POSApp` 定义以下实体（类）：
+
+
+  *   `TCustomer`：一个表示客户的类，用于跟踪客户姓名、当前未结余额、客户有资格享受的折扣率以及客户 ID。
+
+  *   `TItem`：一个包含待售商品的类。它有商品描述、价格和 ID 号字段。
+
+  *   `TInvoice`：一个表示发票的类。它具有 ID 字段和序列号（发票编号）。
+
+  *   `TInvoiceItem`：每张发票都包含特定交易的商品。此类为每个发票项目维护以下数据：ID（序号）、`ItemID`、`InvoiceID`（商品所属的发票）、每件商品的价格以及商品数量。
+
+
+  ### 类的声明
+
+
+  为了保持代码的组织性，我们将所有类的声明放在一个单元中。向项目添加一个新单元（你可以使用弹出菜单中的“添加新项 ➤ 单元”选项，如图 2-5 所示），并将其保存为
+  `Declarations.pas`。然后，向该单元添加以下代码。
+
+
+  ```pascal
+
+  unit Declarations;
+
+  interface
+
+  type
+
+  TCustomer = class
+
+  private
+
+  fID: Integer;
+
+  fName: string;
+
+  fDiscountRate: Double;
+
+  fBalance: Currency;
+
+  public
+
+  property ID: integer read fID write fID;
+
+  property Name: string read fName write fName;
+
+  property DiscountRate: double read fDiscountRate write fDiscountRate;
+
+  property Balance: Currency read fBalance write fBalance;
+
+  end;
+
+  TItem = class
+
+  private
+
+  fID: Integer;
+
+  fDescription: string;
+
+  fPrice: Currency;
+
+  public
+
+  property ID: integer read fID write fID;
+
+  property Description: string read fDescription write fDescription;
+
+  property Price: Currency read fPrice write fPrice;
+
+  end;
+
+  TInvoice = class
+
+  private
+
+  fID: integer;
+
+  fNumber: integer;
+
+  fCustomerID: integer;
+
+  public
+
+  property ID: Integer read fID write fID;
+
+  property Number: Integer read fNumber write fNumber;
+
+  property CustomerID: Integer read fCustomerID write fCustomerID;
+
+  end;
+
+  TInvoiceItem = class
+
+  private
+
+  fID: integer;
+
+  fInvoiceID: integer;
+
+  fItemID: integer;
+
+  fUnitPrice: Currency;
+
+  fQuantity: integer;
+
+  public
+
+  property ID: integer read fID write fID;
+
+  property InvoiceID: integer read fInvoiceID write fInvoiceID;
+
+  property ItemID: integer read fItemID write fItemID;
+
+  property UnitPrice: Currency read fUnitPrice write fUnitPrice;
+
+  property Quantity: Integer read fQuantity write fQuantity;
+
+  end;
+
+  implementation
+
+  end.
+
+  ```
+
+
+
+
+  ### 数据库单元
+
+
+  创建一个新的单元并将其保存为 `Database.pas`。该单元代表应用程序的持久化介质。在实际应用中，你很可能使用本地和/或远程数据库，但在本例中，我们将使用硬编码数据。我们将在类的
+  `Create` 事件中手动生成客户记录、余额和折扣率。
+
+
+  现在，我们将创建一个 `TDatabase` 类来模拟“持久化”数据。在 `Database.pas` 单元的 `interface` 部分，添加以下代码：
+
+
+  ```
+
+  uses Declarations, System.Generics.Collections;
+
+  type
+
+  TDatabase = class
+
+  private
+
+  fCustomers: TObjectList;
+
+  fItems: TObjectList;
+
+  public
+
+  constructor Create;
+
+  destructor Destroy; override;
+
+  end;
+
+  ```
+
+
+  我们创建的类并没有提供公开私有字段的方法。在此阶段，我们将按照描述，使用构造函数来模拟在“持久化”介质中创建记录的过程。在本章后续部分，我们将进一步开发该类，以便根据我们的需求提供对私有字段的访问。
+
+
+  构造函数和析构函数在 `implementation` 部分的代码如下所示。如你所见，我们创建了一组客户和商品来模拟从动态存储中检索到的数据。
+
+
+  ```
+
+  { TDatabase }
+
+  constructor TDatabase.Create;
+
+  var
+
+  tmpCustomer: TCustomer;
+
+  tmpItem: TItem;
+
+  begin
+
+  inherited;
+
+  fCustomers:=TObjectList.Create;
+
+  //创建模拟客户
+
+  tmpCustomer:=TCustomer.Create;
+
+  tmpCustomer.ID:=1;
+
+  tmpCustomer.Name:=''John'';
+
+  tmpCustomer.DiscountRate:=12.50;
+
+  tmpCustomer.Balance:=-Random(5000);
+
+  fCustomers.Add(tmpCustomer);
+
+  tmpCustomer:=TCustomer.Create;
+
+  tmpCustomer.ID:=2;
+
+  tmpCustomer.Name:=''Alex'';
+
+  tmpCustomer.DiscountRate:=23.00;
+
+  tmpCustomer.Balance:=-Random(2780);
+
+  fCustomers.Add(tmpCustomer);
+
+  tmpCustomer:=TCustomer.Create;
+
+  tmpCustomer.ID:=3;
+
+  tmpCustomer.Name:=''Peter'';
+
+  tmpCustomer.DiscountRate:=0.0;
+
+  tmpCustomer.Balance:=-Random(9000);
+
+  fCustomers.Add(tmpCustomer);
+
+  tmpCustomer:=TCustomer.Create;
+
+  tmpCustomer.ID:=4;
+
+  tmpCustomer.Name:=''Retail Customer'';
+
+  tmpCustomer.DiscountRate:=0.0;
+
+  tmpCustomer.Balance:=0.0;
+
+  fCustomers.Add(tmpCustomer);
+
+  fItems:=TObjectList.Create;
+
+  //创建模拟待售商品
+
+  tmpItem:=TItem.Create;
+
+  tmpItem.ID:=100;
+
+  tmpItem.Description:=''T-shirt'';
+
+  tmpItem.Price:=13.55;
+
+  fItems.Add(tmpItem);
+
+  tmpItem:=TItem.Create;
+
+  tmpItem.ID:=200;
+
+  tmpItem.Description:=''Trousers'';
+
+  tmpItem.Price:=23.45;
+
+  fItems.Add(tmpItem);
+
+  tmpItem:=TItem.Create;
+
+  tmpItem.ID:=300;
+
+  tmpItem.Description:=''Coat'';
+
+  tmpItem.Price:=64.00;
+
+  fItems.Add(tmpItem);
+
+  tmpItem:=TItem.Create;
+
+  tmpItem.ID:=400;
+
+  tmpItem.Description:=''Shirt'';
+
+  tmpItem.Price:=28.00;
+
+  fItems.Add(tmpItem);
+
+  end;
+
+  destructor TDatabase.Destroy;
+
+  begin
+
+  fCustomers.Free;
+
+  fItems.Free;
+
+  inherited;
+
+  end;
+
+  ```
+
+
+  ### 总销售额
+
+
+  `POSApp` 的主界面有一个字段用于显示总销售额。如果要实现这一点，我们需要一种方式来存储每次开具发票时产生的销售额。与之前一样，在实际应用中，该数值通常存储在数据库中，或者通过访问数据库实时计算。这里，我使用一个普通的文本文件来跟踪发票金额。诚然，这是一种简单且欠妥的方法，但足以满足我们的需求。Delphi
+  通过提供 `TIniFile` 类，为我们提供了一种非常便捷的方式来满足需求。
+
+
+  注意
+
+
+  如果你不熟悉 Delphi 中的 `TIniFile` 类，请查阅此资源（DocWiki, 2016a）。
+
+
+  在 `TDatabase` 类中，添加一个私有字段用于保存文件的路径和文件名，以及两个过程：一个用于检索总销售额（`GetTotalSales`），另一个用于保存每张发票的销售额（`SaveCurrentSales`）。你还需要更新构造函数以及
+  `implementation` 部分的 `uses` 子句。
+
+
+  ![A371064_1_En_2_Figc_HTML.gif](img/A371064_1_En_2_Figc_HTML.gif)
+
+
+  ![A371064_1_En_2_Figb_HTML.gif](img/A371064_1_En_2_Figb_HTML.gif)
+
+
+  注意
+
+
+  在展示代码时，我尝试在范围允许的复杂性内使用良好的编程实践。在上面的代码中，我使用了 `try...finally` 块来确保即使抛出异常，INI 对象也能被正确管理。你可以通过此链接（DocWiki,
+  2016b）了解更多关于异常处理的知识。
+
+
+  我们将 `fFullFileName` 的值初始化为指向可执行文件所在的文件夹。如果你的目标设置为 Win32 且构建配置设置为 Debug，那么 `POSApp.data`
+  文件将被创建在：
+
+
+  ```
+
+  {你存储项目文件的路径}\Win32\Debug
+
+  ```
+
+
+  `GetTotalSales` 打开 INI 文件并从文件的 Sales 部分加载总销售额。`SaveCurrentSales` 获取当前发票的金额并将其添加到已保存的销售额中。
+
+
+  ## 主窗体
+
+
+  我们需要实现的最后一件事是让主界面能够更新总销售额。返回到 `MainScreenForm` 单元，创建一个名为 `UpdateTotalSales` 的私有过程。
+
+
+  ```
+
+  uses
+
+  ..., Database;
+
+  type
+
+  TMainForm = class(TForm)
+
+  ...
+
+  procedure FormCreate(Sender: TObject);
+
+  procedure FormDestroy(Sender: TObject);
+
+  private
+
+  procedure UpdateTotalSales;
+
+  public
+
+  { Public declarations }
+
+  end;
+
+  ```
+
+
+  在 `OnCreate` 事件中输入以下代码，然后编写 `UpdateTotalSales`（在类声明的任意位置点击，按下 Ctrl+Shift+C。Delphi
+  会自动创建该过程的框架）。
+
+
+  ```
+
+  procedure TMainForm.FormCreate(Sender: TObject);
+
+  begin
+
+  UpdateTotalSales;
+
+  end;
+
+  procedure TMainForm.UpdateTotalSales;
+
+  var
+
+  tmpSales: Currency;
+
+  tmpDatabase: TDatabase;
+
+  begin
+
+  tmpSales:=0.00;
+
+  tmpDatabase:=TDatabase.Create;
+
+  try
+
+  tmpSales:=tmpDatabase.GetTotalSales;
+
+  finally
+
+  tmpDatabase.Free;
+
+  end;
+
+  LabelTotalSalesFigure.Text:=Format(''%10.2f'',[tmpSales]);
+
+  end;
+
+  ```
+
+
+  `POSApp` 会在创建窗体时更新总销售额标签。你还希望这在 `InvoiceForm` 界面中完成发票时发生。为此，在 `ButtonInvoice` 的
+  `OnClick` 事件中添加对 `UpdateTotalSales` 的调用。
+
+
+  ```
+
+  procedure TMainForm.ButtonInvoiceClick(Sender: TObject);
+
+  var
+
+  ...
+
+  begin
+
+  ...
+
+  UpdateTotalSales;
+
+  end;
+
+  ```
+
+
+  ## 销售发票窗体
+
+
+  现在，让我们转到 `InvoiceForm` 单元。打开窗体并进入 `Code` 面板。为了实现发票功能，我们需要一些变量来跟踪发票。以下字段被引入到 `TSalesInvoiceForm`
+  的 `private` 部分。你还需要更新该单元的 `uses` 部分。
+
+
+  ![A371064_1_En_2_Figd_HTML.gif](img/A371064_1_En_2_Figd_HTML.gif)
+
+
+  我们需要初始化这些类，并在窗体关闭时释放它们。将以下代码添加到窗体的 `OnCreate` 和 `OnDestroy` 事件中。
+
+
+  ![A371064_1_En_2_Fige_HTML.gif](img/A371064_1_En_2_Fige_HTML.gif)
+
+
+  检查 `InvoiceForm` 可以发现，存在一个定义用户何时可以访问哪些字段的工作流程。例如，在用户选择客户（即使是通用的匿名零售客户）之前，向发票添加商品或应用折扣是没有意义的。这意味着我们需要对组件的属性进行初始设置。一旦窗体被创建，我们就可以设置界面。将以下过程添加到窗体的
+  `private` 部分并完成代码。
+
+
+  ![A371064_1_En_2_Figf_HTML.gif](img/A371064_1_En_2_Figf_HTML.gif)
+
+
+  首先，我们设置标签，清空弹出框，并禁用分组框。然后，我们从数据库加载客户列表（`GetCustomerList`）和商品列表（`GetItems`），并更新相关的弹出框。
+
+
+
+
+  ### 检索数据
+
+
+  切换回`Database`单元，并向`TDatabase`类中添加以下函数。现在，我们将添加方法来公开先前声明的`private`字段。
+
+
+  ```
+
+  interface
+
+  ...
+
+  type
+
+  TDatabase = class
+
+  private
+
+  ...
+
+  public
+
+  ...
+
+  function GetCustomerList: TObjectList;
+
+  function GetItems: TObjectList;
+
+  ...
+
+  end;
+
+  implementation
+
+  ...
+
+  function TDatabase.GetCustomerList: TObjectList;
+
+  begin
+
+  result:=fCustomers;
+
+  end;
+
+  function TDatabase.GeTItems: TObjectList;
+
+  begin
+
+  result:=fItems;
+
+  end;
+
+  ```
+
+
+  这些函数只需从`TDatabase`类中返回列表。回到`InvoiceForm`，`SetupGUI`过程会清空编辑框和字符串网格，并隐藏底部的动画进度指示器和标签。如果运行`POSApp`并打开一张发票，你应该能够从弹出框中选择一个客户。
+
+
+  在客户详情分组框中，最后需要完成的工作是：当用户从弹出框中选择客户名称时，更新显示的折扣率和未结余额字段。在`Database`单元中，客户列表存储为`TCustomer`类的对象列表。当用户在客户弹出框中进行选择时，我们只有客户的名称。因此，我们需要一种方法从名称获取`TCustomer`类。回到`Database`单元，并添加以下函数。
+
+
+  ```
+
+  interface
+
+  ...
+
+  type
+
+  TDatabase = class
+
+  private
+
+  ...
+
+  public
+
+  ...
+
+  function GetCustomerFromName(const nameStr: string): TCustomer;
+
+  ...
+
+  end;
+
+  implementation
+
+  function TDatabase.GetCustomerFromName(const nameStr: string): TCustomer;
+
+  var
+
+  tmpCustomer: TCustomer;
+
+  begin
+
+  if not Assigned(fCustomers) then Exit;
+
+  result:=nil;
+
+  for tmpCustomer in fCustomers do
+
+  begin
+
+  if tmpCustomer.Name=nameStr then
+
+  begin
+
+  result:=tmpCustomer;
+
+  exit;
+
+  end;
+
+  end;
+
+  end;
+
+  ```
+
+
+  现在我们有了从客户名称检索`TCustomer`类的方法。切换到`InvoiceForm`单元，点击`PopupBoxCustomer`组件的`OnChange`事件，并添加以下代码：
+
+
+  ![A371064_1_En_2_Figg_HTML.gif](img/A371064_1_En_2_Figg_HTML.gif)
+
+
+  这段代码逻辑清晰；在获取到相应的`TCustomer`类后，它会相应地更新用户界面并启用相关部分。当客户弹出菜单发生变化时，代码还会清空字符串网格。
+
+
+  与之前从名称检索客户类的需求类似，我们需要能够从其描述中获取商品类。在`Database`单元中，添加以下方法。
+
+
+  ```
+
+  type
+
+  TDatabase = class
+
+  private
+
+  ...
+
+  public
+
+  ...
+
+  function GetItemFromDescription(const desc: string): TItem;
+
+  ...
+
+  end;
+
+  ...
+
+  implementation
+
+  ...
+
+  function TDatabase.GetItemFromDescription(const desc: string): TItem;
+
+  var
+
+  tmpItem: TItem;
+
+  begin
+
+  result:=nil;
+
+  if not Assigned(fItems) then Exit;
+
+  for tmpItem in fItems do
+
+  begin
+
+  if tmpItem.Description=desc then
+
+  begin
+
+  result:=tmpItem;
+
+  exit;
+
+  end;
+
+  end;
+
+  end;
+
+  ```
+
+
+  ### 更新窗体
+
+
+  当用户选择客户时，`PopupBoxItems`菜单被启用。我们将添加代码来更新所选商品和数量的列表。点击“添加商品”按钮，并添加以下代码。
+
+
+  ![A371064_1_En_2_Figi_HTML.gif](img/A371064_1_En_2_Figi_HTML.gif)
+
+
+  ![A371064_1_En_2_Figh_HTML.gif](img/A371064_1_En_2_Figh_HTML.gif)
+
+
+  该方法执行一系列验证检查，并将新的发票条目添加到`fCurrentInvoiceItems`列表中。我们使用上一个方法末尾的两个过程来更新用户界面（字符串网格和显示发票总金额的标签）。你可以用以下代码实现这两个过程。
+
+
+  ![A371064_1_En_2_Figk_HTML.gif](img/A371064_1_En_2_Figk_HTML.gif)
+
+
+  ![A371064_1_En_2_Figj_HTML.gif](img/A371064_1_En_2_Figj_HTML.gif)
+
+
+  我们需要为之前提到的出现在`UpdateInvoiceGrid`中的`GetItemFromID`过程（位于`Database`单元）添加代码。
+
+
+  ```
+
+  type
+
+  TDatabase = class
+
+  private
+
+  ...
+
+  public
+
+  ...
+
+  function GetItemFromID(const id: Integer): TItem;
+
+  ...
+
+  end;
+
+  ...
+
+  implementation
+
+  ...
+
+  function TDatabase.GetItemFromID(const id: Integer): TItem;
+
+  var
+
+  tmpItem: TItem;
+
+  begin
+
+  result:=nil;
+
+  if not Assigned(fItems) then Exit;
+
+  for tmpItem in fItems do
+
+  begin
+
+  if tmpItem.ID=id then
+
+  begin
+
+  result:=tmpItem;
+
+  exit;
+
+  end;
+
+  end;
+
+  end;
+
+  ```
+
+
+  运行应用程序。你应该能够向发票中添加商品，并查看更新后的发票金额。
+
+
+  还剩下几项工作要做。在`InvoiceForm`中，选择`PopupMenuItems`弹出菜单组件，打开项目编辑器，并创建一个标签为“删除条目”的`TMenuItem`。选择你创建的菜单项，并实现其`OnClick`事件。
+
+
+  ```
+
+  interface
+
+  ...
+
+  type
+
+  TSalesInvoiceForm = class(TForm)
+
+  ...
+
+  procedure MenuItemDeleteItemClick(Sender: TObject);
+
+  private
+
+  ...
+
+  public
+
+  { Public declarations }
+
+  end;
+
+  ...
+
+  implementation
+
+  ...
+
+  procedure TSalesInvoiceForm.MenuItemDeleteItemClick(Sender: TObject);
+
+  var
+
+  tmpInvoiceItem: TInvoiceItem;
+
+  begin
+
+  if (StringGridItems.Selected>=0) and
+
+  (StringGridItems.Selected<=StringGridItems.RowCount-1) then
+
+  begin
+
+  for tmpInvoiceItem in fCurrentInvoiceItems do
+
+  if tmpInvoiceItem.ID=
+
+  StringGridItems.Cells[4,StringGridItems.Selected].ToInteger then
+
+  begin
+
+  fCurrentInvoiceItems.RemoveItem(tmpInvoiceItem, TDirection.FromBeginning);
+
+  break;
+
+  end;
+
+  end;
+
+  UpdateInvoiceGrid;
+
+  UpdateBalance;
+
+  end;
+
+  ```
+
+
+  选中`CheckBoxDiscount`复选框，并编写其`OnChange`事件来更新折扣金额，因为你已经在`UpdateBalance`中考虑了折扣。
+
+
+  ```
+
+  interface
+
+  ...
+
+  type
+
+  TSalesInvoiceForm = class(TForm)
+
+  ...
+
+  procedure CheckBoxDiscountChange(Sender: TObject);
+
+  private
+
+  ...
+
+  public
+
+  { Public declarations }
+
+  end;
+
+  ...
+
+  implementation
+
+  ...
+
+  procedure TSalesInvoiceForm.CheckBoxDiscountChange(Sender: TObject);
+
+  begin
+
+  UpdateBalance;
+
+  end;
+
+  ```
+
+
+  当用户准备开具发票时，他们选择“打印发票”按钮。如果要取消，只需选择“取消”。这两个按钮的`OnClick`事件背后的代码如下所示：
+
+
+  ![A371064_1_En_2_Figl_HTML.gif](img/A371064_1_En_2_Figl_HTML.gif)
+
+
+  “取消”按钮仅关闭窗体，而“打印发票”按钮会显示一条消息并将发票金额存储到我们的“数据库”中。
+
+
+  至此，我们已经完成了`POSApp`。如你所见，这种实现将访问数据库和执行计算（业务逻辑）的代码，与更新用户界面（表示层）的代码放在一起。如果你想用另一个窗体替换当前窗体，就需要花费大量时间和精力来开发新窗体的所有过程。实际上，这不必是一个完全全新的窗体。即使替换窗体中的组件，你也会面临同样的困难。
+
+
+  例如，在`SalesInvoiceForm`单元中，我们在多个地方执行了一些计算并相应地更新了图形用户界面元素。如果在某个时候，我们想以饼图形式显示折扣率，或者添加一个跟踪条让用户为发票项目定义数量，那么我们就需要遍历窗体内所有这些地方，并修改检索或显示这些信息的代码。这类复杂情况容易导致错误和缺陷，而通过
+  MVVM 方法可以将其最小化甚至避免。
+
+
+  ### 总结
+
+
+  在本章中，我们创建了`POSApp`应用程序，其代码混合了业务逻辑、表示层和视图状态。换句话说，在此阶段，`POSApp`是一个高度耦合的应用程序。
+
+
+  到本书结束时，我们将拥有一个能够以最小工作量替换视图或图形元素的应用程序版本。在下一章中，我们将从编码角度探讨 MVVM 架构的基础，并开发一种方法，使我们能够将`POSApp`转换为
+  MVVM 应用程序。
+
+
+
+
+  '
+- '# 3. MVVM 作为设计理念
+
+
+  在上一章中，我们采用一体化方式开发了 `POSApp`。我们将通过审视视图并考虑哪些功能应保留在视图中、哪些功能将由 ViewModel 和 Model 交付，来开始将应用程序转换为
+  MVVM 架构。我从视图开始探索 MVVM 模式，但这并非必须；你也可以从 Model 或 ViewModel 开始设计。此处，我们以视图为起点，因为这样更容易展示如何在
+  MVVM 领域中设计应用程序的方法。
+
+
+  **注意**
+
+
+  你对 MVVM 模式越熟悉，就越容易先设计出 ViewModel。ViewModel 充当 Model 和 View 之间的桥梁，允许大型项目中的不同团队独立并行工作，而不会偏离重点。例如，你可能有一组开发人员负责应用程序的
+  Model 和 ViewModel，另有一位设计师负责用户界面和体验，而后者无需等待开发人员完成应用程序的重要部分。
+
+
+  ## MainScreen 的视图
+
+
+  `POSApp` 的主屏幕非常简单。它包含一些静态标签、一个用于打开发票表单的按钮，以及一个显示更新后销售额的标签。最明显应归属于 ViewModel 或 Model
+  的元素是总销售额。我们将总销售额的可视化映射到 ViewModel 中的一个属性，该属性再通过函数从 Model 本身获取值。图 3-1 展示了这一关系。目标是创建一个尽可能精简、不包含定义视图逻辑和视图状态的元素的视图。因此，我们将静态标签的文本和按钮的文本视为参数化内容（例如，在需要翻译的应用程序中），并将它们映射到单独的字段和属性。
+
+
+  ![A371064_1_En_3_Fig1_HTML.jpg](img/A371064_1_En_3_Fig1_HTML.jpg)
+
+
+  **图 3-1.** MVVM 方法中的主屏幕
+
+
+  请按照以下步骤操作：
+
+
+  1. 创建一个新文件夹来存放新版本的 `POSApp`，命名为 `POSAppMVVM`。在此文件夹内，创建三个新文件夹，分别命名为 `Models`、`ViewModels`
+  和 `Views`。
+
+  2. 在 Delphi 中创建一个新的多设备应用程序（空白应用程序），将新单元保存为 `Views` 文件夹中的 `Views.MainForm`，将项目保存到
+  `POSAppMVVM` 文件夹中并命名为 `POSAppMVVM`，然后将项目组保存到 `POSAppMVVM` 文件夹中并命名为 `POSAppMVVMProjectGroup`。
+
+  3. 转到 `MainForm` 的设计选项卡，按照上一章的方法添加表单组件（请参考图 2-4）。这次，为标签使用占位文本（我们稍后将从 ViewModel 获取实际值）。
+
+
+  **提示**
+
+
+  为了方便起见，本书代码中包含了 `MainForm` 空白版本的 `Views.ModelForm.fmx` 和 `Views.ModelForm.pas` 文件。它们位于
+  `Thin Forms` 文件夹中。你可以将它们导入到空项目中（使用图 2-5 中的菜单和“添加”选项），而无需从头创建组件。
+
+
+  表单的设计器和 IDE 环境的项目管理器应显示为类似于图 3-2 的样子。请注意，右侧边栏中的表单文件位于 `Views` 文件夹中。这有助于我们在开发项目时保持文件组织有序。
+
+
+  ![A371064_1_En_3_Fig2_HTML.jpg](img/A371064_1_En_3_Fig2_HTML.jpg)
+
+
+  **图 3-2.** IDE 主窗口
+
+
+  ## MainScreen 的 Model
+
+
+  如讨论所述（见图 3-1），MainForm 的 Model 提供两个函数。请记住，Model 现在负责访问所有数据源，并执行所有必要操作以向 ViewModel
+  提供数据。
+
+
+  1. 创建一个新单元，并将其保存为 `Models` 文件夹中的 `Model.Main.pas`。
+
+  2. 你需要第一个版本 `POSApp` 中的 `Declarations.pas` 和 `Database.pas` 单元。复制原始文件并将它们粘贴到 `Models`
+  文件夹中。然后，将这些单元添加到项目中。为了保持一致性，你可以将文件重命名为 `Model.Declarations` 和 `Model.Database`，但这并非必须。如果决定重命名，你也需要更改单元声明。
+
+  3. 创建一个新单元，并将其保存为 `Model.Main.pas`。
+
+
+  根据计划，我们需要能够检索组件的标签。我们可以为每个标签创建单独的函数，但我们将采用更简单的方法。我们将创建一个记录（record），并用所需的值填充它。我们还需要检索更新后的总销售额，这个任务最初是在
+  `MainForm` 中完成的。
+
+
+  加载 `Model.Declarations` 单元，并声明以下记录。`Title` 字段保存 `LabelTitle` 组件的标题；`IssueButtonCaption`
+  引用 `ButtonInvoice` 的文本；`TotalSalesText` 用于 `LabelTotalSales` 元素。
+
+
+  ![A371064_1_En_3_Figa_HTML.gif](img/A371064_1_En_3_Figa_HTML.gif)
+
+
+  切换到 `Model.Main` 单元，并添加以下代码。你需要在 `uses` 子句中声明 `Model.Declarations`、`Model.Database`
+  和 `System.SysUtils` 单元。
+
+
+  现在，你可以添加 `GetTotalSales`，这是该单元的最后一个函数。这是对 `Model.Database` 单元中相应函数的简单引用。
+
+
+  ![A371064_1_En_3_Figc_HTML.gif](img/A371064_1_En_3_Figc_HTML.gif)
+
+
+  ![A371064_1_En_3_Figb_HTML.gif](img/A371064_1_En_3_Figb_HTML.gif)
+
+
+  ## MainScreen 的 ViewModel
+
+
+  如第 1 章所述，ViewModel 可以直接访问 Model。创建一个新单元，并将其保存为 `ViewModels` 文件夹中的 `ViewModel.Main.pas`。我们将构建接收来自
+  Model 的数据，并将其转换为对视图有意义的（视图逻辑/视图状态）信息的代码。
+
+
+  ![A371064_1_En_3_Fige_HTML.gif](img/A371064_1_En_3_Fige_HTML.gif)
+
+
+  ![A371064_1_En_3_Figd_HTML.gif](img/A371064_1_En_3_Figd_HTML.gif)
+
+
+  我们可以通过将视图链接到 ViewModel 来继续推进。打开 `View.MainForm` 表单，并包含以下代码片段。
+
+
+  ![A371064_1_En_3_Figg_HTML.gif](img/A371064_1_En_3_Figg_HTML.gif)
+
+
+  ![A371064_1_En_3_Figf_HTML.gif](img/A371064_1_En_3_Figf_HTML.gif)
+
+
+  我创建了两个方法（`UpdateLabels` 和 `UpdateTotalSalesFigure`）来刷新图形元素。虽然我可以直接将代码包含在 `SetViewModel`
+  中，但保持代码分离有几个实用的原因，这在下一章中会变得更为明显。
+
+
+  ## 创建类
+
+
+  如果你编译并执行项目，只会看到带有“占位”标签的主表单。这是因为我们尚未为 ViewModel 和 Model 创建类。如第一章所述，关于应该先创建 MVVM
+  结构的哪一部分，存在不同的方法。在此例中，为了简单起见，我将在创建视图之后创建 ViewModel 和 Model，因为我们已经在 `MainForm` 中。当我们创建
+  `InvoiceForm` 时，出于演示目的，将采用另一种方法。
+
+
+  在 `MainForm` 的 `OnCreate` 和 `OnDestroy` 事件中编写以下代码。
+
+
+  ![A371064_1_En_3_Figi_HTML.gif](img/A371064_1_En_3_Figi_HTML.gif)
+
+
+  ![A371064_1_En_3_Figh_HTML.gif](img/A371064_1_En_3_Figh_HTML.gif)
+
+
+
+
+  ## 代码工作原理
+
+
+  当创建`MainForm`时，`OnCreate`事件会创建`TMainModel`的新实例。随后，它会创建一个新的 ViewModel 类（`fViewModel`），并将
+  Model 赋值给 ViewModel。最后，将 ViewModel 附加到 View 上，从而完成 M-VM-V 的链条（见图 3-3）。你可能会注意到代码中的一个细节：`mainModel`变量是`FormCreate`过程中的局部变量，但即使该过程结束，它仍然存在。这是因为我们将`mainModel`链接到了一个在`MainForm`（`fViewModel`）整个生命周期内都存在的变量上。
+
+
+  ![A371064_1_En_3_Fig3_HTML.jpg](img/A371064_1_En_3_Fig3_HTML.jpg)
+
+
+  **图 3-3.** `POSApp`中类的创建顺序
+
+
+  ### 在主窗体外部创建 ViewModel 和 Model
+
+
+  正如你所注意到的，我们在窗体内部完成了 ViewModel 和 Model 类的全部创建工作。这种做法受到一些 MVVM 爱好者的批评，理由是让所有元素都位于
+  View 中并不符合 MVVM 原则，并且以这种方式将各部分紧密耦合在一起，会给测试带来困难。我的观点是，这种情况只有在设置应用程序的主窗体时才会出现。关于元素分离的争论，我们仅仅是在窗体的一个过程中创建了类，而窗体本身并不直接与
+  ViewModel 或 Model 交互，通信遵循了 MVVM 的逻辑。尽管如此，我还是会展示如何从 View 外部来创建 ViewModel 和 Model。
+
+
+  1.  将`POSAppMVVMProjectGroup`及其所有文件以不同的名称保存到另一个文件夹。本书附带的代码将文件夹和项目组命名为`POSAppMVVMMainForm`。
+
+  2.  打开`View.MainForm`，删除`FormCreate`过程。
+
+  3.  执行`POSApp`。你应该会看到显示着“虚拟”标签和标题的主屏幕。
+
+
+  我们将在创建主窗体之前创建 ViewModel 和 Model 类。
+
+
+  1.  进入“项目” ➤ “选项” ➤ “窗体”菜单，将`MainForm`从“自动创建窗体”列表移动到“可用窗体”列表中，正如你在上一章中所做的那样（回顾图
+  2-7）。
+
+  2.  如果你使用的是本书的代码，请在项目管理器面板中选择`POSAppMVVM.exe`或`POSAppMVVMMainForm.exe`。打开`.exe`文件的源码（从图
+  2-5 所示的菜单中选择“查看源码”）或按`Ctrl+V`。
+
+  3.  输入以下代码行：
+
+
+  ![A371064_1_En_3_Figj_HTML.gif](img/A371064_1_En_3_Figj_HTML.gif)
+
+
+  在图形化展示中，类和窗体的创建顺序如图 3-4 所示。在此情况下，`MainForm`单元非常简单，仅包含用于更新总数标签的代码。
+
+
+  ![A371064_1_En_3_Fig4_HTML.jpg](img/A371064_1_En_3_Fig4_HTML.jpg)
+
+
+  **图 3-4.** 在`MainForm`外部创建类的顺序
+
+
+  ### 关于代码的说明
+
+
+  在为实现`MainForm`的 MVVM 模式而开发的代码中，有几点需要注意。
+
+
+  1.  `Model.Main`和`View.MainForm`的实现都非常轻量。
+
+  2.  `ViewModel.Main`负责数据呈现给视图的方式。`GetLabelsText`函数处理默认值，`GetTotalSalesValue`函数则格式化从模型检索到的销售数据。
+
+  3.  你可能会好奇我为何不直接在窗体中设置标题，而要大费周章地从模型中获取标签。尽管在这个应用中看起来是件小事，但这正是一个挑战我们看待窗体方式的好机会。例如，考虑一下如果要求提供在运行时更改界面语言的能力，你将如何更改设计。采用这种设计，你只需转到模型单元，在`GetMainFormLabelsText`函数中添加几行代码即可获取翻译后的文本。
+
+  4.  承接上一点，现在视图与可视化元素的文本完全分离。这意味着你可以将窗体文件发送给熟悉 Delphi 的用户界面设计师（注释掉用于类创建和数据检索的代码行），他们可以为你完成所有的可视化工作。他们甚至可以按照他们认为最适合工作流程的方式重新排列组件。当你收到返回的文件时，你只需要取消代码中所有相关行的注释即可。
+
+  5.  本例通过定义属性，在相关类中暴露了 Model 和 ViewModel。同样，我也可以使用`SetModel`（在`ViewModel.Main`中）和`SetViewModel`（在`View.MainForm`中）来达到相同的效果（在这种情况下，这两个方法都应声明为
+  `public`）。属性允许创建流畅接口，你可以直接编写`mainViewModel.Model:=mainModel;`，而无需调用过程`mainViewMode.SetModel(mainModel);`。除此之外，并没有其他实际的好处，因此可以认为这是个人偏好问题。
+
+  6.  通过声明`TMainViewModel`，并将 ViewModel 和 Model 分别设置给窗体和 ViewModel，我们实现的是高度的隔离性，从而也实现了
+  ViewModel 和窗体类的可重用性。这就是所谓的依赖注入的一个例子。它允许程序员在运行时修改类所需的任何变量（依赖项）。例如，如果需要，你可以在不关闭主窗体或重启应用程序的情况下更改其
+  ViewModel。
+
+  7.  如果我们想控制主窗体中标签的颜色，我们必须在 ViewModel 中创建一个新字段，并且`GetTotalSalesValue`将设置其值。Model
+  和 View 将无需知道我们如何确定标签的颜色，从而将视图逻辑和视图状态与视图本身分离开来。
+
+
+  ### 我们是如何转换 MainScreen 的
+
+
+  至此，我们已将`MainScreen`转换为遵循 Model-ViewModel-View 范式。图 3-5 解释了我们遵循的步骤。
+
+
+  ![A371064_1_En_3_Fig5_HTML.gif](img/A371064_1_En_3_Fig5_HTML.gif)
+
+
+  **图 3-5.** 代码转换为 MVVM
+
+
+  1.  我们从`MainScreen`窗体（视图）开始。我们识别出可视化元素，并决定不能在窗体中保留任何决定可视化元素内容的代码。相反，我们在视图中保留的唯一代码只是将任何值传递给适当的可视化元素（控件）。因此，我们需要移除`UpdateTotalSales`方法中决定视图状态和视图逻辑的部分。初始化值属于视图状态，格式化值属于视图逻辑。
+
+  2.  第一步的操作意味着我们需要一个“地方”来格式化和初始化总销售额。显而易见的场所就是 ViewModel。ViewModel 决定了视图状态和视图逻辑如何实现。因此，ViewModel
+  格式化`TotalSalesValue`并提供对视图的访问。我们将代码从原始的`UpdateTotalSales`移到了 ViewModel 中名为`TotalSalesValue`的方法下。
+
+  3.  剩下的就是初始化并随后更新传递给视图的值。这是 Model 的工作。全新的独立方法（`GetLabelsText`和`GetTotalSales`）出现在
+  Model 中。
+
+
+  ### 总结
+
+
+  在本章中，我们转换了应用程序的第一个窗体，使其遵循 MVVM 原则。图 3-5 及其说明概括了我们实现这一转换所遵循的步骤。你可以将其视为一种方法论的第一部分，该方法论使我们能够处理单体应用。在我们继续转换`POSApp`的第二个窗体之前，需要开发一些工具来建立对
+  MVVM 元素的双向访问。下一章将讨论这些工具。
+
+
+
+
+  '
+- "# 4. 双向通信\n\n请花点时间回顾一下到目前为止为 `POSApp` 开发的代码。特别是，尝试识别视图、视图模型和模型之间进行通信的方式。然后考虑图 3-4\
+  \ 以及初始标签标题的获取方式。根据此图以及第 1 章中对 MVVM 模型布局的描述，我们可能会注意到，由于每个组件对该布局中其他组件的了解有限，因此每个组件都通过单向的方式与下一个组件通信。视图知道视图模型，但视图模型对视图一无所知。同样，视图模型知道模型，但反之则不然。到目前为止，这种设计在\
+  \ `POSApp` 中一直运行良好，因为我们只是想要获取标签的值。\n\n但是，如果我们回过头来运行第 2 章中开发的 `POSApp` 版本，就会注意到，每当成功开出一张新发票时，`MainScreen`\
+  \ 中的“总销售额”数据都会更新。这意味着，除了 MVVM 模型描述的、源自视图的现有通信通道之外，还需要一个最终能传递到视图的通信通道（见图 4-1）。在这种情况下，我们如何满足这种双向通信的需求呢？\n\
+  \n![A371064_1_En_4_Fig1_HTML.jpg](img/A371064_1_En_4_Fig1_HTML.jpg)\n\n图 4-1. 双向通信需求\n\
+  \n## 提供者-订阅者 (ProSu) 框架\n\n解决这一新挑战有许多可接受的方法。我们可以在 `InvoiceForm` 的视图中创建一个变量甚至是一个属性，并将其直接链接到\
+  \ `MainScreenForm`（`LabelTotalSalesFigure`）中表示“总销售额”数据的标签。然后，在 `InvoiceForm` 关闭之前，它会用新值更新\
+  \ `LabelTotalSalesFigure`。虽然这是一种常见的方法，但我们将在这里选择放弃，因为这会在两个元素之间建立紧密的耦合，从而留下强依赖性。相反，我们将转向实现不同（且未知）数量元素之间更松散耦合的模式。\n\
+  \n本节我们将研究的模式通常被称为观察者模式。这是一种在松散耦合的对象之间进行的状态变更的一对多通信。该模式在各种资料中都得到了深入研究，最著名的是 Gamma\
+  \ 等人（1994 年）的著作。图 4-2 展示了该模式。在这种模式中，一个充当消息提供者（也称为发布者）的类将消息发送给多个类（观察者）。对所传输消息的解释以及由此采取的行动路径，完全是观察者的职责。\n\
+  \n![A371064_1_En_4_Fig2_HTML.jpg](img/A371064_1_En_4_Fig2_HTML.jpg)\n\n图 4-2. 提供者-订阅者设计模式\n\
+  \n为了满足我们的需求，我们将开发自己的实现，而不是使用现成的。我们不应将此视为限制；如果您熟悉其他实现方式，请随意使用。\n\n我们将这个版本称为 ProSu\
+  \ 框架（提供者-订阅者）。由于一些不属于本书和本章范围的诸多原因，实现该模式的一个非常高效且灵活的方法是使用接口。\n\n> **注意：** 接口就像一个包含定义明确的过程和函数的类，但不提供这些方法的实现；相反，它作为一个蓝图，指示我们在使用该接口的类中应该看到哪些过程和函数。接口在真实的类中实现，并且允许在\
+  \ Delphi 中实现多重继承类。如果您需要复习接口的相关主题，请查阅 Delphi 附带的文档，或参考以下资源（DocWiki, 2015）。\n\n让我们回到\
+  \ `PosAppMVVMMainForm` 项目。ProSu 单元将为我们的应用程序提供支持。为了保持良好的代码整洁度，我们将把它们放在单独的文件夹中。\n\n\
+  1. 转到我们保存项目和项目组的文件夹。\n2. 创建一个名为 `SupportCode` 的新文件夹。\n\n图 4-3 总结了 ProSu 框架的工作方式。任何需要遵循提供者消息的类（订阅者）都通过使用提供者的\
+  \ `Subscribe` 方法向其订阅（步骤 1）。每当提供者想要提醒订阅者时，它会使用 `NotifySubscriber` 方法发出信号（步骤 2）。\n\
+  \n![A371064_1_En_4_Fig3_HTML.jpg](img/A371064_1_En_4_Fig3_HTML.jpg)\n\n图 4-3. 提供者-订阅者实现细节\n\
+  \n此方法在订阅者端调用 `UpdateSubscriber` 方法（步骤 3）。您会注意到，在图 4-3 中，订阅者具有一个 `UpdateMethod` 属性和一个\
+  \ `SetUpdateSubscriberMethod`。这是因为我们希望订阅者类能够适应代码中的任何类（对于提供者类也是如此）。这意味着，订阅者用来响应提供者信号的实际方法不是预先已知的，而是依赖于类的。`SetUpdateSubscriberMethod`\
+  \ 和 `UpdateMethod` 提供了一种实现此功能的方法，正如我们将在接下来的代码中看到的那样。总的来说，该框架对未知类的这种适应性是建立在接口的灵活性之上的。现在，让我们深入了解代码。\n\
+  \n在 `POSAppMVVMMainForm` 项目中，添加一个名为 `Model.ProSu.Interfaces.pas` 的新单元。（还记得吗？我曾说过我们会尽量保持代码整洁。）将该单元保存在我们之前创建的\
+  \ `SourceCode` 文件夹中。然后，添加以下代码。\n\n![A371064_1_En_4_Figa_HTML.gif](img/A371064_1_En_4_Figa_HTML.gif)\n\
+  \n此单元定义了该框架的接口。按照创建 `Model.ProSu.Interfaces.pas` 单元时的相同步骤，使用以下代码创建一个名为 `Model.ProSu.Provider.pas`\
+  \ 的新单元：\n\n![A371064_1_En_4_Figc_HTML.gif](img/A371064_1_En_4_Figc_HTML.gif)\n\n\
+  ![A371064_1_En_4_Figb_HTML.gif](img/A371064_1_En_4_Figb_HTML.gif)\n\n我们定义了 `ProSuProvider`\
+  \ 类，它实现了 `IProviderInterface` 并代表提供者。我们需要一种方法来跟踪订阅者，我们将通过引入一个私有的 `TList` 变量来实现这一点。然后，我们通过操作\
+  \ `TList<T>` 属性来实现 `Subscribe`、`Unsubscribe` 和 `NotifySubscribers` 方法。`Subscribe`\
+  \ 将一个接口化的订阅者添加到列表中，`Unsubscribe` 将其移除，而 `NotifySubscribers` 则调用订阅者的 `UpdateSubscriber`\
+  \ 方法。除此之外，`Create` 和 `Destroy` 方法负责管理 `fSubscriberList`。\n\n框架的最后一部分涉及订阅者。我们需要像之前一样再创建一个单元（`Model.ProSu.Subscriber.pas`），并按照以下代码实现它。订阅者单元直接明了且简单。\n\
+  \n```\nunit Model.ProSu.Subscriber;\ninterface\nuses Model.ProSu.Interfaces;\ntype\n\
+  TProSuSubscriber = class (TInterfacedObject, ISubscriberInterface)\nprivate\nfUpdateMethod:\
+  \ TUpdateSubscriberMethod;\npublic\nprocedure UpdateSubscriber (const notifyClass:\
+  \ INotificationClass);\nprocedure SetUpdateSubscriberMethod (newMethod: TUpdateSubscriberMethod);\n\
+  end;\nimplementation\n{ TProSuSubscriber }\nprocedure TProSuSubscriber.SetUpdateSubscriberMethod(\n\
+  newMethod: TUpdateSubscriberMethod);\nbegin\nfUpdateMethod:=newMethod;\nend;\nprocedure\
+  \ TProSuSubscriber.UpdateSubscriber(const notifyClass: INotificationClass);\nbegin\n\
+  if Assigned(fUpdateMethod) then\nfUpdateMethod(notifyClass);\nend;\nend.\n```\n\n\
+  \n\n## 双向通信（再探）\n\n我们开发 ProSu 框架是为了满足之前发现的需求：视图（`MainForm`）除了能主动与 ViewModel 通信外，还需要能接收通知。观察者模式正好实现了这一点；它允许视图从\
+  \ `InvoiceForm` 接收通知以更新总销售额数据。\n\n让我们看看这是如何工作的。我们将使用一个简单的表单来模拟打印发票的功能，并研究如何让 `MainForm`\
+  \ 更新销售额数据。完整代码可在本书文件中的 `POSAppMVVMMainFormTest` 文件夹内找到。\n\n1. 在 `POSAppMVVMMainForm`\
+  \ 项目中添加一个新表单，将名称改为 `TestPrintInvoiceForm`，并将其保存在 `Views` 文件夹中，文件名为 `View.TestPrintInvoice.pas`。\n\
+  2. 添加一个新按钮（`TButton`），将其重命名为 `ButtonPrintInvoice`，并将 `text` 属性改为“Print Invoice”。此按钮的目的是模拟完成发票的过程（类似于我们在\
+  \ `InvoiceForm` 中的操作）。`TestPrintInvoice` 按钮将使用新的更新后销售额数据通知 `MainForm`，并关闭 `TestPrintInvoiceForm`。\n\
+  3.  目前阶段，`TestPrintInvoiceForm` 的设计以及 `ButtonPrintInvoice` 的属性并不重要。\n4.  根据图 4-1\
+  \ 和图 4-3，我们可以进行对比，将 `MainForm` 指定为观察者角色，将 `TestPrintInvoiceForm` 指定为提供者角色，以便在 ProSu\
+  \ 范式下将这两个表单联系起来。\n\n切换到 `TestPrintInvoiceForm` 的代码视图，声明一个 `private` 变量为 `IProviderInterface`，并将其作为只读属性暴露出去。然后，在\
+  \ `FormCreate` 事件中添加以下代码。我们还需要将 `Model.ProSu.Interfaces` 和 `Model.ProSu.Provider`\
+  \ 单元添加到 `uses` 子句中。\n\n```\ninterface\nuses\n..., Model.ProSu.Interfaces, Model.ProSu.Provider;\n\
+  type\nTTestPrintInvoiceForm = class(TForm)\n...\nprocedure FormCreate(Sender: TObject);\n\
+  private\nfProvider: IProviderInterface;\npublic\nproperty Provider: IProviderInterface\
+  \ read fProvider;\nend;\nimplementation\nuses Model.ProSu.Provider;\nprocedure TTestPrintInvoiceForm.FormCreate(Sender:\
+  \ TObject);\nbegin\nfProvider:=TProSuProvider.Create;\nend;\n```\n\n我们不需要在 `FormDestroy`\
+  \ 事件中释放 `fProvider`，因为接口会管理它们自身的生命周期。作为最后一步，我们需要在 `PrintInvoice` 按钮的 `OnClick` 事件中编写代码。该事件将使用\
+  \ `fProvider` 来更新订阅者。基本上，我们需要告知订阅者的信息包含两部分：更新总销售额标签，并提供新的总销售额值。\n\n为了实现这一点，我们需要查看\
+  \ `Model.ProSu.Interfaces` 单元中 `NotifySubscribers` 方法的声明。该方法的声明显示，我们只能传递一个 `INotificationClass`\
+  \ 接口参数。这相当幸运，因为该接口的实现是完全抽象的。考虑到接口的灵活性，`INotifcationClass` 声明告诉我们的是：我们可以向订阅者传递任何我们需要的类，只要该类实现了\
+  \ `INotificationClass` 接口（该接口定义本身是空的）。\n\n在项目中添加一个新单元，将其保存在 `SupportCode` 文件夹中，并命名为\
+  \ `Model.ProSu.InterfaceActions`。此单元将为任何我们希望订阅者执行的操作提供引用。将以下代码添加到这个新单元中。\n\n```\n\
+  unit Model.ProSu.InterfaceActions;\ninterface\ntype\nTInterfaceAction = (actUpdateTotalSalesFigure);\n\
+  TInterfaceActions = set of TInterfaceAction;\nimplementation\nend.\n```\n\n在这个单元中，我们只做了一件事：声明可供订阅者使用的操作。目前，我们只有一个操作（`UpdateTotalSalesFigure`），但后续章节将引入更多操作。我们还声明了一组操作（`set`），以便订阅者可以通过提供者的一次调用执行多个操作。\n\
+  \n现在我们需要声明通知类。打开 `Model.Declarations` 单元，添加对 `Model.ProSu.InterfaceActions` 和 `Model.ProSu.Interfaces`\
+  \ 单元的引用，并声明以下类。\n\n![A371064_1_En_4_Figd_HTML.gif](img/A371064_1_En_4_Figd_HTML.gif)\n\
+  \n回到 `TestPrintInvoiceForm`，实现 `ButtonPrintInvoice` 的 `OnClick` 事件。我们还需要添加 `Model.Declarations`\
+  \ 和 `Model.ProSu.InterfaceActions` 单元。\n\n```\ninterface\n...\ntype\nTTestPrintInvoiceForm\
+  \ = class(TForm)\n...\nprocedure ButtonPrintInvoiceClick(Sender: TObject);\nprivate\n\
+  ...\npublic\n...\nend;\n...\nimplementation\n...\nuses ..., Model.Declarations,\
+  \ Model.ProSu.InterfaceActions;\nprocedure TTestPrintInvoiceForm.ButtonPrintInvoiceClick(Sender:\
+  \ TObject);\nvar\ntmpNotificationClass: TNotificationClass;\nbegin\ntmpNotificationClass:=TNotificationClass.Create;\n\
+  try\ntmpNotificationClass.Actions:=[actUpdateTotalSalesFigure];\ntmpNotificationClass.ActionValue:=Random(1300);\n\
+  fProvider.NotifySubscribers(tmpNotificationClass);\nfinally\ntmpNotificationClass.Free;\n\
+  end;\nend;\n```\n\n现在是时候测试 ProSu 框架是否生效了。打开 `View.MainForm` 单元，声明一个新的 `private`\
+  \ 变量，以指明此表单在 ProSu 领域中扮演订阅者的角色。\n\n```\ninterface\nuses\n..., Model.ProSu.Interfaces;\n\
+  type\nTMainForm = class(TForm)\n...\nprivate\n...\nfSubscriber: ISubscriberInterface;\n\
+  ...\npublic\n...\nend;\n...\nimplementation\n...\nuses\nModel.ProSu.Subscriber;\n\
+  procedure TMainForm.FormCreate(Sender: TObject);\n...\nbegin\n...\nfSubscriber:=TProSuSubscriber.Create;\n\
+  end;\n```\n\n创建 `ButtonInvoice` 的 `OnClick` 事件，并添加以下代码。该代码会创建 `TestPrintInvoiceForm`，并将\
+  \ `MainForm` 订阅到该表单。\n\n![A371064_1_En_4_Fige_HTML.gif](img/A371064_1_En_4_Fige_HTML.gif)\n\
+  \n如果我们编译并执行 `POSAppMVVM`，我们将能够打开多个测试表单。但是，当我们按下“Print Invoice”按钮时，不会看到总销售额标签被更新。这是因为，到目前为止，我们只是通知了订阅者（`MainForm`）有关销售额值的变更，但并未在\
+  \ `MainForm` 中处理这个信号。实际上，我们在信号处理上还差一步。表单尚未意识到有待处理的消息。这就是我们接下来要修复的问题。\n\n当我们开发 `IProSuSubscriber`\
+  \ 接口和 `TProSuSubscriber` 类时，我们实现了 `SetUpdateSubscriberMethod` 方法。这个方法将帮助我们解决当前面临的问题。我们需要在订阅者（`MainForm`）中声明一个过程，并将其传递给提供者；然后，当需要传递消息时，提供者只需调用这个方法即可。\n\
+  \n在 `View.MainForm` 单元中，声明 `NotificationFromProvider` 过程，并将其传递给提供者。\n\n![A371064_1_En_4_Figf_HTML.gif](img/A371064_1_En_4_Figf_HTML.gif)\n\
+  \n现在，我们开发 `NotificationFromProvider` 方法来更新总销售额标签。\n\n```\nprocedure TMainForm.NotificationFromProvider(\n\
+  const notifyClass: INotificationClass);\nvar\ntmpNotifClass: TNotificationClass;\n\
+  begin\nif notifyClass is TNotificationClass then\nbegin\ntmpNotifClass:=notifyClass\
+  \ as TNotificationClass;\nif actUpdateTotalSalesFigure in tmpNotifClass.Actions\
+  \ then\nLabelTotalSalesFigure.Text:=format('%10.2f',[tmpNotifClass.ActionValue]);\n\
+  end;\nend;\n```\n\n\n\n我们首先将 `notifyClass` 转换为 `TNotificationClass`（类型转换），然后向提供程序检查所需的操作。如果操作是\
+  \ `actUpdateTotalSalesFigure`，我们就更新“总销售额”标签。编译并运行应用程序，打开几个发票表单并点击“打印发票”按钮。您应该能够看到主表单中的总销售额在变化。\n\
+  \n**注意**\n\n我们处理提供程序消息的方式违反了 MVVM 设计，因为我们跳过了从 ViewModel 获取值的步骤。通常情况下，我们应该调用 `UpdateTotalSalesFigure`\
+  \ 方法。但我们没有这样做，因为目的是测试 ProSu 框架，并确认消息可以传递回视图。在后续内容中，我们将恢复使用 ViewModel。\n\n我们已经测试了\
+  \ ProSu 框架，现在掌握了在视图和 ViewModel 之间以及 ViewModel 和模型之间建立双向通信的工具。我们不再需要 `TestPrintInvoiceForm`\
+  \ 单元，因此你可以将其从项目中移除，或者仅删除 `ButtonInvoiceClick` 方法中的代码。在随书附带的代码文件中，你可以加载 `POSAppMVVMInterfaces`\
+  \ 项目。\n\n## 让代码更高效\n\n我们已经建立了组织代码的方式，定义了 MVVM 各元素的不同职责和操作，并建立了多个元素之间的双向通信。在继续将 `InvoiceForm`\
+  \ 转换为 MVVM 模式之前，我将讨论一些能让编码更高效的代码改动。这一步对于 MVVM 并非至关重要，但属于良好实践。它遵循现代代码架构，并且非常适合我们的情况。在下一章中，我们将广泛使用接口。本节将介绍一种代码结构形式，它将实际的类隐藏在单元的实现部分，并通过接口暴露它们。\n\
+  \n**注意**\n\n关于接口的优势，你可以查阅许多文章和资料。我推荐阅读这篇文章（Hodges，2016）以及这个关于 S.O.L.I.D 原则的精彩示例（Csaba，2013）。后一篇文章将接口置于软件开发的更广阔背景中。\n\
+  \n我们将从 `Model.Database` 单元开始，通过接口暴露 `TDatabase` 类。为此，我们将在单元的接口部分声明一个接口，并将类声明移至实现部分。然后，需要一个函数来访问该类。\n\
+  \n1.  打开 `Model.Database` 单元。\n2.  将 `TDatabase` 声明移至 `Implementation` 部分。\n3. \
+  \ 在单元的 `Interface` 部分，声明此接口。\n\n```\n    type\n    IDatabaseInterface = interface\n\
+  \    ['{DDE3E13A-0EC5-4712-B068-9B510977CF71}']\n    function GetCustomerList: TObjectList;\n\
+  \    function GetCustomerFromName(const nameStr: string): TCustomer;\n    function\
+  \ GetItems: TObjectList;\n    function GetItemFromDescription(const desc: string):\
+  \ TItem;\n    function GetItemFromID(const id: Integer): TItem;\n    function GetTotalSales:\
+  \ Currency;\n    procedure SaveCurrentSales(const currentSales: Currency);\n   \
+  \ end;\n```\n\n4.  将 `TDatabase` 的声明部分改为如下：\n\n```\n    type\n    TDatabase = class\
+  \ (TInterfacedObject, IDatabaseInterface)\n```\n\n5.  在 `Interface` 部分，声明以下函数：\n\
+  \n```\n    function CreateDatabaseClass: IDatabaseInterface;\n```\n\n6.  在 `Implementation`\
+  \ 部分，实现 `CreateDatabaseClass` 函数：\n\n```\n    function CreateDatabaseClass: IDatabaseInterface;\n\
+  \    begin\n    result:=TDatabase.Create;\n    end;\n```\n\n7.  每次我们需要 `TDatabase`\
+  \ 类时，将声明 `IDatabaseInterface` 并使用 `CreateDatabaseClass`。\n8.  打开 `Model.Main` 单元，更改\
+  \ `fDatabase` 的类型。\n\n![A371064_1_En_4_Figg_HTML.gif](img/A371064_1_En_4_Figg_HTML.gif)\n\
+  \n9.  在 `TMainModel.Create` 中，修改创建 `TDatabase` 类的行。你的代码应如下所示：\n\n![A371064_1_En_4_Figh_HTML.gif](img/A371064_1_En_4_Figh_HTML.gif)\n\
+  \n10.  接口无需显式释放，因为它们可以管理自身的生命周期。这意味着我们不需要在 `TMainModel` 类的析构函数中使用 `fDatabase.Free`\
+  \ 这一行。你可以删除整个析构方法。\n\n接下来，在 `Model.Main` 单元中，按照第 2 至第 9 步操作，转换 `TMainModel` 类。你的单元现在如下所示：\n\
+  \n```\nunit Model.Main;\ninterface\nuses Model.Declarations, Model.Database;\ntype\n\
+  IMainModelInterface = interface\n['{345910DF-654D-43CF-BDE8-E708A9F33624}']\nfunction\
+  \ GetMainFormLabelsText: TMainFormLabelsText;\nfunction GetTotalSales: Currency;\n\
+  end;\nfunction CreateMainModelClass: IMainModelInterface;\nimplementation\nuses\n\
+  System.SysUtils;\ntype\nTMainModel = class (TInterfacedObject, IMainModelInterface)\n\
+  private\nfMainFormLabelsText: TMainFormLabelsText;\nfDatabase: IDatabaseInterface;\n\
+  public\nfunction GetMainFormLabelsText: TMainFormLabelsText;\nfunction GetTotalSales:\
+  \ Currency;\nconstructor Create;\nend;\n{ TMainModel }\n...\nfunction CreateMainModelClass:\
+  \ IMainModelInterface;\nbegin\nresult:=TMainModel.Create;\nend;\n```\n\n\n\n我们现在需要更改在项目源代码中使用\
+  \ `IMainModel` 的方式（在项目管理器中选择 `.exe` 文件，然后按 Ctrl+V）。\n\n![A371064_1_En_4_Figi_HTML.gif](img/A371064_1_En_4_Figi_HTML.gif)\n\
+  \n为了适应 `TMainModel` 类的新用法，我们需要修改的最后一段代码位于 `ViewModel.Main` 中。\n\n```\nunit ViewModel.Main;\n\
+  interface\n...\ntype\nTMainViewModel = class\nprivate\nfModel: IMainModelInterface;\n\
+  procedure SetModel (const newModel: IMainModelInterface);\n...\npublic\nproperty\
+  \ Model: IMainModelInterface read fModel write SetModel;\n...\nend;\nimplementation\n\
+  procedure TMainViewModel.SetModel(const newModel: IMainModelInterface);\nbegin\n\
+  fModel:=newModel;\nend;\n```\n\n如果执行 `POSApp`，你应该能在编译过程中不出现任何错误的情况下看到 `MainForm`。你现在可以使用我们迄今为止开发的方法，更改所有已创建的类。此处我不包含所有更改内容，因为它们重复且会占用大量篇幅。你可以在提供的代码（`POSAppMVVMMainFormFullInterfaces`）中找到这些文件的新版本。总之，以下是相对于旧代码的更改。括号中显示了接口的名称和创建该类的函数名称。\n\
+  \n`Model.ProSu.Provider:`\n\n1.  将 `TProSuProvider` 移至 `Implementation` 部分。\n2.\
+  \  添加一个 `CreateProSuProviderClass` 函数。\n\n`Model.ProSu.Subscriber:`\n\n1.  将 `TProSuSubscriber`\
+  \ 移至 `Implementation` 部分。\n2.  添加一个 `CreateProSuSubscriberClass` 函数。\n\n`ViewModel.Main:`\n\
+  \n1.  `TMainViewModel` (`IMainViewModelInterface`; `CreateMainViewModelClass`)\n\
+  2.  `Model` 属性具有一个 `GetModel` getter 函数。\n3.  `LabelsText` 属性具有一个 `GetLabelsText`\
+  \ getter 函数。\n\n`View.MainForm:`\n\n1.  `TMainForm` 类中的 `fViewModel` 属性声明为 `IMainViewModelInterface`。\n\
+  2.  `TMainForm` 类中的 `fSubscriber` 属性声明为 `ISubscriberInterface`。\n3.  `ViewModel`\
+  \ 属性声明为 `IMainViewModelInterface`。\n4.  在类的定义和过程的实现中均使用 `procedure SetViewModel\
+  \ (const newViewModel: IMainViewModelInterface)`。\n5.  在项目文件中，更改 `mainViewModel`\
+  \ 的声明：\n\n```\n    var\n    ...\n    mainViewModel: IMainViewModelInterface;\n \
+  \   ```\n\n6.  在项目文件中，`mainViewModel:=CreateMainViewModelClass;`\n7.  在 `TMainForm.Create`\
+  \ 中，`fSubscriber:= CreateProSuSubscriberClass;`\n8.  移除 `TMainForm.FormDestroy`\
+  \ 事件。\n\n在继续处理 `InvoiceForm` 之前，我们还需要完成最后一步：开发 ProSu 单元时，我们创建了一个专用单元，用于保存所有接口声明。这是一个好习惯，现在我们也需要将\
+  \ Model、ViewModel 和数据库的接口声明移动到一个新单元中。\n\n1.  创建一个新单元，并将其保存为 `Models` 文件夹中的 `Model.Interfaces`。\n\
+  2.  将 `IDatabaseInterface` 声明从 `Model.Database` 单元移至 `Model.Interfaces` 单元。\n3.\
+  \  在 `Model.Databases` 的 `uses` 子句中添加 `Model.Declarations` 单元。\n4.  在 `Model.Interfaces`\
+  \ 的 `uses` 子句中添加 `System.Generics.Collections`。\n5.  在 `Model.Main` 的 `Implementation\
+  \ uses` 子句中添加 `Model.Interfaces`。\n6.  将 `IMainModelInterface` 声明从 `Model.Main`\
+  \ 单元移至 `Model.Interfaces` 单元。\n7.  在 `Model.Main` 的 `Interface uses` 子句中添加 `Model.Interfaces`\
+  \ 单元。\n8.  在 `ViewModel.Main` 的 `Implementation uses` 子句中添加 `Model.Interfaces` 单元。\n\
+  9.  将 `IMainViewModelInterface` 声明从 `ViewModel.Main` 单元移至 `Model.Interfaces` 单元。\n\
+  10. 在 `View.MainForm` 文件的 `uses` 子句中添加 `Model.Interfaces` 单元。\n\n**注意**\n\n在这个阶段，我们已经将代码组织到小型、可管理的单元中。接口在这方面发挥了很大帮助。我们转换了所有与\
+  \ MVVM 关联的核心类；但是，我们没有触及 `Model.Declarations` 单元中的类。在实际的应用中，你可能也希望为这些类使用接口。在本章的其余部分，我们将使用\
+  \ `Model.Declarations` 的原始版本（不带接口），因为将这些类转换为使用接口需要额外的工作，而这与本书的范围无关。这对你来说可能是一个挑战！\n\
+  \n### 总结\n\nProSu 框架（观察者模式）提供了一种在 MVVM 不同组件之间建立双向通信的方法。S.O.L.I.D 原则的基本实现，以及我们在前几章中开发的知识和方法，为我们继续转换应用程序的最后一部分\
+  \ `InvoiceForm` 提供了工具。这将是下一章的重点。\n\n"
+- "# 转换 InvoiceForm\n\n在前几章中，我们开发了一套方法论，指导我们如何将应用程序转换为遵循 MVVM 设计。总结起来，步骤如下：\n\n1.\
+  \  识别应用程序执行的每个过程、类和视图的不同任务。\n2.  根据 MVVM 范式，识别这些任务中哪些属于 Model、ViewModel 和 View 的职责。\n\
+  3.  考虑将程序与函数从 View 移至 ViewModel 和 Model。\n4.  通过开发必要的属性、过程和函数，构建所需的链接，使新代码在 View-ViewModel-Model\
+  \ 的正常方向上能正常运行。\n5.  根据应用程序的设计需求，为新代码添加支持 View-ViewModel-Model 之间双向通信的功能。\n\n\n\n\
+  ## InvoiceForm 的视图\n\n本节通过参数化表单的标签和按钮标题来开始转换 `InvoiceForm`，就像我们对主屏幕所做的那样。图 5-1 展示了视图如何从\
+  \ ViewModel 和 Model 中检索标签和按钮的标题。该方法与图 3-1 类似。我们还将像之前一样使用虚拟标签值（图 3-1）。\n\n![A371064_1_En_5_Fig1_HTML.jpg](img/A371064_1_En_5_Fig1_HTML.jpg)\n\
+  \n图 5-1. MVVM 设计中的 InvoiceForm\n\n请遵循以下步骤：\n\n1.  打开上一章开发的项目，或者从本书附带的代码文件中加载 `POSAppMVVMFullInterfaces`。\n\
+  2.  向项目添加一个新表单，并将其在 `Views` 文件夹中另存为 `View.InvoiceForm`。\n3.  在 IDE 中打开该表单，并使用“虚拟”标签添加组件（标签、分组框和按钮），如图\
+  \ 2-6 所示。\n\n> **提示**  \n> 在本书的代码文件中，你可以在 `Thin Forms` 文件夹中找到 `InvoiceForm` 文件（`View.InvoiceForm.fmx`\
+  \ 和 `View.InvoiceForm.pas`）。为了方便，你可以将它们导入到你的项目中，而无需从头创建表单。\n\n4.  打开 `View.MainForm`，点击\
+  \ `ButtonInvoice` 按钮，并将以下代码添加到 `ButtonInvoiceClick` 事件中。你还需要在 `implementation uses`\
+  \ 子句中添加 `View.InvoiceForm`。\n\n```pascal\nunit View.MainForm;\ninterface\n...\n\
+  type\n  TMainForm = class(TForm)\n  ...\n    procedure ButtonInvoiceClick(Sender:\
+  \ TObject);\n  ...\n  end;\n...\nimplementation\nuses\n  ..., View.InvoiceForm;\n\
+  {$R *.fmx}\n{ TMainForm }\nprocedure TMainForm.ButtonInvoiceClick(Sender: TObject);\n\
+  var\n  tmpInvoiceForm: TSalesInvoiceForm;\nbegin\n  tmpInvoiceForm:=TSalesInvoiceForm.Create(self);\n\
+  \  try\n    tmpInvoiceForm.ShowModal;\n  finally\n    tmpInvoiceForm.Free;\n  end;\n\
+  end;\n...\nend.\n```\n\n如果你在此阶段编译并运行该项目，可以点击主屏幕上的“开具发票”按钮，并获取带有“虚拟”标签的发票表单。\n\n\
+  > **提示**  \n> 在代码文件中，你可以打开 `POSAppMVVMStart` 项目。该项目实现了前面的步骤，你可以用它来处理后续页面中引入的更改。`POSAppMVVMInvoiceForm`\
+  \ 项目包含了我们将在本章中进行的更改。\n\n## InvoiceForm 的模型\n\n现在我们需要为 `InvoiceForm` 的标签提供标题和文本。如先前所述，我们将采用与处理\
+  \ `MainScreen` 表单中标签标题翻译时相同的方法。\n\n打开 `Model.Declarations` 单元，并定义一个记录来存储标签值和按钮标题。你可以参考图\
+  \ 5-1 作为指导。\n\n1.  创建一个新单元，并将其在 `Models` 文件夹下另存为 `Model.Invoice.pas`。该单元承载 `InvoiceForm`\
+  \ 的模型。\n2.  加载 `Model.Interfaces` 单元，并为发票表单的模型声明一个新接口。目前，我们只需要一个函数来提供对表单标签的访问。\n\
+  \n```pascal\nunit Model.Interfaces;\ninterface\n...\ntype\n  ...\n  IInvoiceModelInterface\
+  \ = interface\n    ['{A286914B-7979-4726-8D9C-18865B47CD12}']\n    function GetInvoiceFormLabelsText:\
+  \ TInvoiceFormLabelsText;\n  end;\nimplementation\nend.\n```\n\n3.  在 `Model.Invoice`\
+  \ 单元中，添加以下代码。我们定义了发票表单模型的类和一个用于访问的函数。\n\n```pascal\nunit Model.Invoice;\ninterface\n\
+  uses\n  Model.Interfaces;\nfunction CreateInvoiceModelClass: IInvoiceModelInterface;\n\
+  implementation\nuses\n  Model.Declarations;\ntype\n  TInvoiceModel = class (TInterfacedObject,\
+  \ IInvoiceModelInterface)\n  private\n    fInvoiceFormLabelsText: TInvoiceFormLabelsText;\n\
+  \  public\n    function GetInvoiceFormLabelsText: TInvoiceFormLabelsText;\n  end;\n\
+  function CreateInvoiceModelClass: IInvoiceModelInterface;\nbegin\n  result:=TInvoiceModel.Create;\n\
+  end;\n{ TInvoiceModel }\nfunction TInvoiceModel.GetInvoiceFormLabelsText: TInvoiceFormLabelsText;\n\
+  begin\n  fInvoiceFormLabelsText.Title:='销售发票';\n  fInvoiceFormLabelsText.CustomerDetailsGroupText:='客户详情';\n\
+  \  fInvoiceFormLabelsText.CustomerText:='客户:';\n  fInvoiceFormLabelsText.CustomerDiscountRateText:='折扣率:';\n\
+  \  fInvoiceFormLabelsText.CustomerOutstandingBalanceText:='未结余额:';\n  fInvoiceFormLabelsText.InvoiceItemsGroupText:='发票项目';\n\
+  \  fInvoiceFormLabelsText.InvoiceItemsText:='项目:';\n  fInvoiceFormLabelsText.InvoiceItemsQuantityText:='数量:';\n\
+  \  fInvoiceFormLabelsText.InvoiceItemsAddItemButtonText:='添加项目';\n  fInvoiceFormLabelsText.InvoiceItemsGridItemText:='项目';\n\
+  \  fInvoiceFormLabelsText.InvoiceItemsGridQuantityText:='数量';\n  fInvoiceFormLabelsText.InvoiceItemsGridUnitPriceText:='单价';\n\
+  \  fInvoiceFormLabelsText.InvoiceItemsGridAmountText:='金额';\n  fInvoiceFormLabelsText.BalanceGroupText:='余额';\n\
+  \  fInvoiceFormLabelsText.BalanceInvoiceBalanceText:='发票余额:';\n  fInvoiceFormLabelsText.BalanceDiscountText:='折扣';\n\
+  \  fInvoiceFormLabelsText.BalanceTotalText:='总计:';\n  fInvoiceFormLabelsText.PrintInvoiceButtonText:='打印发票';\n\
+  \  fInvoiceFormLabelsText.PrintingText:='正在打印发票…';\n  fInvoiceFormLabelsText.CancelButtonText:='取消';\n\
+  \  result:=fInvoiceFormLabelsText;\nend;\nend.\n```\n\n```pascal\nunit Model.Declarations;\n\
+  interface\n...\ntype\n  ...\n  TInvoiceFormLabelsText = record\n    Title,\n   \
+  \ CustomerDetailsGroupText,\n    CustomerText,\n    CustomerDiscountRateText,\n\
+  \    CustomerOutstandingBalanceText,\n    InvoiceItemsGroupText,\n    InvoiceItemsText,\n\
+  \    InvoiceItemsQuantityText,\n    InvoiceItemsAddItemButtonText,\n    InvoiceItemsGridItemText,\n\
+  \    InvoiceItemsGridQuantityText,\n    InvoiceItemsGridUnitPriceText,\n    InvoiceItemsGridAmountText,\n\
+  \    BalanceGroupText,\n    BalanceInvoiceBalanceText,\n    BalanceDiscountText,\n\
+  \    BalanceTotalText,\n    PrintInvoiceButtonText,\n    PrintingText,\n    CancelButtonText:\
+  \ string;\n  end;\nimplementation\n...\nend.\n```\n\n\n\n### InvoiceForm 的 ViewModel\n\
+  \n我们已经创建了设计的两个侧面组件（Model 和 View）。现在需要将这两者结合起来。这是发票表单 `ViewModel` 的任务，它将从 Model 获取标签和标题，并将其提供给\
+  \ View。为此，我们需要访问 Model 并找到一种检索标签的方法。我们将通过声明一个属性来完成最后一部分。\n\n1. 打开 `Model.Interfaces`\
+  \ 单元并声明合适的接口。\n\n```\nunit Model.Interfaces;\ninterface\n...\ntype\nIInvoiceViewModelInterface\
+  \ = interface\n['{87D2F27E-8B33-46C5-B44C-DBFC58A871BC}']\nfunction GetModel: IInvoiceModelInterface;\n\
+  procedure SetModel(const newModel: IInvoiceModelInterface);\nfunction GetLabelsText:\
+  \ TInvoiceFormLabelsText;\nproperty Model: IInvoiceModelInterface read GetModel\
+  \ write SetModel;\nproperty LabelsText: TInvoiceFormLabelsText read GetLabelsText;\n\
+  end;\nimplementation\nend.\n```\n\n2. 创建一个名为 `ViewModel.Invoice` 的新单元，并按照以下代码开发\
+  \ ViewModel。\n\n```\nunit ViewModel.Invoice;\ninterface\nuses\nModel.Interfaces;\n\
+  function CreateInvoiceViewModelClass: IInvoiceViewModelInterface;\nimplementation\n\
+  uses\nModel.Declarations;\ntype\nTInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)\n\
+  private\nfModel: IInvoiceModelInterface;\nfLabelsText: TInvoiceFormLabelsText;\n\
+  function GetModel: IInvoiceModelInterface;\nprocedure SetModel(const newModel: IInvoiceModelInterface);\n\
+  function GetLabelsText: TInvoiceFormLabelsText;\npublic\nproperty Model: IInvoiceModelInterface\
+  \ read GetModel write SetModel;\nproperty LabelsText: TInvoiceFormLabelsText read\
+  \ GetLabelsText;\nend;\nfunction CreateInvoiceViewModelClass: IInvoiceViewModelInterface;\n\
+  begin\nresult:=TInvoiceViewModel.Create;\nend;\n{ TInvoiceViewModel }\nfunction\
+  \ TInvoiceViewModel.GetLabelsText: TInvoiceFormLabelsText;\nbegin\nresult:=fModel.GetInvoiceFormLabelsText;\n\
+  end;\nfunction TInvoiceViewModel.GetModel: IInvoiceModelInterface;\nbegin\nresult:=fModel;\n\
+  end;\nprocedure TInvoiceViewModel.SetModel(const newModel: IInvoiceModelInterface);\n\
+  begin\nfModel:=newModel;\nend;\nend.\n```\n\n这段代码遵循了我们在前面章节中开发的设计模式——它使用接口，在单元内部隐藏类实现，并在\
+  \ View、ViewModel 和 Model 之间创建松散耦合。\n\n### 从 ViewModel 检索标签\n\n我们现在准备使用 ViewModel\
+  \ 提供的标签和标题来更新发票表单。切换到 `View.InvoiceForm` 单元并添加以下代码。\n\n![A371064_1_En_5_Figb_HTML.gif](img/A371064_1_En_5_Figb_HTML.gif)\n\
+  \n![A371064_1_En_5_Figa_HTML.gif](img/A371064_1_En_5_Figa_HTML.gif)\n\n这段代码只有在让表单、ViewModel\
+  \ 和 Model 彼此感知时，才会更改表单组件的标签和标题。在 `View.MainForm` 单元中，更新 `ButtonInvoiceClick` 事件以创建不同的元素。\n\
+  \n![A371064_1_En_5_Figc_HTML.gif](img/A371064_1_En_5_Figc_HTML.gif)\n\n如果你执行 `POSApp`，应该能够在发票表单中看到正确的标签和标题。代码中有几点需要注意：\n\
+  \n- `ButtonInvoiceClick` 事件将发票表单的 Model、ViewModel 和 View 声明为局部变量。许多开发者认为 Model 和\
+  \ ViewModel 应声明为表单的私有变量。毫无疑问这也可以做到。我选择使用局部变量，因为在变量作用域有限的情况下（就像本例这样），我更倾向于拥有组织良好且简洁的代码。\n\
+  - 在同一事件中，我们独立创建 Model、ViewModel 和 View，然后继续赋值。这是处理创建顺序问题的一种方法。在 MVVM 社区中，关于接下来创建模式的哪个部分（View-ViewModel-Model）存在讨论。例如，在本例中，你可以创建\
+  \ ViewModel 并将其赋值给表单。然后 ViewModel 会创建 Model 并将其赋值给自己。这种方法在 MVVM 编码中有其用武之地，但实现起来并不总是容易。\n\
+  - 从 Model 检索标签和标题值的任务相当简单。正如你所见，在本例中，ViewModel 只是将 Model 中的值传递给 View，没有任何处理。在更广泛的开发者社区（不仅仅是\
+  \ Delphi 程序员中），许多人认为在这种情况下，MVVM 模式带来了额外的编码，却没有提供显著的优势。有时，他们用术语“样板代码”来形容此类情况。可能存在一些简单案例，其中\
+  \ MVVM 似乎并未提高效率，这或许是真的。但总的来说，每当需要大量处理数据和信息以生成松散耦合的复杂输出和精密的用户界面时，MVVM 就会大放异彩。该模式在这些情况下表现出色，因为它提供了一个中间层（ViewModel），为开发者留出了根据需求灵活操作的空间，而无需触及\
+  \ Model 或 View。例如，在标签这个案例中，假设你有两个独立的模型，分别提供英语和希腊语标签，但希腊语翻译不完整。ViewModel 可以检索希腊语标签，并从英语模型中填补空缺。\n\
+  \n\n\n## 设置发票表单\n\n按照当前的方法，在我们将表单的不同部分拆分以符合 MVVM 设计规则之前，需要先确定表单实现了哪些步骤。查看 `FormCreate`\
+  \ 事件，可以看到创建表单时初始化了两个主要组件——表单的类和图形元素（见图 5-2）。\n\n![A371064_1_En_5_Fig2_HTML.gif](img/A371064_1_En_5_Fig2_HTML.gif)\n\
+  \n图 5-2. InvoiceForm 的初始设置\n\n`FormCreate` 初始化跟踪发票所需的类（数据库、发票和发票项目类）。然后，调用 `SetupGUI`\
+  \ 过程，该过程更改表单的标题，初始化弹出框（客户和项目），禁用发票项目（组框、余额组框和“打印发票”按钮），并初始化发票余额标签。然后，该过程从数据库检索客户和项目列表，将列表填充到相应的弹出框中，并设置这些元素的初始值。它将数量设置为\
+  \ 1，清空网格，然后隐藏动画指示器和带有“`Printing...`”文本的标签。\n\n接下来，我们需要明确 MVVM 模式中的哪些组件负责执行这些任务。在某些情况下，这可能很简单，但在其他情况下，可能需要更复杂的方法。图\
+  \ 5-3 检查了 `FormCreate` 事件，并确定该事件定义了发票表单的业务逻辑（模型）的三个类。因此，我们需要在模型中声明并初始化这些类。\n\n![A371064_1_En_5_Fig3_HTML.gif](img/A371064_1_En_5_Fig3_HTML.gif)\n\
+  \n图 5-3. MVVM 设计中的 FormCreate 事件\n\n打开 `Model.Invoice` 单元，并在 `TInvoiceModel` 类的\
+  \ `private` 部分中声明以下变量。您还需要在 `Implementation uses` 子句中添加 `System.Generics.Collections`，并实现类的构造函数和析构函数。\n\
+  \n```\nunit Model.Invoice;\ninterface\n...\nimplementation\nuses\n..., System.Generics.Collections;\n\
+  type\nTInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)\nprivate\n\
+  ...\nfDatabase: IDatabaseInterface;\nfInvoice: TInvoice;\nfCurrentInvoiceItems:\
+  \ TObjectList;\npublic\n...\nconstructor Create;\ndestructor Destroy; override;\n\
+  end;\nconstructor TInvoiceModel.Create;\nbegin\nfDatabase:=CreateDatabaseClass;\n\
+  fInvoice:=TInvoice.Create;\nfInvoice.ID:=1;\nfInvoice.Number:=Random(3000);\nfCurrentInvoiceItems:=TObjectList.Create;\n\
+  end;\ndestructor TInvoiceModel.Destroy;\nbegin\nfCurrentInvoiceItems.Free;\nfInvoice.Free;\n\
+  inherited;\nend;\n```\n\n**注意**\n\n在 `Create` 事件中，我们为 `TDatabase` 使用了一个接口类，但为 `TInvoice`\
+  \ 使用了一个普通类。这是因为我们在第 4 章中决定将该类（以及其他几个类）保持为普通形式。\n\n您还可能注意到，我们在 `TInvoiceModel` 类中使用了一个新的数据库类。这意味着每次创建发票表单时，也会实例化一个新的数据库类。诚然，对于业务线应用程序来说，这并非最佳设计。在这种情况下，通常会有一个单独的类提供对数据库的访问，并将其注入到每个需要访问数据库的类、组件或过程中。在某些情况下，您可能会在应用程序的整个生命周期内保持数据库连接打开。在\
+  \ `POSApp` 中，数据库类非常通用且范围有限，但它使我们能够专注于设计模式。\n\n`FormCreate` 调用 `SetupGUI` 过程，该过程将发票表单的标题标签更改为包含发票编号（见图\
+  \ 5-4）。更改标题属于视图的范畴，而发票编号来自模型。在标题中包含发票编号的选择是一个非常简单的示例，说明了所谓的视图状态，这是由 ViewModel 执行的。\n\
+  \n![A371064_1_En_5_Fig4_HTML.jpg](img/A371064_1_En_5_Fig4_HTML.jpg)\n\n图 5-4. MVVM\
+  \ 中 SetupGUI 的第一部分\n\n打开 `Model.Interfaces` 单元，并将以下函数和属性添加到 `IInvoiceModelInterface`\
+  \ 和 `IInvoiceViewModelInterface` 的声明中。\n\n```\ntype\n...\nIInvoiceModelInterface\
+  \ = interface\n...\nprocedure SetInvoice(const newInvoice: TInvoice);\nprocedure\
+  \ GetInvoice(var invoice: TInvoice);\nend;\n...\nIInvoiceViewModelInterface = interface\n\
+  ...\nfunction GetTitleText: string;\n...\nproperty TitleText: string read GetTitleText;\n\
+  end;\n```\n\n转到 `Model.Invoice` 单元，并像以下代码一样实现 `GetInvoice` 和 `SetInvoice` 过程。然后，打开\
+  \ `ViewModel.Invoice` 并创建 `GetTitleText`。\n\n```\nunit Model.Invoice;\ninterface\n\
+  ...\nimplementation\n...\ntype\nTInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)\n\
+  ...\npublic\n...\nprocedure SetInvoice(const newInvoice: TInvoice);\nprocedure GetInvoice(var\
+  \ invoice: TInvoice);\nend;\n...\nprocedure TInvoiceModel.GetInvoice(var invoice:\
+  \ TInvoice);\nbegin\ninvoice:=fInvoice;\nend;\nprocedure TInvoiceModel.SetInvoice(const\
+  \ newInvoice: TInvoice);\nbegin\nfInvoice:=newInvoice;\nend;\n...\nend.\nunit ViewModel.Invoice;\n\
+  interface\n...\nimplementation\n...\ntype\nTInvoiceViewModel = class(TInterfacedObject,\
+  \ IInvoiceViewModelInterface)\nprivate\n...\nfunction GetTitleText: string;\npublic\n\
+  ...\nend;\n...\nfunction TInvoiceViewModel.GetTitleText: string;\nvar\ntmpInvoice:\
+  \ TInvoice;\nbegin\nfModel.GetInvoice(tmpInvoice);\nresult:=fModel.GetInvoiceFormLabelsText.Title+'\
+  \ #'+IntToStr(tmpInvoice.Number)\nend;\n...\nend.\n```\n\n`GetTitleText` 通过访问发票模型为\
+  \ `InvoiceForm` 创建正确的标题。我们需要实现的最后一步是从 `InvoiceForm` 调用 `GetTitleText`。在 `View.InvoiceForm`\
+  \ 中，创建一个名为 `SetupGUI` 的新私有过程。在发票表单的初始版本中，`SetupGUI` 在表单的构造函数中被调用。在此实现中，这将不起作用，因为我们在创建表单后才分配发票表单的\
+  \ ViewModel。调用 `SetupGUI` 的合适位置是在分配 ViewModel (`SetViewModel`) 的末尾。此外，根据图 5-4，`SetupGUI`\
+  \ 清空两个弹出框和字符串网格，并设置数量编辑字段的默认值。\n\n![A371064_1_En_5_Figd_HTML.gif](img/A371064_1_En_5_Figd_HTML.gif)\n\
+  \n运行 `POSApp` 并打开一个发票表单。现在您可以在表单顶部看到发票编号。\n\n\n\n## 禁用与隐藏元素\n\n原始 `SetupGUI` 中的其余操作遵循了用于更新\
+  \ `InvoiceForm` 标题的模式。本节将探讨如何禁用和隐藏表单中的元素。禁用和隐藏是视图组件的两种状态。因此，它们代表了`视图`状态，进而必须由 ViewModel\
+  \ 控制。正是这个 ViewModel 通过查看来自 Model 的数据来决定视图状态。\n\n打开 `Model.Interfaces`，并在 `IInvoiceViewModelInterface`\
+  \ 中声明以下属性和函数。\n\n```\n...\nIInvoiceViewModelInterface = interface\n...\nfunction\
+  \ GetGroupBoxInvoiceItemsEnabled: Boolean;\nfunction GetGroupBoxBalanceEnabled:\
+  \ Boolean;\nfunction GetButtonPrintInvoiceEnabled: Boolean;\nfunction GetAniIndicatorProgressVisible:\
+  \ Boolean;\nfunction GetLabelPrintingVisible: Boolean;\n...\nproperty GroupBoxInvoiceItemsEnabled:\
+  \ boolean read GetGroupBoxInvoiceItemsEnabled;\nproperty GroupBoxBalanceEnabled:\
+  \ boolean read GetGroupBoxBalanceEnabled;\nproperty ButtonPrintInvoiceEnabled: Boolean\
+  \ read GetButtonPrintInvoiceEnabled;\nproperty AniIndicatorProgressVisible: Boolean\
+  \ read GetAniIndicatorProgressVisible;\nproperty LabelPrintingVisible: Boolean read\
+  \ GetLabelPrintingVisible;\nend;\n```\n\n然后，在 `ViewModel.Invoice` 单元中编写这些函数的实现。在此单元中，你需要创建类的构造函数来设置组件的初始状态。\n\
+  \n```\nunit ViewModel.Invoice;\ninterface\n...\nimplementation\n...\ntype\nTInvoiceViewModel\
+  \ = class(TInterfacedObject, IInvoiceViewModelInterface)\nprivate\n...\nfInvoiceItemsEnabled,\n\
+  fBalanceEnabled,\nfPrintButtonEnabled,\nfAniIndicatorVisible,\nfPrintingLabelVisible:\
+  \ boolean;\n...\nfunction GetGroupBoxInvoiceItemsEnabled: Boolean;\nfunction GetGroupBoxBalanceEnabled:\
+  \ Boolean;\nfunction GetButtonPrintInvoiceEnabled: Boolean;\nfunction GetAniIndicatorProgressVisible:\
+  \ Boolean;\nfunction GetLabelPrintingVisible: Boolean;\npublic\nconstructor Create;\n\
+  ...\nend;\n...\n{ TInvoiceViewModel }\nconstructor TInvoiceViewModel.Create;\nbegin\n\
+  fInvoiceItemsEnabled:=false;\nfBalanceEnabled:=false;\nfPrintButtonEnabled:=false;\n\
+  fAniIndicatorVisible:=false;\nfPrintingLabelVisible:=false;\nend;\nfunction TInvoiceViewModel.GetAniIndicatorProgressVisible:\
+  \ Boolean;\nbegin\nresult:=fAniIndicatorVisible;\nend;\nfunction TInvoiceViewModel.GetButtonPrintInvoiceEnabled:\
+  \ Boolean;\nbegin\nresult:=fPrintButtonEnabled;\nend;\nfunction TInvoiceViewModel.GetGroupBoxBalanceEnabled:\
+  \ Boolean;\nbegin\nresult:=fBalanceEnabled;\nend;\nfunction TInvoiceViewModel.GetGroupBoxInvoiceItemsEnabled:\
+  \ Boolean;\nbegin\nResult:=fInvoiceItemsEnabled;\nend;\nfunction TInvoiceViewModel.GetLabelPrintingVisible:\
+  \ Boolean;\nbegin\nresult:=fPrintingLabelVisible;\nend;\n...\nend.\n```\n\n`View.InvoiceForm`\
+  \ 包含两个过程——`UpdateGroups` 和 `UpdatePrinting`。这使我们能够独立于分组来更新打印标签。这些过程的初始调用在 `SetViewModel`\
+  \ 中完成。\n\n```\nunit View.InvoiceForm;\ninterface\n...\ntype\nTSalesInvoiceForm =\
+  \ class(TForm)\n...\nprivate\n...\nprocedure UpdateGroups;\nprocedure UpdatePrintingStatus;\n\
+  public\n...\nend;\nimplementation\n...\nprocedure TSalesInvoiceForm.SetViewModel(\n\
+  const newViewModel: IInvoiceViewModelInterface);\nbegin\n...\nUpdateGroups;\nUpdatePrintingStatus;\n\
+  end;\nprocedure TSalesInvoiceForm.UpdateGroups;\nbegin\nGroupBoxInvoiceItems.Enabled:=fViewModel.GroupBoxInvoiceItemsEnabled;\n\
+  GroupBoxBalance.Enabled:=fViewModel.GroupBoxBalanceEnabled;\nButtonPrintInvoice.Enabled:=fViewModel.ButtonPrintInvoiceEnabled;\n\
+  end;\nprocedure TSalesInvoiceForm.UpdatePrintingStatus;\nbegin\nAniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;\n\
+  LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;\nend;\n...\nend.\n```\n\n\
+  ## 获取客户与商品列表\n\n我们按照与之前类似的步骤来获取客户和商品列表。我们从 `Model.Invoice` 单元的接口开始，在该单元中公开了从数据库中检索数据的过程。然后，在\
+  \ `ViewModel.Invoice` 接口中声明新的属性和过程，并在相应的单元中编写相关代码。\n\n```\nunit Model.Interfaces\n\
+  ...\nIInvoiceModelInterface = interface\n['{A286914B-7979-4726-8D9C-18865B47CD12}']\n\
+  function GetInvoiceFormLabelsText: TInvoiceFormLabelsText;\nprocedure SetInvoice(const\
+  \ newInvoice: TInvoice);\nprocedure GetInvoice(var invoice: TInvoice);\nprocedure\
+  \ GetCustomerList(var customers: TObjectList);\nprocedure GetItems(var items: TObjectList);\n\
+  end;\nIInvoiceViewModelInterface = interface\nprocedure GetCustomerList(var customers:\
+  \ TObjectList);\nprocedure GetItems(var items: TObjectList);\n...\nend;\n...\nend.\n\
+  unit Model.Invoice;\ninterface\n...\nimplementation\n...\ntype\nTInvoiceModel =\
+  \ class (TInterfacedObject, IInvoiceModelInterface)\nprivate\n...\npublic\n...\n\
+  procedure GetCustomerList(var customers: TObjectList);\nprocedure GetItems(var items:\
+  \ TObjectList);\nend;\n...\nprocedure TInvoiceModel.GetCustomerList(var customers:\
+  \ TObjectList);\nbegin\ncustomers:=fDatabase.GetCustomerList\nend;\nprocedure TInvoiceModel.GetItems(var\
+  \ items: TObjectList);\nbegin\nitems:=fDatabase.GetItems\nend;\n...\nend.\nunit\
+  \ ViewModel.Invoice;\ninterface\n...\nimplementation\n...\ntype\nTInvoiceViewModel\
+  \ = class(TInterfacedObject, IInvoiceViewModelInterface)\nprivate\n...\nprocedure\
+  \ GetCustomerList(var customers: TObjectList);\nprocedure GetItems(var items: TObjectList);\n\
+  public\n...\nend;\n...\nprocedure TInvoiceViewModel.GetCustomerList(\nvar customers:\
+  \ TObjectList);\nbegin\nif not Assigned(fModel) then\nExit;\nfModel.GetCustomerList(customers);\n\
+  end;\nprocedure TInvoiceViewModel.GetItems(var items: TObjectList);\nbegin\nif not\
+  \ Assigned(fModel) then\nExit;\nfModel.GetItems(items);\nend;\nend.\n```\n\n###\
+  \ 总结\n\n在本章中，我们开始整合前面章节中开发的工具和技能。我们形式化了一种将代码转换为 MVVM 模式的方法，并开始将其应用于 `InvoiceForm`。此转换关注的是那些不随用户交互而改变的内容。在下一章中，我们将学习如何使\
+  \ MVVM 响应用户事件。\n\n"
+- "# 6. 用户交互\n\n视图（包括窗体、控制台和其他数据呈现方式）的创建是为了向用户呈现信息和数据，并允许他们与软件进行交互。用户交互是每种设计模式（包括\
+  \ MVVM）不可或缺的一部分。如第 4 章所述，本项目实现模式各元素之间双向通信的方式是使用“提供者-订阅者” (ProSu) 框架。在本章中，我们将学习如何将\
+  \ ProSu 投入实践并实现用户交互。\n\n\n\n## 选择客户\n\n当用户从弹出框中选择客户时，`POSApp` 会从数据库中检索折扣率和未结余额，并更新\
+  \ `InvoiceForm` 中的相关字段。它会启用用于发票项目和余额的组框，清除网格中所有残留项目，并重置折扣复选框。\n\n1.  如图 4-2 所示，视图（`InvoiceForm`）作为订阅者，视图模型作为提供者。使用我们在上一章开发的项目，或者从本书附带的代码中打开\
+  \ `POSAppMVVMInvoiceForm`。转到 `Model.Interfaces` 并声明一个属性来持有提供者类以及一个 getter 方法。我们还需要在\
+  \ `uses` 部分中添加相关单元。\n\n    ```\n    unit Model.Interfaces;\n    interface\n    uses\n\
+  \    ..., Model.ProSu.Interfaces;\n    type\n    ...\n    IInvoiceViewModelInterface\
+  \ = interface\n    ...\n    function GetProvider: IProviderInterface;\n    ...\n\
+  \    property Provider: IProviderInterface read GetProvider;\n    end;\n    ```\n\
+  \n2.  在 `ViewModel.Invoice` 单元中，添加 `Model.ProSu.Interfaces` 和 `Model.ProSu.Provider`\
+  \ 单元的引用，在 `TInvoiceViewModel` 类中声明一个 `private` 变量来持有提供者类，并开发在类接口中声明的方法。此外，在构造函数中添加代码以初始化提供者类。\n\
+  \n    ```\n    unit ViewModel.Invoice;\n    interface\n    ...\n    implementation\n\
+  \    uses\n    ...\n    Model.ProSu.Interfaces, Model.ProSu.Provider;\n    type\n\
+  \    TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)\n\
+  \    private\n    ...\n    fProvider: IProSuProviderInterface;\n    ...\n    function\
+  \ GetProvider: IProviderInterface;\n    public\n    …\n    end;\n    ...\n    constructor\
+  \ TInvoiceViewModel.Create;\n    begin\n    ...\n    fProvider:=CreateProSuProviderClass;\n\
+  \    end;\n    function TInvoiceViewModel.GetProvider: IProviderInterface;\n   \
+  \ begin\n    result:=fProvider;\n    end;\n    ...\n    end.\n    ```\n\n3.  在 `View.InvoiceForm`\
+  \ 单元中，添加以下代码。\n\n    ```\n    unit View.InvoiceForm;\n    interface\n    ...\n \
+  \   type\n    TSalesInvoiceForm = class(TForm)\n    ...\n    private\n    ...\n\
+  \    fSubscriber: ISubscriberInterface;\n    ...\n    public\n    ...\n    end;\n\
+  \    implementation\n    ...\n    procedure TSalesInvoiceForm.SetViewModel(\n  \
+  \  const newViewModel: IInvoiceViewModelInterface);\n    begin\n    fViewModel:=newViewModel;\n\
+  \    if not Assigned(fViewModel) then\n    raise Exception.Create('Sales Invoice\
+  \ View Model is required');\n    fSubscriber:=CreateProSuSubscriberClass;\n    fViewModel.Provider.Subscribe(fSubscriber);\n\
+  \    ...\n    end;\n    ```\n\n我们现在拥有一个从 ViewModel 开始、到 View 结束的通信通道。接下来，我们需要检索客户弹出框中所选客户的详细信息。\n\
+  \n4.  转到 `Model.Declarations` 并创建此记录。\n\n    ```\n    unit Model.Declarations\n\
+  \    ...\n    interface\n    ...\n    type\n    ...\n    TCustomerDetailsText =\
+  \ record\n    DiscountRate,\n    OutstandingBalance: string;\n    end;\n    implementation\n\
+  \    end.\n    ```\n\n5.  在 `Model.Interfaces` 中，声明 `GetCustomer` 过程。\n\n    ```\n\
+  \    unit Model.Interfaces\n    ...\n    interface\n    ...\n    type\n    ...\n\
+  \    IInvoiceModelInterface = interface\n    ...\n    procedure GetCustomer (const\
+  \ customerName: string; var customer: TCustomer);\n    end;\n    IInvoiceViewModelInterface\
+  \ = interface\n    ...\n    procedure GetCustomerDetails (const customerName: string;\
+  \ var customerDetails: TCustomerDetailsText);\n    end;\n    implementation\n  \
+  \  end.\n    ```\n\n6.  在 `Model.Invoice` 中，开发实际的过程。\n\n    ```\n    unit Model.Invoice;\n\
+  \    interface\n    ...\n    implementation\n    uses\n    ..., System.SysUtils;\n\
+  \    type\n    TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)\n\
+  \    private\n    ...\n    public\n    ...\n    procedure GetCustomer (const customerName:\
+  \ string; var customer: TCustomer);\n    end;\n    ...\n    procedure TInvoiceModel.GetCustomer(const\
+  \ customerName: string;\n    var customer: TCustomer);\n    begin\n    if trim(customerName)=''\
+  \ then\n    customer:=nil\n    else\n    begin\n    customer.ID:=fDatabase.GetCustomerFromName(trim(customerName)).ID;\n\
+  \    customer.Name:=fDatabase.GetCustomerFromName(trim(customerName)).Name;\n  \
+  \  customer.DiscountRate:=fDatabase.GetCustomerFromName(trim(customerName)).DiscountRate;customer.Balance:=fDatabase.GetCustomerFromName(trim(customerName)).Balance;\n\
+  \    fInvoice.CustomerID:=customer.ID;\n    end;\n    end;\n    end.\n    ```\n\n\
+  7.  在 `ViewModel.Invoice` 中，检索客户类并根据视图逻辑转换数据。\n\n    ![A371064_1_En_6_Figa_HTML.gif](img/A371064_1_En_6_Figa_HTML.gif)\n\
+  \n8.  在 `View.InvoiceForm` 中获取客户详情组框组件的标签，与初始化 `InvoiceForm` 组件的文本和标题非常相似。我们编写了一个新的\
+  \ `UpdateCustomerDetails` 过程，该过程最初在 `SetupGUI` 中被调用以重置字段。为此，我声明了一个私有的 `fCustomerDetailsText`\
+  \ 字段，并将 `uses` 声明移到了 `interface` 部分。此外，还引入了一个重置字符串网格的方法（`CleanInvoiceGrid`）。\n\n\
+  \    ![A371064_1_En_6_Figb_HTML.gif](img/A371064_1_En_6_Figb_HTML.gif)\n\n模型是设计中访问持久化存储介质的部分。ViewModel\
+  \ 和 View 都不知道数据集是如何以及从哪些源被检索的。如果你检查 ViewModel 中 `GetCustomerDetails` 的代码，可以很容易地看到，这是我们决定如何在视图中呈现信息的部分。换句话说，我们已将信息的视图逻辑封装在\
+  \ ViewModel 中。类似地，表单中的 `UpdateCustomerDetails` 方法不关心要呈现字段的实际内容以及哪些组框应被激活、停用或禁用；这些操作是在\
+  \ ViewModel 层级完成的。\n\n## 向发票添加项目\n\n选择客户后，用户需要在发票中添加项目。我们有一个包含项目的弹出框菜单、一个用于输入数量的字段以及一个将项目添加到发票的按钮。添加的项目会出现在字符串网格中。\n\
+  \n\n\n### 模型\n\n管理发票项目属于业务逻辑的一部分，因此是模型（Model）的职责。因此，我们需要添加项目到发票、删除项目、获取发票中的项目数量以及计算发票总金额的流程。\n\
+  \n1.  在 `Model.Interfaces` 单元的 `IInvoiceModelInterface` 声明中添加以下代码。\n\n    ```\n\
+  \    IInvoiceModelInterface = interface\n    ...\n    procedure AddInvoiceItem(const\
+  \ itemDescription: string; const quantity: integer);\n    procedure GetInvoiceItems\
+  \ (var itemsList: TObjectList);\n    procedure DeleteAllInvoiceItems;\n    procedure\
+  \ CalculateInvoiceAmounts;\n    function GetInvoiceRunningBalance:Currency;\n  \
+  \  function GetNumberOfInvoiceItems: integer;\n    property InvoiceRunningBalance:\
+  \ Currency read GetInvoiceRunningBalance;\n    property NumberOfInvoiceItems: integer\
+  \ read GetNumberOfInvoiceItems;\n    end;\n    ```\n\n2.  在 `Model.Invoice` 单元中开发代码。\n\
+  \n    ```\n    type\n    TInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)\n\
+  \    private\n    ...\n    fRunningBalance: Currency;\n    function GetInvoiceRunningBalance:Currency;\n\
+  \    function GetNumberOfInvoiceItems: integer;\n    public\n    ...\n    procedure\
+  \ AddInvoiceItem(const itemDescription: string; const quantity: integer);\n    procedure\
+  \ GetInvoiceItems (var itemsList: TObjectList);\n    procedure GetInvoiceItemFromID\
+  \ (const itemID: Integer; var item: TItem);\n    procedure DeleteAllInvoiceItems;\n\
+  \    procedure CalculateInvoiceAmounts;\n    end;\n    ...\n    procedure TInvoiceModel.AddInvoiceItem(const\
+  \ itemDescription: string; const quantity: integer);\n    var\n    tmpInvoiceItem:\
+  \ TInvoiceItem;\n    tmpItem: TItem;\n    begin\n    if trim(itemDescription)=''\
+  \ then\n    Exit;\n    tmpItem:=fDatabase.GetItemFromDescription(trim(itemDescription));\n\
+  \    if not Assigned(tmpItem) then\n    Exit;\n    tmpInvoiceItem:=TInvoiceItem.Create;\n\
+  \    tmpInvoiceItem.ID:=tmpItem.ID;\n    tmpInvoiceItem.InvoiceID:=fInvoice.ID;\n\
+  \    tmpInvoiceItem.UnitPrice:=tmpItem.Price;\n    tmpInvoiceItem.Quantity:=quantity;\n\
+  \    fCurrentInvoiceItems.Add(tmpInvoiceItem);\n    end;\n    procedure TInvoiceModel.GetInvoiceItems(\n\
+  \    var itemsList: TObjectList);\n    var\n    tmpInvoiceItem: TInvoiceItem;\n\
+  \    i: integer;\n    begin\n    if not Assigned(itemsList) then\n    Exit;\n  \
+  \  itemsList.Clear;\n    for i:=0 to fCurrentInvoiceItems.Count-1 do\n    begin\n\
+  \    tmpInvoiceItem:=TInvoiceItem.Create;\n    tmpInvoiceItem.ID:=fCurrentInvoiceItems.Items[i].ID;\n\
+  \    tmpInvoiceItem.InvoiceID:=fCurrentInvoiceItems.Items[i].InvoiceID;\n    tmpInvoiceItem.ItemID:=fCurrentInvoiceItems.Items[i].ItemID;\n\
+  \    tmpInvoiceItem.UnitPrice:=fCurrentInvoiceItems.Items[i].UnitPrice;\n    tmpInvoiceItem.Quantity:=fCurrentInvoiceItems.Items[i].Quantity;\n\
+  \    itemsList.Add(tmpInvoiceItem);\n    end;\n    end;\n    procedure TInvoiceModel.GetInvoiceItemFromID(const\
+  \ itemID: Integer;\n    var item: TItem);\n    var\n    tmpItem: TItem;\n    begin\n\
+  \    if not Assigned(item) then\n    Exit;\n    tmpItem:=fDatabase.GetItemFromID(itemID);\n\
+  \    if Assigned(tmpItem) then\n    begin\n    item.ID:=tmpItem.ID;\n    item.Description:=tmpItem.Description;\n\
+  \    item.Price:=tmpItem.Price\n    end;\n    end;\n    procedure TInvoiceModel.CalculateInvoiceAmounts;\n\
+  \    var\n    tmpItem: TInvoiceItem;\n    begin\n    fRunningBalance:=0.00;\n  \
+  \  for tmpItem in fCurrentInvoiceItems do\n    fRunningBalance:=fRunningBalance+(tmpItem.Quantity*tmpItem.UnitPrice);\n\
+  \    end;\n    function TInvoiceModel.GetInvoiceRunningBalance: Currency;\n    begin\n\
+  \    CalculateInvoiceAmounts;\n    Result:=fRunningBalance;\n    end;\n    procedure\
+  \ TInvoiceModel.DeleteAllInvoiceItems;\n    begin\n    fCurrentInvoiceItems.Clear;\n\
+  \    end;\n    function TInvoiceModel.GetNumberOfInvoiceItems: integer;\n    begin\n\
+  \    result:=fCurrentInvoiceItems.Count;\n    end;\n    ```\n\n### 视图模型\n\n1.  在\
+  \ `Model.Interface` 和 `ViewModel.Invoice` 单元中添加并开发以下流程。\n\n    ```\n    unit Model.Interface;\n\
+  \    implementation\n    ...\n    type\n    ...\n    IInvoiceViewModelInterface\
+  \ = interface\n    ...\n    procedure AddInvoiceItem(const itemDescription: string;\
+  \ const quantity: integer);\n    procedure DeleteAllInvoiceItems;\n    end;\n  \
+  \  implementation\n    end.\n    unit ViewModel.Invoice;\n    interface\n    ...\n\
+  \    implementation\n    ...\n    type\n    TInvoiceViewModel = class(TInterfacedObject,\
+  \ IInvoiceViewModelInterface)\n    private\n    ...\n    public\n    ...\n    procedure\
+  \ AddInvoiceItem(const itemDescription: string; const quantity: integer);\n    procedure\
+  \ DeleteAllInvoiceItems;\n    end;\n    procedure TInvoiceViewModel.AddInvoiceItem(const\
+  \ itemDescription: string;\n    const quantity: integer);\n    begin\n    fModel.AddInvoiceItem(itemDescription,\
+  \ quantity);\n    end;\n    procedure TInvoiceViewModel.DeleteAllInvoiceItems;\n\
+  \    begin\n    fModel.DeleteAllInvoiceItems;\n    end;\n    ```\n\n2.  视图模型（ViewModel）负责完成所有必要的工作，将数据准备成适合呈现的形式。这里所说的“适合”意味着视图模型应以一种能够直接在窗体的字符串网格中显示的方式，将数据呈现给视图（View）。这体现了\
+  \ MVVM 模式的灵活性：我们利用视图模型层根据视图的需求调整和操作数据的呈现状态，而无需更改视图（或模型）的结构元素。\n3.  该字符串网格有五列，并且接收字符串。针对这种组合，有多种数据准备方式。我将使用一组与字符串网格列对应的数组。诚然，这并不是实现此效果的最佳方式，但在此例中，足以演示视图模型的功能。\n\
+  4.  打开 `Model.Declarations` 并添加以下记录。\n\n    ```\n    unit Model.Declarations;\n\
+  \    interface\n    ...\n    type\n    ...\n    TInvoiceItemsText = record\n   \
+  \ DescriptionText,\n    QuantityText,\n    UnitPriceText,\n    PriceText,\n    IDText:\
+  \ array of string;\n    InvoiceRunningBalance,\n    InvoiceTotalBalance: string;\n\
+  \    end;\n    implementation\n    end.\n    ```\n\n5.  在 `Model.Interfaces` 单元中声明一个属性和一个\
+  \ getter 函数，并在 `ViewModel.Invoice` 中编写该流程的代码。\n\n\n```delphi\nunit Model.Interfaces;\n\
+  interface\n...\ntype\n...\nIInvoiceViewModelInterface = interface\n...\nfunction\
+  \ GetInvoiceItemsText: TInvoiceItemsText;\n...\nproperty InvoiceItemsText: TInvoiceItemsText\
+  \ read GetInvoiceItemsText;\nend;\nimplementation\nend.\nunit ViewModel.Invoice;\n\
+  interface\n...\nimplementation\nuses\n...\ntype\nTInvoiceViewModel = class(TInterfacedObject,\
+  \ IInvoiceViewModelInterface)\nprivate\n...\nfunction GetInvoiceItemsText: TInvoiceItemsText;\n\
+  public\n...\nend;\n...\nfunction TInvoiceViewModel.GetInvoiceItemsText: TInvoiceItemsText;\n\
+  var\ntmpRunning: Currency;\ntmpInvoiceItems: TObjectList;\ni, tmpLen: integer;\n\
+  tmpItem: TItem;\nbegin\ntmpLen:=0;\nSetLength(fInvoiceItemsText.DescriptionText,tmpLen);\n\
+  SetLength(fInvoiceItemsText.QuantityText,tmpLen);\nSetLength(fInvoiceItemsText.UnitPriceText,tmpLen);\n\
+  SetLength(fInvoiceItemsText.PriceText,tmpLen);\nSetLength(fInvoiceItemsText.IDText,\
+  \ tmpLen);\ntmpRunning:=0.00;\ntmpInvoiceItems:=TObjectList.Create;\nfModel.GetInvoiceItems(tmpInvoiceItems);\n\
+  for i := 0 to tmpInvoiceItems.Count-1 do\nbegin\ntmpLen:=Length(fInvoiceItemsText.DescriptionText)+1;\n\
+  SetLength(fInvoiceItemsText.DescriptionText,tmpLen);\nSetLength(fInvoiceItemsText.QuantityText,tmpLen);\n\
+  SetLength(fInvoiceItemsText.UnitPriceText,tmpLen);\nSetLength(fInvoiceItemsText.PriceText,tmpLen);\n\
+  SetLength(fInvoiceItemsText.IDText, tmpLen);\ntmpItem:=TItem.Create;\nfModel.GetInvoiceItemFromID(tmpInvoiceItems.Items[i].ID,\
+  \ tmpItem);\nfInvoiceItemsText.DescriptionText[tmpLen-1]:=tmpItem.Description;\n\
+  tmpItem.Free;\nfInvoiceItemsText.QuantityText[tmpLen-1]:=tmpInvoiceItems.Items[i].Quantity.ToString;\n\
+  fInvoiceItemsText.UnitPriceText[tmpLen-1]:=format('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice]);\n\
+  fInvoiceItemsText.PriceText[tmpLen-1]:=\nformat('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice*tmpInvoiceItems.items[i].Quantity]);\n\
+  fInvoiceItemsText.IDText[tmpLen-1]:=tmpInvoiceItems.Items[i].ID.ToString;\nend;\n\
+  tmpInvoiceItems.Free;\ntmpRunning:=fModel.InvoiceRunningBalance;\nfInvoiceItemsText.InvoiceRunningBalance:=Format('%10.2f',\
+  \ [tmpRunning]);\nfInvoiceItemsText.InvoiceTotalBalance:=Format('%10.2f', [tmpRunning]);\n\
+  fPrintButtonEnabled:=fModel.NumberOfInvoiceItems > 0;\nResult:=fInvoiceItemsText;\n\
+  end;\n```\n\n最后一个过程演示了在 ViewModel 层对 Model 数据进行典型操作，以呈现视图逻辑。它还改变了打印按钮的状态，使视图状态与数据状态同步。\n\
+  \n### 视图\n\n在`InvoiceForm`中，我们需要从 ViewModel 检索更新后的数据，并在表单中呈现。\n\n在`View.InvoiceForm`中，声明一个名为`fInvoiceItemsText`的私有变量，并为“添加”按钮的点击事件添加代码。我们还需要一个更新字符串网格中项目的过程（`UpdateInvoiceGrid`），以及一个更新发票总计余额的过程（`UpdateBalances`）。以下代码（以**粗体**标出）还更新了`SetViewModel`过程，使其调用`UpdateBalances`，以便用发票余额初始化标签。\n\
+  \n![A371064_1_En_6_Figd_HTML.gif](img/A371064_1_En_6_Figd_HTML.gif)\n\n![A371064_1_En_6_Figc_HTML.gif](img/A371064_1_En_6_Figc_HTML.gif)\n\
+  \n更新带有发票项目的网格的最简单方法是在`ButtonAddItemClick`事件中调用`UpdateInvoiceGrid`。但我们不打算采用这种方法。相反，我们将请求\
+  \ ViewModel 通知视图发票项目已发生变化，因此是时候刷新字符串网格了。\n\n为了实现这一效果，我们将使用第 4 章开发的 ProSu 框架。\n\n\
+  1.  在`Model.ProSu.InterfaceActions`中添加一个动作（`actInvoiceItemsChanged`），用于表示需要更新带有发票项目的网格。\n\
+  \n    ```\n    unit Model.ProSu.InterfaceActions;\n    interface\n    type\n   \
+  \ TInterfaceAction = (actUpdateTotalSalesFigure, actInvoiceItemsChanged);\n    TInterfaceActions\
+  \ = set of TInterfaceAction;\n    implementation\n    end.\n    ```\n\n2.  在`View.InvoiceForm`中，声明一个新的过程（`NotificationFromProvider`），用于从消息提供者触发动作，将其注册到提供者，并编写更新网格的代码。\n\
+  \n    ![A371064_1_En_6_Fige_HTML.gif](img/A371064_1_En_6_Fige_HTML.gif)\n\n3.  在`ViewModel.Invoice`中，创建一个新的过程，用于向订阅者发送消息（`SendNotification`）。按如下方式在`AddInvoiceItem`和`DeleteAllInvoiceItems`中调用它。\n\
+  \n    ![A371064_1_En_6_Figf_HTML.gif](img/A371064_1_En_6_Figf_HTML.gif)\n\n编译`POSApp`并运行。从弹出框中选择一个客户。选择一个项目，尝试将其添加到发票中。您应该能够看到网格更新了项目和余额。\n\
+  \n您可能会争辩说，在此视图中无需创建通知循环来获取发票项目网格的更新。我们可以很容易地在视图中检索`fViewModel.InvoiceItemsText`并发布数据。这确实正确，并且也能很好地工作。我在此选择使用\
+  \ ProSu 的原因是想展示 ViewModel（或 Model）如何发起通信。\n\n例如，在真实应用中，我们可能会遇到由于供需关系导致商品价格实时变化的情况。由于我们构建此应用的方式，我们可以轻松实现此场景。即使客户正在开具发票，ViewModel\
+  \ 也可以发送`actInvoiceItemsChanged`来报告任何更新。\n\n> **注意：** 此阶段的 GUI 存在一个小问题。如果您选择一个客户并向发票中添加几个项目，您可以看到余额。从弹出框中选择另一个客户会清空网格，但不会初始化余额。这是因为我们没有从\
+  \ Model 中删除发票项目。要修复此问题，请在`View.InvoiceForm`的`PopupBoxCustomerChange`过程中添加以下代码。\n\
+  \n```\nprocedure TSalesInvoiceForm.PopupBoxCustomerChange(Sender: TObject);\nbegin\n\
+  fViewModel.GetCustomerDetails(PopupBoxCustomer.Text,fCustomerDetailsText);\nfViewModel.DeleteAllInvoiceItems;\n\
+  PopupBoxItems.ItemIndex:=-1;\nUpdateCustomerDetails;\nend;\n```\n\n### 总结\n\n本章我们迈出了几大步。我们转换了`InvoiceForm`中最重要的部分，以在业务逻辑、视图状态和视图逻辑之间建立边界。我们还看到了上一章中开发的方法，以及之前学到的工具和概念，是如何共同服务于\
+  \ MVVM 设计目标的。\n\n"
+- "# 7. 输入验证\n\n当前的`POSApp`展示了如何使用 MVVM 模式捕获用户交互。在这种实现中，它没有对用户输入的数据进行任何检查。例如，用户可能在数量字段中输入负数甚至字符。这将产生错误并阻塞应用程序。本章将解释如何处理这种情况。\n\
+  \n\n## 检查输入\n\n本节展示如何根据三条验证规则检查用户输入的数据：用户必须在按下“添加”按钮前选择一个项目，数量字段不能为空，且数量必须是非零正数。\n\
+  \n1. 使用上一章的项目（也可在代码文件中找到，名为 `POSAppMVVMUserInteraction`），并添加新类型。这些类型将用于在 `Model.ProSu.InterfaceActions`\
+  \ 中标识错误，并在 `Model.Declarations` 中声明一个用于处理错误通知的新类。\n\n```\nunit Model.ProSu.InterfaceActions;\n\
+  interface\ntype\n...\nTInterfaceError = (errInvoiceItemEmpty, errInvoiceItemQuantityEmpty,\n\
+  errInvoiceItemQuantityNonPositive,\nerrInvoiceItemQuantityNotNumber, errNoError);\n\
+  TInterfaceErrors = set of TInterfaceError;\nImplementation\nend.\nunit Model.Declarations;\n\
+  interface\n...\ntype\n...\nTErrorNotificationClass = class (TInterfacedObject, INotificationClass)\n\
+  private\nfActions: TInterfaceErrors;\nfActionMessage: string;\npublic\nproperty\
+  \ Actions: TInterfaceErrors read fActions write fActions;\nproperty ActionMessage:\
+  \ string read fActionMessage write fActionMessage;\nend;\nimplementation\nend.\n\
+  ```\n\n2. 在 `Model.Interfaces` 的 `IInvoiceViewModelInterface` 接口部分添加两个过程。这两个过程都接受一个字符串作为参数。我们将传递弹出框和编辑字段所提供的任何内容。请记住，视图（`InvoiceForm`）不知道（也不应该知道）用户输入的数据类型；换句话说，表单不知道数量编辑字段必须是数字。\n\
+  \n```\nIInvoiceViewModelInterface = interface\n...\nprocedure ValidateItem (const\
+  \ newItem: string);\nprocedure ValidateQuantity (const newQuantityText: string);\n\
+  end;\n```\n\n3. ViewModel 负责对字符串执行检查。在更大、更复杂的应用程序中，Model 也可以进行验证和执行检查。\n4. 在 `ViewModel.Invoice`\
+  \ 中创建一个过程，用于向订阅者发送错误消息。\n\n```\ntype\nTInvoiceViewModel = class(TInterfacedObject,\
+  \ IInvoiceViewModelInterface)\nprivate\n...\nprocedure SendErrorNotification (const\
+  \ errorType: TInterfaceErrors;\nconst errorMessage: string);\npublic\n...\nend;\n\
+  ...\nprocedure TInvoiceViewModel.SendErrorNotification (const errorType: TInterfaceErrors;\n\
+  const errorMessage: string);\nvar\ntmpErrorNotificationClass: TErrorNotificationClass;\n\
+  begin\ntmpErrorNotificationClass:=TErrorNotificationClass.Create;\ntry\ntmpErrorNotificationClass.Actions:=errorType;\n\
+  tmpErrorNotificationClass.ActionMessage:=errorMessage;\nfProvider.NotifySubscribers(tmpErrorNotificationClass);\n\
+  finally\ntmpErrorNotificationClass.Free;\nend;\nend;\n```\n\n5. 在验证过程中编写以下代码。\n\n\
+  ```\nprocedure TInvoiceViewModel.ValidateItem(const newItem: string);\nbegin\nif\
+  \ trim(newItem)='' then\nSendErrorNotification([errInvoiceItemEmpty], '请选择一个项目')\n\
+  else\nSendErrorNotification([errNoError], '');\nend;\nprocedure TInvoiceViewModel.ValidateQuantity(const\
+  \ newQuantityText: string);\nvar\nvalue,\ncode: integer;\nbegin\nif trim(newQuantityText)=''\
+  \ then\nbegin\nSendErrorNotification([errInvoiceItemQuantityEmpty], '请输入数量');\n\
+  Exit;\nend;\nVal(trim(newQuantityText), value, code);\nif code<>0 then\nbegin\n\
+  SendErrorNotification([errInvoiceItemQuantityNotNumber], '数量必须是数字');\nExit;\nend;\n\
+  if trim(newQuantityText).ToInteger<=0 then\nbegin\nSendErrorNotification([errInvoiceItemQuantityNonPositive],\n\
+  '数量必须为正数');\nExit;\nend;\nSendErrorNotification([errNoError], '');\nend;\n```\n\n\
+  6. 现在，我们唯一需要做的是在 `View.InvoiceForm` 中处理错误信号。我们已经有一个用于管理来自提供者的信号的过程（`NotificationFromProvider`）；因此，我们只需相应地更新它。\n\
+  \n![A371064_1_En_7_Figa_HTML.gif](img/A371064_1_En_7_Figa_HTML.gif)\n\n7. 在此设计中，验证检查通过发送一个指示错误（`errInvoiceItemEmpty`、`errInvoiceItemQuantityEmpty`、`errInvoiceItemQuantityNonPositive`\
+  \ 或 `errInvoiceItemQuantityNotNumber`）或指示无错误的 `errNoError` 的动作来报告任何错误。该过程在 `NotificationFromProvider`\
+  \ 过程中进行，因此我们不得在 `ButtonAddClick` 事件中添加项目。添加项目的过程现在由 `NotificationFromProvider` 方法处理。\n\
+  \n![A371064_1_En_7_Figb_HTML.gif](img/A371064_1_En_7_Figb_HTML.gif)\n\n## 零散内容\n\
+  \n至此，我们已经完成了 `InvoiceForm` 中的主要任务。在我们将 POSApp 最初的单体设计完全重写之前，还剩下一些工作。这些剩余任务包括：从发票中删除项目、对发票总金额应用折扣、打印发票以及关闭表单。\n\
+  \n### 从发票中删除项目\n\n当用户右键单击发票项目列表时，会弹出一个弹出菜单，其中包含删除所选项目的选项。要实现此功能，请遵循以下步骤：\n\n1. 在\
+  \ `Model.Interfaces` 的 `IInvoiceModelInterface` 中添加 `DeleteInvoiceItem`。\n\n```\n\
+  IInvoiceModelInterface = interface\n...\nprocedure DeleteInvoiceItem (const delItemID:\
+  \ integer);\nend;\n```\n\n2. 在 `Model.Invoice` 中开发该过程。\n\n```\nimplementation\n\
+  ...\ntype\nTInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)\nprivate\n\
+  ...\npublic\n...\nprocedure DeleteInvoiceItem (const delItemID: integer);\n...\n\
+  end;\n...\nprocedure TInvoiceModel.DeleteInvoiceItem(const delItemID: integer);\n\
+  var\ni: integer;\nbegin\nif delItemID<=0 then\nExit;\nfor i := 0 to fCurrentInvoiceItems.Count-1\
+  \ do\nbegin\nif fCurrentInvoiceItems.Items[i].ID=delItemID then\nbegin\nfCurrentInvoiceItems.Delete(i);\n\
+  break;\nend;\nend;\nend;\n```\n\n3. 回到 `Model.Interfaces`，为 ViewModel 添加一个类似的 `DeleteInvoiceItem`。请注意，这一次，该过程接收文本作为参数，因为这是视图从字符串网格获取数据后可以传递给\
+  \ ViewModel 的内容。\n\n```\nIInvoiceViewModelInterface = interface\n...\nprocedure\
+  \ DeleteInvoiceItem (const delItemIDAsText: string);\nend;\n```\n\n4. 在 `ViewModel.Invoice`\
+  \ 中，将代码添加到 `DeleteInvoiceItem`。\n\n```\ntype\nTInvoiceViewModel = class(TInterfacedObject,\
+  \ IInvoiceViewModelInterface)\nprivate\n...\npublic\n...\nprocedure DeleteInvoiceItem\
+  \ (const delItemIDAsText: string);\nend;\n...\nprocedure TInvoiceViewModel.DeleteInvoiceItem(const\
+  \ delItemIDAsText: string);\nbegin\nif (trim(delItemIDAsText)='') then\nExit;\n\
+  fModel.DeleteInvoiceItem(delItemIDAsText.ToInteger);\nSendNotification([actInvoiceItemsChanges]);\n\
+  end;\n```\n\n5. 在 `View.Invoice` 中，我们只需从 ViewModel 调用 `DeleteInvoiceItem`。然后，ViewModel\
+  \ 会通知 View 发票项目和余额已发生更改。\n6. 在 `View.InvoiceForm` 中，为 `PopupMenuItems` 弹出菜单组件的 `MenuItemDeleteItem`\
+  \ 菜单项添加一个事件处理程序。\n\n```\ntype\nTSalesInvoiceForm = class(TForm)\n...\nprocedure\
+  \ MenuItemDeleteItemClick(Sender: TObject);\nprivate\n...\npublic\n...\nend;\n...\n\
+  procedure TSalesInvoiceForm.MenuItemDeleteItemClick(Sender: TObject);\nbegin\nif\
+  \ (StringGridItems.Selected>=0) and\n(StringGridItems.Selected<=StringGridItems.RowCount-1)\
+  \ then\nfViewModel.DeleteInvoiceItem(StringGridItems.Cells[4, StringGridItems.Selected]);\n\
+  end;\n```\n\n\n\n### 将折扣应用于发票\n\n**折扣**复选框会通知 `POSApp` 应用客户折扣，随后该折扣将显示在表单顶部。我们将通过在\
+  \ ViewModel 和 Model 中声明属性，并从 View 中修改 ViewModel 的属性来实现此功能。\n\n1.  在 `Model.Interfaces`\
+  \ 中为 `IInvoiceModelInterface` 和 `IInvoiceViewModelInterface` 声明属性。\n\n    ```pascal\n\
+  \    IInvoiceModelInterface = interface\n    ...\n    function GetInvoiceDiscount:\
+  \ Currency;\n    ...\n    property InvoiceDiscount: Currency read GetInvoiceDiscount;\n\
+  \    end;\n    IInvoiceViewModelInterface = interface\n    ...\n    procedure SetDiscountApplied\
+  \ (const discount: boolean);\n    function GetDiscountApplied: boolean;\n    ...\n\
+  \    property DiscountApplied: boolean read GetDiscountApplied write SetDiscountApplied;\n\
+  \    end;\n    ```\n\n2.  在 `ViewModel.Invoice` 单元中添加该过程和函数的代码。\n\n    ```pascal\n\
+  \    type\n    TInvoiceViewModel = class(TInterfacedObject, IInvoiceViewModelInterface)\n\
+  \    private\n    ...\n    fDiscountChecked: boolean;\n    ...\n    procedure SetDiscountApplied\
+  \ (const discount: boolean);\n    function GetDiscountApplied: boolean;\n    public\n\
+  \    ...\n    end;\n    ...\n    function TInvoiceViewModel.GetDiscountApplied:\
+  \ boolean;\n    begin\n    result:=fDiscountChecked;\n    end;\n    procedure TInvoiceViewModel.SetDiscountApplied(const\
+  \ discount: boolean);\n    begin\n    fDiscountChecked:=discount;\n    end;\n  \
+  \  ```\n\n3.  在 `Model.Declarations` 中，为 `TInvoiceItemsText` 添加一个字段。\n\n    ```pascal\n\
+  \    TInvoiceItemsText = record\n    ...\n    InvoiceDiscountFigure,\n    InvoiceTotalBalance:\
+  \ string;\n    end;\n    ```\n\n4.  开发在 `Model.Invoice` 单元中声明的过程。注意辅助过程，它根据 `customerID`\
+  \ 提供客户记录（`GetCustomerFromID`）。\n\n    ![A371064_1_En_7_Figc_HTML.gif](img/A371064_1_En_7_Figc_HTML.gif)\n\
+  \n5.  在 `ViewModel.Invoice` 中，我们需要开发 `DiscountApplied` 属性的 getter 和 setter。我们还需要更新\
+  \ `GetInvoiceItemsText` 函数以在计算中纳入折扣。\n\n    ```pascal\n    type\n    TInvoiceViewModel\
+  \ = class(TInterfacedObject, IInvoiceViewModelInterface)\n    private\n    ...\n\
+  \    procedure SetDiscountApplied (const discount: boolean);\n    function GetDiscountApplied:\
+  \ boolean;\n    public\n    ...\n    end;\n    ...\n    function TInvoiceViewModel.GetDiscountApplied:\
+  \ boolean;\n    begin\n    result:=fDiscountChecked;\n    end;\n    procedure TInvoiceViewModel.SetDiscountApplied(const\
+  \ discount: boolean);\n    begin\n    fDiscountChecked:=discount;\n    end;\n  \
+  \  function TInvoiceViewModel.GetInvoiceItemsText: TInvoiceItemsText;\n    var\n\
+  \    ...\n    tmpDiscount: Currency;\n    begin\n    ...\n    tmpRunning:=0.00;\n\
+  \    tmpDiscount:=0.00;\n    tmpInvoiceItems:=TObjectList.Create;\n    fModel.GetInvoiceItems(tmpInvoiceItems);\n\
+  \    for i := 0 to tmpInvoiceItems.Count-1 do\n    begin\n    tmpLen:=Length(fInvoiceItemsText.DescriptionText)+1;\n\
+  \    SetLength(fInvoiceItemsText.DescriptionText,tmpLen);\n    SetLength(fInvoiceItemsText.QuantityText,tmpLen);\n\
+  \    SetLength(fInvoiceItemsText.UnitPriceText,tmpLen);\n    SetLength(fInvoiceItemsText.PriceText,tmpLen);\
+  \    SetLength(fInvoiceItemsText.IDText, tmpLen);\n    tmpItem:=TItem.Create;\n\
+  \    fModel.GetInvoiceItemFromID(tmpInvoiceItems.Items[i].ID, tmpItem);\n    fInvoiceItemsText.DescriptionText[tmpLen-1]:=tmpItem.Description;\n\
+  \    tmpItem.Free;\n    fInvoiceItemsText.QuantityText[tmpLen-1]:=tmpInvoiceItems.Items[i].Quantity.ToString;\n\
+  \    fInvoiceItemsText.UnitPriceText[tmpLen-1]:=format('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice]);\n\
+  \    fInvoiceItemsText.PriceText[tmpLen-1]:=\n    format('%10.2f',[tmpInvoiceItems.Items[i].UnitPrice*tmpInvoiceItems.items[i].Quantity]);\n\
+  \    fInvoiceItemsText.IDText[tmpLen-1]:=tmpInvoiceItems.Items[i].ID.ToString;\n\
+  \    end;\n    tmpInvoiceItems.Free;\n    tmpRunning:=fModel.InvoiceRunningBalance;\n\
+  \    if fDiscountChecked then\n    tmpDiscount:=fModel.InvoiceDiscount;\n    fInvoiceItemsText.InvoiceRunningBalance:=Format('%10.2f',\
+  \ [tmpRunning]);\n    fInvoiceItemsText.InvoiceDiscountFigure:=Format('%10.2f',\
+  \ [tmpDiscount]);\n    fInvoiceItemsText.InvoiceTotalBalance:=Format('%10.2f', [tmpRunning-tmpDiscount]);\n\
+  \    fPrintButtonEnabled:=fModel.NumberOfInvoiceItems > 0;\n    Result:=fInvoiceItemsText;\n\
+  \    end;\n    ```\n\n6.  转到 `View.InvoiceForm` 并编写 `CheckBoxDiscount` 的 change\
+  \ 事件。然后更新 `UpdateBalances` 以包含折扣金额和复选框状态。\n\n    ```pascal\n    type\n    TSalesInvoiceForm\
+  \ = class(TForm)\n    ...\n    procedure CheckBoxDiscountChange(Sender: TObject);\n\
+  \    private\n    ...\n    public\n    ...\n    end;\n    ...\n    procedure TSalesInvoiceForm.CheckBoxDiscountChange(Sender:\
+  \ TObject);\n    begin\n    fViewModel.DiscountApplied:=CheckBoxDiscount.IsChecked;\n\
+  \    fInvoiceItemsText:=fViewModel.InvoiceItemsText;\n    UpdateBalances;\n    end;\n\
+  \    procedure TSalesInvoiceForm.UpdateBalances;\n    begin\n    ...\n    LabelDiscount.Text:=fInvoiceItemsText.InvoiceDiscountFigure;\n\
+  \    CheckBoxDiscount.IsChecked:=fViewModel.DiscountApplied;\n    end;\n    ```\n\
+  \n编译并运行项目。添加一个享有折扣的客户，添加几个项目，然后选中和取消选中折扣复选框。您应该能够看到金额已更新。\n\n\n\n### 打印发票并关闭表单\n\
+  \n当用户尝试打印发票时，`ViewModel` 会改变动画指示器和打印标签的可见性，并将请求推送给 `Model`。然后，`ViewModel` 通知 `View`\
+  \ 流程已完成。会出现一条确认消息，同时发票表单向主表单发送一条消息以更新销售额数据。最后，表单关闭。再次强调，起点是接口声明。\n\n1. 在 `Model.Interfaces`\
+  \ 中，声明两个相同的过程（`PrintInvoice`），一个用于 `Model`，一个用于 `ViewModel`。\n\n```\nIInvoiceModelInterface\
+  \ = interface\n...\nprocedure PrintInvoice;\nend;\nIInvoiceViewModelInterface =\
+  \ interface\n...\nprocedure PrintInvoice;\nend;\n```\n\n2. 在 `Model.Invoice` 单元中实现\
+  \ `PrintInvoice`。\n\n```\ntype\nTInvoiceModel = class (TInterfacedObject, IInvoiceModelInterface)\n\
+  private\n...\nprocedure PrintInvoice;\npublic\n...\nend;\n...\nprocedure TInvoiceModel.PrintInvoice;\n\
+  begin\nfDatabase.SaveCurrentSales(fRunningBalance-fDiscount);\nend;\n```\n\n3. 基于第\
+  \ 2 章开发的原始 `POSApp`，我们希望当用户打印发票时动画指示器和打印标签能够显示出来。在 MVVM 设计中，这意味着 `View` 需要知道何时更新控件的状态，这些信息来自\
+  \ `ViewModel`。之前开发的 ProSu 框架在这里再次派上用场。`ViewModel` 将通知 `View` 更新组件状态。\n4. 在发票打印完成后也有类似的行为预期。我们需要在\
+  \ `Model.ProSu.InterfaceActions` 中声明一个新的接口动作，如下所示。\n\n![A371064_1_En_7_Figd_HTML.gif](img/A371064_1_En_7_Figd_HTML.gif)\n\
+  \n5. `ViewModel.Invoice` 单元操纵 `View` 的状态，访问 `Model`，并实现 `View` 的逻辑。\n\n![A371064_1_En_7_Fige_HTML.gif](img/A371064_1_En_7_Fige_HTML.gif)\n\
+  \n6. 在 `View.Invoice` 中，我们在 `NotificationFromProvider` 过程中处理通知，并编写 `PrintInvoice`\
+  \ 的点击事件。\n\n```\ntype\nTSalesInvoiceForm = class(TForm)\n...\nprocedure ButtonPrintInvoiceClick(Sender:\
+  \ TObject);\nprivate\n...\nend;\n...\nprocedure TSalesInvoiceForm.ButtonPrintInvoiceClick(Sender:\
+  \ TObject);\nbegin\nfViewModel.PrintInvoice;\nend;\n...\nprocedure TSalesInvoiceForm.NotificationFromProvider(\n\
+  const notifyClass: INotificationClass);\n...\nbegin\nif notifyClass is TNotificationClass\
+  \ then\nbegin\ntmpNotifClass:=notifyClass as TNotificationClass;\nif actInvoiceItemsChanges\
+  \ in tmpNotifClass.Actions then\nUpdateInvoiceGrid;\nif actPrintingStart in tmpNotifClass.Actions\
+  \ then\nbegin\nAniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;\n\
+  LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;\nend;\nif actPrintingFinish\
+  \ in tmpNotifClass.Actions then\nbegin\nShowMessage('Invoice Printed');\nAniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;\n\
+  LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;\nself.Close;\nend;\nend;\n\
+  ...\nend;\n```\n\n7. 我们需要做的最后一件事情是更新 `MainForm` 中的总销售额数据。这一次，由 `InvoiceForm` 向 `MainForm`\
+  \ 发送消息来执行更新。在 ProSu 设计中，`InvoiceForm` 是提供者，`MainForm` 扮演订阅者的角色。\n8. 在 `View.InvoiceForm`\
+  \ 中，添加以下代码。同时，我们还需要在 `uses` 子句中声明 `Model.ProSu.Provider`。\n\n```\ntype\nTSalesInvoiceForm\
+  \ = class(TForm)\n...\nprivate\n...\nfProvider: IProviderInterface\n...\nprocedure\
+  \ UpdateMainBalance;\npublic\nproperty Provider: IProviderInterface read fProvider;\n\
+  end;\n...\nimplementation\nuses\n...,  Model.ProSu.Provider;\n...\nprocedure TSalesInvoiceForm.NotificationFromProvider(\n\
+  const notifyClass: INotificationClass);\n...\nbegin\nif notifyClass is TNotificationClass\
+  \ then\nbegin\ntmpNotifClass:=notifyClass as TNotificationClass;\nif actInvoiceItemsChanges\
+  \ in tmpNotifClass.Actions then\nUpdateInvoiceGrid;\nif actPrintingStart in tmpNotifClass.Actions\
+  \ then\nbegin\nAniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;\n\
+  LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;\nend;\nif actPrintingFinish\
+  \ in tmpNotifClass.Actions then\nbegin\nShowMessage('Invoice Printed');\nAniIndicatorProgress.Visible:=fViewModel.AniIndicatorProgressVisible;\n\
+  LabelPrinting.Visible:=fViewModel.LabelPrintingVisible;\nUpdateMainBalance;\nself.Close;\n\
+  end;\nend;\n...\nend;\n...\nprocedure TSalesInvoiceForm.SetViewModel(\nconst newViewModel:\
+  \ IInvoiceViewModelInterface);\nbegin\n...\nfProvider:=CreateProSuProviderClass;\n\
+  end;\nprocedure TSalesInvoiceForm.UpdateMainBalance;\nvar\ntmpNotificationClass:\
+  \ TNotificationClass;\nbegin\ntmpNotificationClass:=TNotificationClass.Create;\n\
+  tmpNotificationClass.Actions:=[actUpdateTotalSalesFigure];\nif Assigned(fProvider)\
+  \ then\nfProvider.NotifySubscribers(tmpNotificationClass);\ntmpNotificationClass.Free;\n\
+  end;\n```\n\n9. 最后，在 `View.MainForm` 中，让主表单订阅 `InvoiceForm` 的提供者，并直接从 `ViewModel`\
+  \ 中获取总销售额数据。\n\n![A371064_1_En_7_Figg_HTML.gif](img/A371064_1_En_7_Figg_HTML.gif)\n\
+  \n![A371064_1_En_7_Figf_HTML.gif](img/A371064_1_En_7_Figf_HTML.gif)\n\n最后一步是为取消按钮创建事件。这只是一个关闭\
+  \ `View.InvoiceForm` 的直接调用。\n\n```\ntype\nTSalesInvoiceForm = class(TForm)\n...\n\
+  procedure ButtonCancelClick(Sender: TObject);\nprivate\n...\nend;\n...\nprocedure\
+  \ TSalesInvoiceForm.ButtonCancelClick(Sender: TObject);\nbegin\nself.Close;\nend;\n\
+  ```\n\n### 总结\n\n至此，我们已经完成了基于 MVVM 方法的 `POSApp` 的开发。在本章中，我们从用户交互向前迈进了一步，探讨了 MVVM\
+  \ 范式、ProSu 模式以及 MVVM 各组件间双向消息交换如何帮助我们验证用户输入。我们实现了不同类型的验证，并评估了在需要完成涉及不同步骤的流程（例如打印发票）时，`View`\
+  \ 和 `ViewModel` 如何同步。\n\n**索引**  \nA, B, C, D, E, F, G, H  \nConcept2 性能监视器  \n\
+  I, J, K  \n发票表单  \n- 删除项目  \n- 模型  \n- 视图  \n- 视图模型  \n- 虚拟变量  \n- 模型  \n- 设置  \n\
+  - 视图  \n- 视图模型  \n\nL  \n遗留代码  \nM, N  \n主表单  \n- 虚拟变量  \n- 模型  \n- 视图  \n- 视图模型\
+  \  \n\n模型-视图-视图模型 (MVVM)  \n- 禁用和隐藏元素  \n- 输入验证  \n- 双向通信  \n- 用户交互  \n\n单体设计方案\
+  \  \nO  \n观察者模式  \nP, Q, R  \n表示模式  \n- MVC  \n- MVP  \n- MVVM  \n\n提供者-订阅者 (ProSu)\
+  \ 框架  \nS  \n关注点分离 (SoC)  \nT, U  \n三层应用架构  \n- 业务层  \n- 数据访问层  \n- 表示层  \n\n三层应用架构与\
+  \ MVC  \n三层应用架构与 MVP  \n三层应用架构与 MVVM  \nV, W, X, Y, Z  \n视图逻辑  \n视图状态\n"

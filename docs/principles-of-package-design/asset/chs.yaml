@@ -1,0 +1,2040 @@
+- '
+
+  '
+- "# 包设计原则\n\n## 为代码复用做好准备\n\n### 马蒂亚斯·诺巴克\n\n本书可在 [`leanpub.com/principles-of-package-design`](http://leanpub.com/principles-of-package-design)\
+  \ 购买\n\n该版本于 2015 年 3 月 31 日发布\n\n![出版商标识](img/leanpub-logo.png)\n\n* * * * *\n\n\
+  这是一本 [Leanpub](http://leanpub.com) 书籍。Leanpub 通过精益出版流程为作者和出版商赋能。[精益出版](http://leanpub.com/manifesto)是一种使用轻量级工具和多次迭代来发布进行中的电子书的行为，旨在获取读者反馈、调整方向直至找到正确的书籍，并在此过程中建立影响力。\n\
+  \n* * * * *\n\n© 2013 - 2015 马蒂亚斯·诺巴克\n\n献给崭新而生\n且早已熟悉的生活\n\n\n```markdown\n# 目录\n\
+  \n* 引言\n  * 现状\n  * 内容概览\n  * 关于代码示例的说明\n  * 致谢\n* 类设计\n  * 引言\n    * SOLID 原则\n\
+  \    * 为什么要遵循这些原则？\n    * 为变化做准备\n  * 单一职责原则\n    * 一个职责过多的类\n    * 职责是变更的原因\n \
+  \   * 重构：使用协作者类\n    * 单一职责的优势\n    * 前瞻：共同封闭原则\n  * 开闭原则\n    * 一个对扩展关闭的类\n   \
+  \ * 重构：抽象工厂\n    * 重构：使抽象工厂对扩展开放\n    * 重构：多态\n    * 结论\n      * 包需要可扩展的类\n  * 里氏替换原则\n\
+  \    * 违反：派生类未实现所有方法\n    * 违反：不同的替代者返回不同类型的对象\n    * 违反：派生类对方法参数的限制更少\n    * 违反：暗中指定更具体的类型\n\
+  \    * 结论\n  * 接口隔离原则\n    * 违反：泄漏的抽象\n      * 重构：创建独立的接口并使用多重继承\n        * 我们做了什么？\n\
+  \    * 违反：多个用例\n      * 重构：独立的接口与多重继承\n    * 违反：没有接口，只有类\n      * 隐式接口中的隐式变更\n \
+  \     * 重构：添加头接口和角色接口\n  * 依赖反转原则\n    * 依赖反转示例：FizzBuzz 生成器\n      * 使`FizzBuzz`类对扩展开放\n\
+  \      * 从`FizzBuzz`类中移除特异性\n    * 违反：高层类依赖于低层类\n      * 重构：抽象和具体都应依赖于抽象\n    *\
+  \ 违反：一个类依赖于另一个包中的类\n      * 解决方案：添加抽象并通过组合移除依赖\n    * 结论\n      * 前瞻：抽象依赖\n* 包设计\n\
+  \  * 内聚性原则\n    * 成为一名程序员\n      * 最难的部分\n    * 内聚性\n      * 类设计原则有利于内聚性\n     \
+  \ * 包设计原则，第一部分：内聚性\n  * 发布/复用等价原则\n    * 对包进行版本控制\n    * 添加包定义文件\n    * 使用语义化版本控制\n\
+  \      * 为向后兼容设计\n        * 经验法则\n          * 不要丢弃任何东西\n          * 重命名时，添加代理\n\
+  \          * 仅在参数列表末尾添加参数，并赋予默认值\n          * 方法不应有副作用\n          * 依赖版本应宽松\n  \
+  \        * 使用对象而非原始值\n          * 使用私有对象属性和方法进行信息隐藏\n          * 使用对象工厂\n      \
+  \    * 等等\n    * 添加元数据文件\n      * 自述文件和文档\n        * 安装与配置\n        * 用法\n     \
+  \   * 扩展点\n        * 局限（可选）\n      * 许可证\n      * 变更日志\n    * 质量控制\n      * 从用户视角看质量\n\
+  \      * 包维护者需要做什么\n        * 添加测试\n    * 结论\n  * 共同复用原则\n    * 违反该原则的迹象\n     \
+  \ * 功能分层\n        * 明显的分层\n        * 模糊的分层\n      * 只有在安装……时才能使用的类\n        * 建议的重构\n\
+  \        * 包应该是“可链接的”\n        * 更清晰的发布\n      * 额外功能\n        * 建议的重构\n       \
+  \ * 子包\n    * 结论\n      * 指引性问题\n      * 何时应用该原则\n      * 何时违反该原则\n      * 为何不应违反该原则\n\
+  \  * 共同封闭原则\n    * 依赖项之一发生变更\n      * Assetic\n    * 应用层发生变更\n      * FOSUserBundle\n\
+  \    * 业务层面发生变更\n      * Sylius\n    * 内聚性原则的张力三角\n  * 耦合原则\n    * 耦合\n  * 无环依赖原则\n\
+  \    * 耦合：发现依赖\n      * 包耦合的不同方式\n        * 组合\n        * 继承\n        * 实现\n   \
+  \     * 使用\n        * 创建\n        * 函数\n        * 不应考虑：全局状态\n      * 可视化依赖\n   \
+  \ * *无环依赖原则*\n      * 令人头疼的循环\n      * 包依赖图中的循环\n        * 依赖解析\n        * 发布管理\n\
+  \        * 真的有那么糟糕吗？\n    * 打破循环的解决方案\n      * 一些伪循环及其消除\n      * 一些真实循环及其消除\n \
+  \       * 依赖反转\n        * 控制反转\n          * 中介者模式\n          * 责任链模式\n         \
+  \ * 中介者与责任链结合：事件系统\n    * 结论\n  * 稳定依赖原则\n    * 稳定性\n    * 并非所有包都能高度稳定\n    * 不稳定的包应只依赖于更稳定的包\n\
+  \    * 衡量稳定性\n    * 降低不稳定性，提高稳定性\n    * 违反：你的稳定包依赖于一个第三方不稳定包\n      * 解决方案：使用依赖反转\n\
+  \    * 一个包可能既负责任又不负责任\n    * 结论\n  * 稳定抽象原则\n    * 稳定性与抽象程度\n    * 如何判断一个包是否是抽象的\n\
+  \      * `A`度量\n    * 抽象事物应属于稳定包\n    * 抽象程度随稳定性增加而提高\n    * 主序列\n    * 包的类型\n \
+  \     * 具体、不稳定的包\n      * 抽象、稳定的包\n      * 奇怪的包\n    * 结论\n  * 结论\n    * 创建包是困难的\n\
+  \      * 小规模复用\n      * 大规模复用\n      * 拥抱软件多样性\n      * 组件复用是可能的，但需要更多工作\n    *\
+  \ 创建包是可行的\n      * 降低“三的规则”第一条的影响\n      * 降低“三的规则”第二条的影响\n    * 创建包很容易？\n* 附录\n\
+  \  * 附录一：完整的`Page`类\n```\n\n\n## 引言\n\n## 现状\n\n本书假设你是一名每天编写面向对象代码的开发者。在设计新类时，你不断问自己（或同事）：这个方法属于这里吗？这个类知道……可以吗？我需要为这个类定义接口吗？返回数组对其他类重要吗？应该返回`null`还是`false`？\n\
+  \n在处理一个类时，你必须做出许多设计决策。幸运的是，也有很多智者写过关于类设计的文章，他们的想法能帮助你做出这些决策。想想 SOLID 原则、得墨忒耳法则、设计模式，以及封装、数据隐藏、继承、组合等概念。如果你喜欢阅读这些主题，可能已经对此了解颇深。但即使不熟悉，你也可能凭借某种编程直觉应用其中许多原则。\n\
+  \n因此，你对类设计驾轻就熟。你创建的类合情合理：它们包含你期望的内容，不多不少。你可以查看类的代码并明白其意图。但现在，一些设计良好的类开始聚集在一起。它们形成小的代码聚合体，这些聚合体要么涵盖相同主题，要么以相似方式操作，要么与相同的第三方代码耦合。它们彼此关联，所以你将它们放在同一目录或同一命名空间中。换句话说，你正在创建它们的**包**。\n\
+  \n就像你非常注重类设计方式一样，你立即开始对自己创建的包设计提出一些问题：我能把这个类放进同一个包吗？还是应该新建一个包？这个包是否太大而需要拆分？包 A 依赖包\
+  \ B 可以吗？\n\n遗憾的是，许多开发者对这些问题没有明确答案。他们在包设计时使用各种不同的规则。这些规则是 GitHub 讨论的结果，或者更糟：它们基于知名开源项目首席开发者的直觉。但猜测如何进行包设计完全没必要。我们不必反复发明包设计原则。我们可以站在巨人的肩膀上。\n\
+  \n其中一位巨人是罗伯特·C·马丁，我非常钦佩他，因为他清晰有力地阐述了应指导你作为软件开发人员工作的原则，无论涉及[代码](http://www.amazon.com/Clean-Code-Handbook-Software-Craftsmanship/dp/0132350882)质量，还是你作为软件创造者[个人](http://www.amazon.com/The-Clean-Coder-Professional-Programmers/dp/0137081073)的品质。\n\
+  \n罗伯特曾多次撰文阐述包（或“组件”）设计原则。我第一次了解这些原则是在阅读[butunclebob.com](http://butunclebob.com/ArticleS.UncleBob.PrinciplesOfOod)上可供下载的文章时。随后，我在[cleancoders.com](https://cleancoders.com)上观看了他关于组件设计的视频，他以更紧迫的方式再次解释了相同的原则。\n\
+  \n这些包设计原则实际上并不难理解（事实上，它们比类设计的 SOLID 原则更直接）。它们为以下问题提供了答案：\n\n*   哪些类属于包内，哪些不属于？\n\
+  *   哪些包可以安全依赖，哪些不可以？\n*   我能为包用户做些什么以增强其易用性？\n*   我能为自己做些什么以保持包的可维护性？\n\n发现这些问题存在如此清晰的答案，促使我承担起这项工作：深入学习罗伯特·马丁阐述的这些包设计原则，然后以更广泛的方式解释和讨论它们。\n\
+  \n我认为了解这些包设计原则对你大有裨益。如果你从未创建过包，从一开始就会知道哪些原则应指导你的包设计决策。如果你已经创建过一些甚至许多包，你将能利用设计原则修复现有包的设计问题，并使下一个包更出色。\n\
+  \n## 内容概览\n\n本书大部分篇幅涵盖包设计原则。但首先我们必须考虑包的内容：类和接口。你设计它们的方式会对它们最终所在包的特性产生重大影响。因此，在考虑包设计原则本身之前，我们首先需要审视指导类设计的原则。这些就是所谓的*SOLID\
+  \ 原则*。该缩写词中每个字母代表不同的原则，我们将在本书第一部分简要（重新）回顾它们。\n\n本书第二部分（主要部分）涵盖包设计的六大原则。前三个是关于*内聚性*的。类的内聚性涉及哪些*方法*属于一个*类*，而包的内聚性涉及哪些*类*属于一个*包*。*包内聚原则*告诉你哪些类应放在同一个包中、何时拆分包，以及一组类是否首先可以被视为一个“包”。\n\
+  \n后三个包设计原则是关于*耦合性*的。耦合在类层面很重要，因为大多数类单独存在毫无用处。它们需要其他类来协作。像*依赖反转原则*这样的类设计原则有助于你编写松散耦合的类。但是，当一个类的依赖关系位于其自身包之外时，你需要一种方法来判断将该包耦合到另一个包是否安全。*包耦合原则*将帮助你选择正确的依赖关系。它们还将帮助你识别并避免包依赖关系图中的错误方向。\n\
+  \n## 关于代码示例的说明\n\n请允许我对本书中的代码示例做一些简要说明。尽管本书试图保持编程语言无关性，但代码示例是用 PHP 编写的。这是我最熟悉的编程语言，对我来说很方便。然而，如果你更熟悉其他编程语言，理解起来也完全没问题。\n\
+  \n示例代码不应被视为“可用于生产环境”。它们只是试图传达一些技术要点。你不应将其复制/粘贴到你的项目中（大多数情况下甚至无法正常执行）。\n\n在许多地方，我使用`...`缩写代码示例，特别是当具体语句与示例无关时。为了简洁清晰，我在后续同一代码的修改版本中尽可能少地重复代码。\n\
+  \n最后一点说明：当代码示例包含接口时，其名称始终带有后缀`Interface`。我个人认为这不是最佳实践，但我还是这样做了，因为这样更容易记住哪些是类，哪些是接口。\n\
+  \n\n"
+- '# 致谢
+
+
+  在深入探讨本书主题之前，请允许我先向几位特别的人士致以谢意。首先要感谢罗伯特·马丁，本书的诸多思想都源于他的贡献。他鼓励我进一步投入精力完成这本书。此外，还有许多人通过审阅为我提供了宝贵的反馈，包括布赖恩·芬顿、凯文·阿彻、路易斯·科尔多瓦、马克·巴多拉托、马泰斯·范·里特肖滕、理查德·佩雷斯、罗尔夫·巴宾、罗斯·塔克、塞巴斯蒂安·斯托克、托马斯·肖恩和彼得·雷姆。其中特别要提及的审阅者是彼得·鲍尔，他针对内容与语言都提出了详细的建议。他还提出了一个绝妙的构想，将这本最初仅针对
+  PHP 的书籍，转变为对*每一位*软件开发者都具有价值与实用性的读物。
+
+
+  尽管本书与编程语言无关，但我仍要感谢我所属的特定社群：PHP 社群。感谢你们每一位的卓越贡献——为所有人提供优质的阅读材料、每日的见解分享、友好的邀约以及大量优秀的代码。
+
+
+  最后，感谢莉斯、卢卡斯和朱莉娅。感谢你们允许我暂时放下家庭事务，独自完成这本书的写作。也感谢你们在我重新回归时，总是给予我温暖的拥抱。
+
+
+  '
+- "# 类设计\n\n## 引言\n\n### SOLID 原则\n\n像你我这样的开发者需要借助一些原则来辅助决策：我们每天、每时每刻都面临着无数的选择。因此，如果存在一些我们认为是正确的原则，我们很乐意遵循它们。原则是指导方针，或是“你应该做的事”。它们并非强制性的命令。你并非*必须*遵循这些原则，但理论上你*应该*这样做。\n\
+  \n在创建类时，有许多你应该遵循的指导方针，例如：选择描述性强的名称、控制变量数量、少用控制结构等。但这些实际上属于通用的编程准则。它们能让你的代码保持可读性、可理解性，从而更易维护。同时，这些准则相当具体，因此你的团队可能会对其严格执行（例如“每个方法内最多两层缩进”、“最多三个实例变量”等）。\n\
+  \n在这些通用编程准则之外，还有一些更深入的、可应用于类设计的原则。这些原则威力强大，但在大多数情况下较为抽象，因此很难严格贯彻。每个原则都会带来一定的讨论空间。此外，并非所有原则都能或应该一直应用（这一点与通用编程准则不同：若不遵守通用准则，你的代码很快便会开始阻碍你）。\n\
+  \n我提到的这些原则被命名为\"SOLID 原则\"，由罗伯特·马丁提出。在接下来的章节中，我将对每个原则进行简要概述。尽管 SOLID 原则关注的是类的设计，但在本书中讨论它们仍然恰如其分，因为类设计的原则与我们将在第二部分讨论的包设计原则是相互呼应的。\n\
+  \n### 为何要遵循这些原则？\n\n当你学习 SOLID 原则时，可能会问自己：我为什么要坚持遵循它们？以*开闭原则*为例：“你应该能够在不修改类的情况下扩展其行为。”实际上，为什么要这样？通过打开一个类的文件并做出修改来改变其行为，难道就那么糟糕吗？或者以*依赖反转原则*为例，它指出：“要依赖抽象，而非具体实现。”这又是为什么？依赖具体实现有什么不对吗？\n\
+  \n当然，在接下来的章节中，我会悉心向你解释为何应该运用这些原则，以及不遵循它们会带来什么后果。但在你深入阅读之前，我需要先阐明一点：类设计的 SOLID 原则旨在让你的代码库为未来的变更做好准备。你希望这些变更是局部的而非全局的，是微小的而非重大的。\n\
+  \n### 为变更做好准备\n\n不妨思考一下这个问题：为什么你希望尽可能少地对现有代码进行改动，并且每次改动的幅度尽可能小？首先，任何一次改动都可能存在破坏整个系统的风险。其次，每次修改现有类都需要投入时间：既要理解它原本的功能，又要确定在何处添加或删除代码行。此外，修改该类已有的单元测试也会增加额外负担。更重要的是，每次变更都可能需要经过审核流程，可能要求重新构建整个系统，甚至需要其他团队更新他们的系统来适应这些变化。\n\
+  \n这几乎会让我们得出一个结论：我们不想修改现有代码。然而，一概拒绝变更就太过极端了。大多数真实业务会随着时间大幅变化，其软件需求亦然。因此，作为一名软件开发者，你需要学会拥抱变化。为了让自身能够更轻松地应对快速变化的需求，你需要让你的代码为此做好准备。幸运的是，有很多方法可以实现这一点，而这些方法都可以从以下五个\
+  \ SOLID 类设计原则中提炼出来。\n\n## 单一职责原则\n\n*单一职责原则*指出：\n\n> 一个类应该只有一个，也只能有一个，需要变更的理由。\n\
+  \n这里有一个奇妙的跳跃——从原则讨论“职责”转向了解释“需要变更的理由”。其实这并不奇怪，只要你思考一下便会明白：每一项职责本身就是一种需要变更的理由。\n\n\
+  ### 职责过多的类\n\n让我们来看一个具体的、可能很熟悉的例子：一个用于向新用户发送确认邮件的类。它有一些依赖项，例如用于渲染邮件正文的模板引擎、用于翻译邮件主题的翻译器，以及实际发送邮件的邮件发送器。这些依赖项都通过其接口进行注入（这样做是好的，参见依赖反转原则）：\n\
+  \n```\nclass ConfirmationMailMailer\n{\n    private $templating;\n    private $translator;\n\
+  \    private $mailer;\n\n    public function __construct(\n        TemplatingEngineInterface\
+  \ $templating,\n        TranslatorInterface $translator,\n        MailerInterface\
+  \ $mailer\n    ) {\n        $this->templating = $templating;\n        $this->translator\
+  \ = $translator;\n        $this->mailer = $mailer;\n    }\n\n    public function\
+  \ sendTo(User $user)\n    {\n        $message = $this->createMessageFor($user);\n\
+  \n        $this->sendMessage($message);\n    }\n\n    private function createMessageFor(User\
+  \ $user)\n    {\n        $subject = $this\n            ->translator\n          \
+  \  ->translate('Confirm your mail address');\n\n        $body = $this\n        \
+  \    ->templating\n            ->render('confirmationMail.html.tpl', [\n       \
+  \         'confirmationCode' => $user->getConfirmationCode()\n            ]);\n\n\
+  \        $message = new Message($subject, $body);\n\n        $message->setTo($user->getEmailAddress());\n\
+  \n        return $message;\n    }\n\n    private function sendMessage(MessageInterface\
+  \ $message)\n    {\n        $this->mailer->send($message);\n    }\n}\n```\n\n![初始状态](img/single-responsibility-principle----confirmation-mail-mailer.png)\n\
+  \n初始状态\n\n\n\n### 职责即是变更的原因\n\n当你向别人介绍这个类时，你会说它有两项工作，或者说两项职责：*创建*确认邮件，以及*发送*它。这两项职责同时也是它变更的两个原因。每当关于邮件创建或邮件发送的需求发生变化时，这个类就必须被修改。这也意味着，当其中任何一个职责需要变更时，整个类都需要被打开和修改，而其中大部分内容可能与所要求的变更本身毫无关系。\n\
+  \n由于修改现有代码是需要被避免，或至少要加以限制的事情（参见引言），而职责正是变更的原因，因此我们应该尽量最小化每个类的职责数量。这同时也最小化了该类需要被打开以进行修改的可能性。\n\
+  \n因为一个没有任何职责的类是一个毫无用处的类，所以在最小化职责数量方面，我们能做到的最好程度，就是将其减少到一个。于是便有了*单一*职责原则。\n\n| ![提示](img/leanpub_key.png)\
+  \ |\n\n### 识别违反单一职责原则的情况\n\n以下是可能违反*单一职责原则*的类的一些症状列表：\n\n- 该类有许多实例变量\n- 该类有许多公有方法\n\
+  - 该类的每个方法都使用了其他实例变量\n- 特定任务被委托给私有方法\n\n这些都是从该类中提取所谓的“协作类”的充分理由，从而将其部分职责委派出去，使其遵循单一职责原则。\n\
+  \n### 重构：使用协作类\n\n我们现在知道`ConfirmationMailMailer`做得太多，因此是一个负担。我们能够（并且在这种情况下应该）重构该类的方式是提取协作类。由于这个类是一个“邮件发送器”，我们让它保留*向用户发送消息*的职责。但我们将*创建消息*的职责提取出来。创建对象传统上需要用到“工厂”，因此我们引入`ConfirmationMailFactory`：\n\
+  \n```\nclass ConfirmationMailMailer\n{\n    private $confirmationMailFactory;\n\
+  \    private $mailer;\n\n    public function __construct(\n        ConfirmationMailFactory\
+  \ $confirmationMailFactory\n        MailerInterface $mailer\n    ) {\n        $this->confirmationMailFactory\
+  \ = $confirmationMailFactory;\n        $this->mailer = $mailer;\n    }\n\n    public\
+  \ function sendTo(User $user)\n    {\n        $message = $this->createMessageFor($user);\n\
+  \n        $this->sendMessage($message);\n    }\n\n    private function createMessageFor(User\
+  \ $user)\n    {\n        return $this->confirmationMailFactory->createMessageFor($user);\n\
+  \    }\n\n    private function sendMessage(MessageInterface $message)\n    {\n \
+  \       $this->mailer->send($message);\n    }\n}\n\nclass ConfirmationMailFactory\n\
+  {\n    private $templating;\n    private $translator;\n\n    public function __construct(\n\
+  \        TemplatingEngineInterface $templating,\n        TranslatorInterface $translator\n\
+  \    ) {\n        $this->templating = $templating;\n        $this->translator =\
+  \ $translator;\n    }\n\n    public function createMessageFor(User $user);\n   \
+  \ {\n        /*\n         * 基于给定的 User 创建 MessageInterface 的实例\n         */\n  \
+  \      $message = ...;\n\n        return $message;\n    }\n}\n```\n\n现在，确认邮件的创建逻辑已经被妥善地放在了`ConfirmationMailFactory`中。如果能为这个工厂类定义一个接口就更好了，但目前这样也没问题。\n\
+  \n![引入`ConfirmationMailFactory`](img/single-responsibility-principle----confirmation-mail-factory.png)\n\
+  \n引入`ConfirmationMailFactory`\n\n## 单一职责的优势\n\n作为重构到单一职责的附带效果，这两个类都更容易测试了。你现在可以分别测试这两项职责。通过测试`ConfirmationMailFactory`的`createMessageFor()`方法，可以验证所创建消息的正确性。而现在测试`ConfirmationMailMailer`的`sendTo()`方法也相当容易，因为你可以模拟整个消息创建过程，只专注于发送消息。\n\
+  \n总的来说，你会注意到单一职责的类更容易测试。单一职责会使类更小，因此你只需编写更少的测试就能覆盖这个类。这对你的大脑来说更容易理解。此外，这些小类会拥有更少的私有方法，而私有方法的效果需要在单元测试中进行验证。\n\
+  \n最后，更小的类也更易于维护：更容易理解它们的目的，并且所有的实现细节都在它们应该归属的地方：即负责它们的类中。\n\n## 小小展望：共同封闭原则\n\n\
+  虽然*单一职责原则*应应用于类，但在略有不同的方式下，它也应用于类的组合（也称为*包*）。在包设计的语境中，“只有一个变更原因”变成了“对同一类变更封闭”。对应的包原则称为*共同封闭原则*。\n\
+  \n一个有点夸张的不遵循*共同封闭原则*的例子，是一个既知道如何连接 MySQL 数据库，又知道如何生成 HTML 页面的包。这样的包有太多职责，会因各种原因被打开（即修改）。对于这样的包，解决方案是将它们拆分成更小的包，每个包职责更少，因此变更的原因也更少。\n\
+  \n类的*单一职责原则*和包的*共同封闭原则*之间还有一个有趣的相似之处，我想在此快速提及：在大多数情况下，遵循这些原则会减少类（及包）之间的耦合。\n\n当一个类有很多职责时，它很可能也有许多依赖关系。为了完成其目标，它可能会通过构造函数参数注入许多对象。例如，`ConfirmationMailMailer`需要一个翻译服务、一个模板引擎和一个邮件发送器来创建并发送确认邮件。通过依赖这些对象，它直接与它们耦合。当我们应用*单一职责原则*并将创建消息本身的职责移交给一个新类`ConfirmationMailFactory`时，我们减少了`ConfirmationMailMailer`的依赖数量，从而降低了它的耦合度。\n\
+  \n同样的情况也适用于*共同封闭原则*。当一个包有很多依赖关系时，它与每个依赖都紧密耦合，这意味着其中一个依赖发生变化很可能也需要该包发生变化。对包应用*共同封闭原则*意味着减少包需要变更的原因。移除依赖关系，或将它们延迟到其他包，是实现这一目标的一种方式。\n\
+  \n"
+- "# 开闭原则\n\n*开闭原则*指出：\n\n> 你应该能够扩展一个类的行为，而无需修改它。\n\n同样，从原则的名称到其解释需要做一个小的语言跳跃：当一段代码的行为可以*无需*修改而轻松改变时，这段代码可以被视为对扩展“开放”。无需实际修改即可改变代码行为这一事实，使其对修改“封闭”。\n\
+  \n\n\n### 对扩展关闭的类\n\n看看下面的 `GenericEncoder` 类。注意 `encodeToFormat()` 方法中的分支结构，它根据\
+  \ `$format` 参数的值来选择正确的编码器：\n\n```\nclass GenericEncoder\n{\n    public function\
+  \ encodeToFormat($data, $format)\n    {\n        if ($format === 'json') {\n   \
+  \         $encoder = new JsonEncoder();\n        } elseif ($format === 'xml') {\n\
+  \            $encoder = new XmlEncoder();\n        } else {\n            throw new\
+  \ InvalidArgumentException('Unknown format');\n        }\n\n        $data = $this->prepareData($data,\
+  \ $format);\n\n        return $encoder->encode($data);\n    }\n}\n```\n\n![初始情况](img/open-closed-principle----generic-encoder.png)\n\
+  \n初始情况\n\n假设你想用 `GenericEncoder` 将数据编码为当前不支持的 Yaml 格式。显而易见的解决方案是为此创建一个 `YamlEncoder`\
+  \ 类，然后在现有的 `encodeToFormat()` 方法中添加一个额外的条件分支：\n\n```\nclass GenericEncoder\n{\n\
+  \    public function encodeToFormat($data, $format)\n    {\n        if (...) {\n\
+  \            ...\n        } elseif (...) {\n            ...\n        } elseif ($format\
+  \ === 'yaml') {\n            $encoder = new YamlEncoder();\n        } else {\n \
+  \           ...\n        }\n        ...\n    }\n}\n```\n\n不难想象，每次你想添加另一种格式的编码器时，`GenericEncoder`\
+  \ 类本身都需要被*修改*：不修改其代码，就无法改变其行为。这就是为什么 `GenericEncoder` 类不能被视作*对扩展开放*且*对修改关闭*。\n\n\
+  让我们看看同一个类的 `prepareData()` 方法。就像 `encodeToFormat()` 方法一样，它也包含了一些格式特定的逻辑：\n\n```\n\
+  class GenericEncoder\n{\n    public function encodeToFormat($data, $format)\n  \
+  \  {\n        ...\n        $data = $this->prepareData($data, $format);\n       \
+  \ ...\n    }\n\n    private function prepareData($data, $format)\n    {\n      \
+  \  switch ($format) {\n            case 'json':\n                $data = $this->forceArray($data);\n\
+  \                $data = $this->fixKeys($data);\n                // 贯通\n       \
+  \     case 'xml':\n                $data = $this->fixAttributes($data);\n      \
+  \          break;\n            default:\n                throw new InvalidArgumentException(\n\
+  \                    'Format not supported'\n                );\n        }\n\n \
+  \       return $data;\n    }\n}\n```\n\n`prepareData()` 方法也是*对扩展关闭*代码的另一个典型例子，因为*不可能*在无需修改代码的情况下增加对其他格式的支持。此外，这类\
+  \ switch 语句不利于维护。当你需要修改这段代码时（例如引入新格式），你很可能会引入一些代码重复，或者仅仅因为忽略了\"贯通\"情况而犯错。\n\n###\
+  \ 重构：抽象工厂\n\n我们想要修复这种糟糕的设计，它迫使我们不断深入 `GenericEncoder` 类来修改格式特定的行为。我们首先需要将解析格式对应编码器的职责委托给其他类。当你将职责视为变更的原因时（参见前一章），这一点就完全讲得通了：查找正确的格式特定编码器的逻辑是容易变动的，因此最好将此职责转移到另一个类。\n\
+  \n这个新类正可以是\"抽象工厂\"设计模式的一个实现。其抽象性体现在它的 `create()` 方法被约束为返回一个给定接口的实例。我们不关心它的具体类；我们只想获取一个具有\
+  \ `encode($data)` 方法的对象。因此，我们需要为这类格式特定的编码器定义一个接口：\n\n```\n/**\n * 格式特定编码器的接口\n */\n\
+  interface EncoderInterface\n{\n    /**\n     * 对给定数据进行编码\n     *\n     * @param\
+  \ mixed $data\n     * @return string\n     */\n    public function encode($data);\n\
+  }\n```\n\n现在确保每个现有的格式特定编码器都实现了这个接口：\n\n```\nclass JsonEncoder implements EncoderInterface\n\
+  {\n    ...\n}\n\nclass XmlEncoder implements EncoderInterface\n{\n    ...\n}\n\n\
+  class YamlEncoder implements EncoderInterface\n{\n    ...\n}\n```\n\n![引入 `EncoderInterface`](img/open-closed-principle----encoder-interfaces.png)\n\
+  \n引入 `EncoderInterface`\n\n现在我们可以将格式特定编码器的创建逻辑转移到一个仅负责此职责的类中。我们将其命名为 `EncoderFactory`：\n\
+  \n```\nclass EncoderFactory\n{\n    public function createForFormat($format)\n \
+  \   {\n        if ($format === 'json') {\n            return new JsonEncoder();\n\
+  \        } elseif ($format === 'xml') {\n            return new XmlEncoder();\n\
+  \        } elseif (...) {\n            ...\n        }\n\n        throw new InvalidArgumentException('Unknown\
+  \ format');\n    }\n}\n```\n\n然后我们必须确保 `GenericEncoder` 不再创建任何格式特定的编码器。相反，它应该将此工作委托给通过构造函数参数接收的\
+  \ `EncoderFactory`：\n\n```\nclass GenericEncoder\n{\n    private $encoderFactory;\n\
+  \n    public function __construct(\n        EncoderFactory $encoderFactory\n   \
+  \ ) {\n        $this->encoderFactory = $encoderFactory;\n    }\n\n    public function\
+  \ encodeToFormat($data, $format)\n    {\n        $encoder = $this->encoderFactory->createForFormat($format);\n\
+  \n        $data = $this->prepareData($data, $format);\n\n        return $encoder->encode($data);\n\
+  \    }\n}\n```\n\n通过将对正确编码器的创建职责交由编码器工厂负责，`GenericEncoder` 现在遵循了*单一职责原则*。\n\n使用编码器工厂来获取给定格式的正确编码器，意味着添加一个额外的格式特定编码器不再需要修改\
+  \ `GenericEncoder` 类。我们需要修改的是 `EncoderFactory` 类。\n\n但当我们审视 `EncoderFactory` 时，发现其中仍然存在一份硬编码的支持格式及其对应编码器的列表，甚至更糟，类名也是硬编码的。这意味着\
+  \ `EncoderFactory` 现在是*对扩展关闭的*。因此它违反了*开闭原则*。\n\n| ![问题](img/leanpub_question-circle.png)\
+  \ |\n\n\n\n### 快速重构机会：动态类名？\n\n这里似乎有一些唾手可得的机会，正等待被利用。你可能已经注意到，在 `switch` 语句中存在显著的对称性：对于\
+  \ `json` 格式返回了一个 `JsonEncoder` 实例，对于 `xml` 格式则返回了一个 `XmlEncoder`，以此类推。如果你的编程语言像\
+  \ PHP 一样支持动态类名，这可以轻松重构为不再硬编码的形式：\n\n```\n$class = ucfirst(strtolower($format)) .\
+  \ 'Encoder';\nif (!class_exists($class)) {\n    throw new InvalidArgumentException('Unknown\
+  \ format');\n}\n```\n\n是的，这实际上是等效的代码。它更短，并且消除了对 `switch` 语句的需求。它甚至引入了一点灵活性：为了扩展其行为，你不再需要修改代码。对于\
+  \ Yaml 格式的新编码器，我们只需要创建一个遵循命名约定的新类：`YamlEncoder`。仅此而已。然而，使用动态类名来使类像这样可扩展会引入一些新问题，并且无法修复一些现有的问题：\n\
+  \n-   引入命名约定仅为你作为代码维护者提供了一些灵活性。当其他人想添加对新格式的支持时，他们必须将类放入你的命名空间中，这虽然可行，但不够用户友好。\n\
+  -   一个更大的问题是：创建逻辑仍然被简化为 `new ...()`。例如，如果某个编码器类存在依赖项，则无法注入这些依赖项（例如作为构造函数参数）。我们将在下文讨论这个问题。\n\
+  \n### 重构：让抽象工厂对扩展开放\n\n我们可以采取的第一步是通过为编码器工厂定义一个接口来应用 *依赖倒置原则*：\n\n```\ninterface\
+  \ EncoderFactoryInterface\n{\n    /**\n     * 为给定格式创建一个编码器\n     *\n     * @param\
+  \ string $format\n     * @return EncoderInterface\n     */\n    public function\
+  \ createForFormat($format);\n}\n```\n\n我们已经拥有的 `EncoderFactory` 应该实现这个新接口，并且 `GenericEncoder`\
+  \ 的构造函数参数应该将接口作为类型提示：\n\n```\nclass EncoderFactory implements EncoderFactoryInterface\n\
+  {\n    ...\n}\n\nclass GenericEncoder\n{\n    public function __construct(\n   \
+  \     EncoderFactoryInterface $encoderFactory\n    ) {\n        ...\n    }\n   \
+  \ ...\n}\n```\n\n通过这样做，我们添加了第一个扩展点：如果将来有任何开发者想要更改编码器创建逻辑，他们不必被迫修改现有类。只需实现 `EncoderFactoryInterface`，并将他们自己的编码器工厂实现作为\
+  \ `GenericEncoder` 的构造函数参数提供即可。\n\n![引入 EncoderFactoryInterface](img/open-closed-principle----encoder-factory.png)\n\
+  \n引入 `EncoderFactoryInterface`\n\n尽管这是朝着编写对扩展开放、对修改关闭的类迈出的第一步，但仅仅为了支持另一种格式而重新实现\
+  \ `EncoderFactoryInterface` 似乎有些低效。当一种新格式出现时，我们希望继续使用同一个旧的 `EncoderFactory`，但又希望在不触及类本身代码的情况下支持新格式。此外，如果某个编码器需要另一个对象来完成其任务，目前也无法将该对象作为构造函数参数提供，因为每个编码器的*创建逻辑*都被硬编码在\
+  \ `EncoderFactory` 类中。\n\n换句话说，如果不修改 `EncoderFactory` 类，就无法扩展或更改其行为：编码器工厂决定为任何给定格式创建哪个编码器以及如何创建的逻辑无法从外部更改。但将这种逻辑移出\
+  \ `EncoderFactory` 类相当容易，从而使该类对扩展开放。\n\n有几种方法可以使像 `EncoderFactory` 这样的工厂对扩展开放。我选择将专门的工厂注入到\
+  \ `EncoderFactory` 中：\n\n```\nclass EncoderFactory implements EncoderFactoryInterface\n\
+  {\n    private $factories = array();\n\n    /**\n     * 注册一个可调用对象，该对象为给定格式返回\n \
+  \    * EncoderInterface 的实例。\n     *\n     * @param string $format\n     * @param\
+  \ callable $factory\n     */\n    public function addEncoderFactory($format, callable\
+  \ $factory)\n    {\n        $this->factories[$format] = $factory;\n    }\n\n   \
+  \ public function createForFormat($format)\n    {\n        $factory = $this->factories[$format];\n\
+  \n        // 该工厂是一个可调用对象\n        $encoder = $factory();\n\n        return $encoder;\n\
+  \    }\n}\n```\n\n对于每种格式，都可以注入一个 [可调用对象](http://www.php.net/manual/en/language.types.callable.php)。`createForFormat()`\
+  \ 方法接收该可调用对象，调用它，并将其返回值用作给定格式的实际编码器。\n\n这种完全动态且可扩展的实现允许开发者添加任意数量的特定于格式的编码器。注入特定于格式的编码器的方式如下：\n\
+  \n```\n$encoderFactory = new EncoderFactory();\n\n$encoderFactory->addEncoderFactory(\n\
+  \    'xml',\n    function () {\n        return new XmlEncoder();\n    }\n);\n\n\
+  $encoderFactory->addEncoderFactory(\n    'json',\n    function () {\n        return\
+  \ new JsonEncoder();\n    }\n);\n\n$genericEncoder = new GenericEncoder($encoderFactory);\n\
+  \n$data = ...;\n\n$jsonEncodedData = $genericEncoder->encode($data, 'json');\n```\n\
+  \n通过引入可调用工厂，我们使 `EncoderFactory` 免除了为每个编码器提供正确构造函数参数的责任。换句话说，我们将关于*创建逻辑*的知识推到了 `EncoderFactory`\
+  \ 之外，这使得它同时遵循了*单一职责原则*和*开闭原则*。\n\n\n\n### 重构：多态\n\n我们已经花费了一些精力为编码器实现了一个漂亮的抽象工厂，但\
+  \ `GenericEncoder` 在编码数据之前仍然有一个丑陋的 `switch` 语句来准备数据：\n\n```\nclass GenericEncoder\n\
+  {\n    private function prepareData($data, $format)\n    {\n        switch ($format)\
+  \ {\n            case 'json':\n                $data = $this->forceArray($data);\n\
+  \                $data = $this->fixKeys($data);\n                // 这里无需 break，继续执行\n\
+  \            case 'xml':\n                $data = $this->fixAttributes($data);\n\
+  \                break;\n            default:\n                throw new InvalidArgumentException(\n\
+  \                    '不支持的格式'\n                );\n        }\n\n        return $data;\n\
+  \    }\n}\n```\n\n我们应该把这个与格式相关的数据准备逻辑放到哪里？换句话说：在编码之前准备数据是*谁*的职责？是 `GenericEncoder`\
+  \ 应该做的事情吗？不，因为准备数据是与格式相关的，而不是通用的。是 `EncoderFactory` 吗？不，因为它只知道如何创建编码器。是某个特定格式的编码器吗？是的！它们最了解如何为自己的格式准备数据。\n\
+  \n因此，让我们通过向 `EncoderInterface` 添加一个 `prepareData($data)` 方法，并在 `GenericEncoder`\
+  \ 的 `encodeToFormat()` 方法中调用它，来将“准备数据”方法委托给具体的编码器：\n\n```\ninterface EncoderInterface\n\
+  {\n    public function encode($data);\n\n    /**\n     * 执行任何为编码数据做准备所需的操作。\n  \
+  \   *\n     * @param mixed $data\n     * @return mixed\n     */\n    public function\
+  \ prepareData($data);\n}\n\nclass GenericEncoder\n{\n    public function encodeToFormat($data,\
+  \ $format)\n    {\n        $encoder = $this->encoderFactory->createForFormat($format);\n\
+  \n        /*\n         * 准备数据现在由特定格式的编码器负责\n         */\n        $data = $encoder->prepareData($data);\n\
+  \n        return $encoder->encode($data);\n    }\n}\n```\n\n对于 `JsonEncoder`，代码会变成这样：\n\
+  \n```\nclass JsonEncoder implements EncoderInterface\n{\n    public function encodeToFormat($data,\
+  \ $format)\n    {\n        ...\n    }\n\n    public function prepareData($data)\n\
+  \    {\n        $data = $this->forceArray($data);\n        $data = $this->fixKeys($data);\n\
+  \n        return $data;\n    }\n}\n```\n\n这并非一个很好的解决方案，因为它引入了一种称为“时序耦合”的问题：在调用 `encodeToFormat()`\
+  \ 之前，你总是必须先调用 `prepareData()`。如果不这样做，你的数据可能无效且尚未准备好进行编码。\n\n因此，我们应该将准备数据的过程作为实际编码过程的一部分，放在特定格式的编码器内部。每个编码器应自行决定在编码之前是否需要以及如何准备提供的数据。\n\
+  \n```\nclass JsonEncoder implements EncoderInterface\n{\n    public function encode($data)\n\
+  \    {\n        $data = $this->prepareData($data);\n\n        return json_encode($data);\n\
+  \    }\n\n    private function prepareData($data)\n    {\n        ...\n\n      \
+  \  return $data;\n    }\n}\n```\n\n在这个场景中，`prepareData()` 方法是一个私有方法。它不是特定格式编码器公共接口的一部分，因为它只在内部使用。`GenericEncoder`\
+  \ 不再需要调用它。我们只需将其从 `EncoderInterface` 中移除，现在它暴露了一个非常简洁的 API：\n\n```\ninterface EncoderInterface\n\
+  {\n    public function encode($data);\n}\n```\n\n## 结论\n\n我们在本章开头使用的 `GenericEncoder`\
+  \ 非常具体。一切都是硬编码的，因此不修改它就无法改变其行为。我们首先将创建特定格式编码器的职责移出，交给编码器工厂。接着，我们通过为编码器工厂引入一个接口，应用了依赖反转原则。最后，我们使编码器工厂完全动态化：允许从外部注入新的特定格式编码器工厂，即无需修改编码器工厂本身的代码。\n\
+  \n最终，我们让 `GenericEncoder` 变得*真正*通用。当我们需要增加对另一种格式的支持时，不再需要修改其代码。我们只需在编码器工厂中注入另一个可调用对象即可。这使得两个类\
+  \ (`GenericEncoder` 和 `EncoderFactory`) 都*对扩展开放，对修改关闭*。\n\n| ![提示](img/leanpub_key.png)\
+  \ |\n\n##### 识别违反*开闭原则*的类\n\n以下是一些可能未对扩展开放的类的特征列表：\n\n* 该类包含用于确定策略的条件判断。\n* 在该类或相关类中，反复出现使用相同变量或常量的条件判断。\n\
+  * 该类包含对其他类或类名的硬编码引用。\n* 在该类内部，使用 `new` 操作符创建对象。\n\n|\n\n### 包需要可扩展的类\n\n在你的项目中，对每个类应用*开闭原则*将极大地有利于未来需求（或需求变更）的实现。当一个类的行为可以从外部改变，而无需修改其代码时，人们会觉得这样做很安全。他们不必担心会破坏某些东西，甚至无需修改该类已有的单元测试。\n\
+  \n对于包而言，*开闭原则*还有另一个重要意义。一个包会被用于许多不同的项目和不同的场景。这意味着包中的类不应过于具体，要为以不同方式实现细节留出空间。当行为*必须*具体化时（在某个点上，包必须对某些事情有明确的意见），应该能够在不实际修改代码的情况下改变该行为。尤其因为大多数情况下，用户如果不自行克隆并维护整个包，就无法修改这些代码。\n\
+  \n这就是为什么*开闭原则*非常有用，并且在设计注定要放入可复用包的类时，应广泛且慷慨地应用它。\n\n\n\n"
+- "# 里氏替换原则\n\n*里氏替换原则*可以表述为：\n\n> 派生类必须能够替换其基类。\n\n这个原则的有趣之处在于它包含了一个人名：里斯科夫（Liskov）。这是因为该原则最初是由芭芭拉·里斯科夫（Barbara\
+  \ Liskov）提出的（尽管措辞有所不同）。但除此之外，这里并没有令人意外之处；也没有巨大的概念跳跃。派生类（或通常所说的“子类”）能够替换其基类（或“父类”），这似乎是合乎逻辑的。当然，实际情况远不止于此。这个原则并不仅仅是对显而易见之事的陈述。\n\
+  \n剖析这个原则，我们认识到两个概念部分。首先，它涉及派生类和基类。其次，它涉及可替换性。\n\n好在，我们已经从经验中知道什么是*派生类*：它是扩展了某个其他类（即*基类*）的类。根据你所使用的编程语言，基类可以是具体类、抽象类或接口。如果基类是*具体类*，它没有任何“缺失”（也称为*虚*）方法。在这种情况下，派生类（或子类）会覆盖父类中已实现的其中一个或多个方法。另一方面，如果基类是*抽象类*，则存在一个或多个*纯虚方法*，这些方法必须由派生类实现。最后，如果基类的*所有*方法都是纯虚方法（即它们只有签名而没有方法体），那么通常将这种基类称为*接口*。\n\
+  \n```\n/**\n * 一个具体类，所有方法都已实现，但可被派生类覆盖\n */\nclass ConcreteClass\n{\n    public\
+  \ function implementedMethod()\n    {\n        ...\n    }\n}\n\n/**\n * 一个抽象类：某些方法需要由派生类实现\n\
+  \ */\nabstract class AbstractClass\n{\n    abstract public function abstractMethod();\n\
+  \n    public function implementedMethod()\n    {\n\n    }\n}\n\n/**\n * 一个接口：所有方法都需要由派生类实现\n\
+  \ */\ninterface AnInterface\n{\n    public function abstractMethod();\n}\n```\n\n\
+  现在我们全面了解了基类和派生类。但派生类要具有*可替换性*是什么意思呢？似乎存在很大的讨论空间。通常来说，可替换性意味着作为子类或实现接口的类要*行为良好*。那么“行为良好”就是指行为“符合预期”或“遵守约定”。\n\
+  \n将这两个概念结合起来，*里氏替换原则*指出，如果我们创建一个扩展了另一个类或实现了某个接口的类，那么它的行为必须符合预期。\n\n然而，“行为符合预期”这样的措辞仍然相当模糊。这就是为什么指出*里氏替换原则*的违反情况可能相当困难。在开发人员之间，对于某件事是否算违反该原则甚至可能存在分歧。有时这关乎个人品味。有时这取决于编程语言本身以及它为面向对象编程提供的构造。\n\
+  \n尽管如此，我们仍可以指出一些常见的错误实践，这些实践会导致类无法很好地替换其父类，或无法很好地实现接口。因此，尽管该原则本身是以肯定方式陈述的，但接下来我们将讨论一些反复出现的违反该原则的情况。这将让你了解，作为类或接口的替代品，*行为恶劣*意味着什么。这也会间接帮助你形成关于如何作为派生类*行为良好*的想法。\n\
+  \n## 违反情况：派生类未实现所有方法\n\n当一个类没有为其父类（或为此目的实现的接口）的所有方法提供适当的实现时，就明显违反了*里氏替换原则*。替代品未能完成其应做的所有事情，属于不良行为。以这个\
+  \ `FileInterface` 为例：\n\n```\ninterface FileInterface\n{\n    public function rename($name);\n\
+  \npublic function changeOwner($user, $group);\n}\n```\n\n很明显，文件总有文件名和所有者，并且两者都可以更改。但你可能也会想到，对于某些文件，更改所有者可能根本无法实现。例如，使用\
+  \ Dropbox 等云存储提供商存储的文件。如果我们为 `FileInterface` 创建一个 Dropbox 实现，就必须阻止用户尝试更改文件的所有者，因为这对\
+  \ Dropbox 文件来说根本行不通：\n\n```\nclass DropboxFile implements FileInterface\n{\n   \
+  \ public function rename($name)\n    {\n        ...\n    }\n\npublic function changeOwner($user,\
+  \ $group)\n    {\n        throw new BadMethodCallException(\n            'Dropbox\
+  \ 文件未实现此功能'\n        );\n    }\n}\n```\n\n像这样抛出异常应被视为替代品的不良行为：当有人调用 `DropboxFile`\
+  \ 的 `changeOwner()` 方法时，他们的整个应用程序可能会在没有预警的情况下崩溃。\n\n尽管如此，当用户使用的类是 `DropboxFile`\
+  \ 时，我们并不希望他们调用 `FileInterface::changeOwner()`。所以也许我们可以要求用户使用这样简单的条件检查来避免调用：\n\n\
+  ```\nif (!($file instanceof DropboxFile)) {\n    $file->changeOwner(...);\n}\n```\n\
+  \n这将防止 `changeOwner()` 内部抛出令人讨厌的异常。不幸的是，这不是一个可行的解决方案。这些代码很可能会在用户的整个代码库中重复出现，迅速成为他们的维护负担。\n\
+  \n除了抛异常，我们或许可以对无法更改 `DropboxFile` 所有者这一事实保持沉默。实现这个简单方案可能非常诱人：\n\n```\nclass DropboxFile\
+  \ implements FileInterface\n{\n    ...\n\npublic function changeOwner($user, $group)\n\
+  \    {\n        // 嘘... 这个功能不支持，但谁需要知道呢？\n    }\n}\n```\n\n不幸的是，我们不能这样做：更改文件的所有者是一个*重要操作*。毕竟这关系到安全。系统的其他部分可能依赖\
+  \ `DropboxFile::changeOwner()` 来*真正*更改文件的所有者，例如，使前所有者无法访问该文件。如果由于某种原因，对于给定类型的文件这不可能实现，那么应该通过其约定来明确说明。换句话说：它的接口不应提供那些让用户*误以为*此操作可行的功能。\n\
+  \n最佳解决方案是拆分接口（另请参阅*接口隔离原则*）。\n\n```\ninterface FileInterface\n{\n    public function\
+  \ rename($name);\n}\n\ninterface FileWithOwnerInterface extends FileInterface\n\
+  {\n    public function changeOwner($user, $group);\n}\n```\n\n这些接口共同构成了文件类型的层次结构。有由\
+  \ `FileInterface` 定义的通用文件类型（仅提供重命名文件的方法）。然后是文件的一个子类型，其所有者可以更改。定义了这些接口后，`DropboxFile`\
+  \ 类将只实现通用的 `FileInterface`：\n\n```\nclass DropboxFile implements FileInterface\n\
+  {\n    public function rename($name)\n    {\n        ...\n    }\n}\n```\n\n而任何其他支持更改所有权的文件类型，例如\
+  \ `LocalFile`，则实现 `FileWithOwnerInterface`：\n\n```\nclass LocalFile implements FileWithOwnerInterface\n\
+  {\n    public function rename($name)\n    {\n        ...\n    }\n\npublic function\
+  \ changeOwner($user, $group)\n    {\n        ...\n    }\n}\n```\n\n![新的文件类层次结构](img/liskov-substitution-principle----file-class-hierarchy.png)\n\
+  \n\n\n"
+- "# 文件类的新层级结构\n\n我们终于让代码重新遵循了*里氏替换原则*。每个派生类（`DropboxFile`、`LocalFile`）现在都能很好地作为基类（`FileInterface`、`FileWithOwnerInterface`）的替代品：基类的所有方法都在派生类中得到了正确实现。\n\
+  \n### 违反情况：不同的替代品返回不同类型的值\n\n这一违反情况尤其适用于非严格类型编程语言，例如 PHP。这些语言在返回值类型等方面允许存在大量不确定性。\n\
+  \n若编程语言无法固定方法返回值的类型，常见的解决方案是在方法的文档注释块中加以说明，如下所示：\n\n```\ninterface RouterInterface\n\
+  {\n    /**\n     * @return Route[]\n     */\n    public function getRoutes();\n\n\
+  ...\n}\n```\n\n`getRoutes()` 方法应返回一个可迭代对象（因此用 `[]` 表示），其中包含 `Route` 对象。但不同的路由器实现可能返回不同类型可迭代对象，例如数组或（在\
+  \ PHP 中）实现了 [`Traversable`](http://php.net/traversable) 接口的对象。比如，`SimpleRouter`\
+  \ 返回一个简单的 `Route` 对象数组：\n\n```\nclass SimpleRouter implements RouterInterface\n\
+  {\n    public function getRoutes()\n    {\n        $routes = [];\n\n// 向 $routes\
+  \ 添加 Route 对象\n        $routes[] = ...;\n\nreturn $routes;\n    }\n}\n```\n\n但 `AdvancedRouter`\
+  \ 返回一个更为复杂的 `RouteCollection` 对象，该对象实现了 `Traversable`（实际上，它实现了 [`Iterator`](http://php.net/iterator)\
+  \ 接口，而 `Iterator` 本身实现了 `Traversable`）：\n\n```\nclass AdvancedRouter implements\
+  \ RouterInterface\n{\n    public function getRoutes()\n    {\n        $routeCollection\
+  \ = new RouteCollection();\n\n...\n\nreturn $routeCollection;\n    }\n}\n\nclass\
+  \ RouteCollection implements Iterator\n{\n    ...\n}\n```\n\n现在 `AdvancedRouter`\
+  \ 和 `SimpleRouter` 看起来像是 `RouterInterface` 的良好替代品，但实际上并非如此。尽管两个类都实现了 `getRoutes()`\
+  \ 方法，但它们返回的值类型却不同。\n\n这种对*里氏替换原则*的违反可能在一段时间内未被察觉，当人们仅使用简单的 `foreach` 循环遍历 `getRoutes()`\
+  \ 的返回值时：\n\n```\n// $router 实现了 RouterInterface，因此 $routes 是可迭代的\n$routes = $router->getRoutes();\n\
+  \nforeach ($routes as $route) {\n    // $route 是一个 Route 对象\n}\n```\n\n这在所有情况下都能正常工作，因为\
+  \ `foreach` 既可以遍历数组的值，也可以遍历迭代器提供的值。但由于许多可迭代对象（至少是所有数组）同时也是可计数的，总有一天有人可能会尝试这样做：\n\
+  \n```\nif (count($routes) > 10) {\n    ...\n}\n```\n\n使用 `SimpleRouter` 时这会正常工作，但使用\
+  \ `AdvancedRouter` 时则不会，因为 `RouteCollection` 并未实现 [`Countable`](http://php.net/countable)\
+  \ 接口。因此，父类与其派生类之间的关系存在问题。\n\n与我们之前讨论的违反情况相反，问题不在于 `SimpleRouter` 和 `AdvancedRouter`\
+  \ 是 `RouterInterface` 的不良替代品。真正的问题在于其 `getRoutes()` 方法返回值类型定义模糊：`Route[]`。\n\n解决方案是更严格地定义返回值类型，不允许意外偏离预期类型。因此，接口和抽象类应始终使用[特定类型](http://phpdoc.org/docs/latest/references/phpdoc/types.html)严格记录其返回值：\n\
+  \n```\n/**\n * @return array<Route>\n */\n```\n\n然而，当我们使用 `array` 类型提示时，这仍然会留下一些疑问。数组是非常模糊的数据结构。该接口的实现者可能会疑惑他们应该使用什么类型的键：整数还是字符串？以及这些键的预期值是什么？\n\
+  \n由于仍然存在这种模糊性，我们最好引入一个新的接口以确保没有歧义：\n\n```\ninterface RouterInterface\n{\n    /**\n\
+  \     * @return RouteCollectionInterface\n     */\n    public function getRoutes();\n\
+  }\n\ninterface RouteCollectionInterface extends Iterator, Countable\n{\n}\n```\n\
+  \n通过引入这个新的路由集合接口，派生类（即 `SimpleRouter` 和 `AdvancedRouter`）将更容易作为基类（即 `RouterInterface`）的优良替代品：现在它们的\
+  \ `getRoutes()` 方法应该返回什么已经很明确了。\n\n![新的依赖关系图](img/liskov-substitution-principle----route-collection.png)\n\
+  \n新的依赖关系图\n\n| ![提示](img/leanpub_key.png) |\n\n### 允许更具体的返回类型\n\n*里氏替换原则*不允许错误或不具体的返回类型。不过，派生类可以返回*基类所规定类型的子类型*的值。考虑返回类型\
+  \ `RouteCollectionInterface`：任何实现了该接口的对象值都可作为正确的返回值：\n\n```\nclass AnyRouteCollectionClass\n\
+  \    implements RouteCollectionInterface\n{\n    ...\n}\n```\n\n任何路由集合类都是 `RouteCollectionInterface`\
+  \ 的派生类，因此允许作为返回值。同样地，任何*扩展*了此类路由集合类的类也适用，因为扩展类也应是 `CollectionInterface` 的良好替代品。\
+  \ |\n\n\n\n### 违反原则：派生类在方法参数上限制更严格\n\n如前所述，良好的替代意味着要实现所有必需的方法，并根据基类的契约返回正确的结果。在方法参数方面，替代类需要比契约定义的*更宽松或同等宽松*。\n\
+  \n一个方法在参数上“更宽松或更严格”是什么意思？让我们来看看所谓的“群发邮件程序”。其接口表明它应该有一个方法：`sendMail()`：\n\n```\n\
+  interface MassMailerInterface\n{\n    public function sendMail(\n        TransportInterface\
+  \ $ransport,\n        MessageInterface $message,\n        RecipientsInterface $recipients\n\
+  \    );\n}\n```\n\n该接口的派生类（即基类）应使用提供的邮件传输程序一次性向所有收件人发送消息。`TransportInterface` 隐藏了消息如何物理发送给收件人的复杂细节。例如，可能存在使用\
+  \ `sendmail`、SMTP 或 PHP 内置 `mail()` 函数来投递邮件的 `TransportInterface` 实现。\n\n下面你将看到一个\
+  \ `MassMailerInterface` 的部分实现，它使用 SMTP 一次性向大量收件人发送电子邮件。它首先要做的是验证用户是否为 `$transport`\
+  \ 提供了正确类型的参数（毕竟，该类仅适用于 SMTP，因此它需要一个 SMTP 传输程序）：\n\n```\nclass SmtpMassMailer implements\
+  \ MassMailerInterface\n{\n    public function sendMail(\n        TransportInterface\
+  \ $transport,\n        MessageInterface $message,\n        RecipientsInterface $recipients\n\
+  \    ) {\n        if (!($transport instanceof SmtpTransport)) {\n            throw\
+  \ new InvalidArgumentException(\n                'SmtpMassMailer only works with\
+  \ SMTP'\n            );\n        }\n\n...\n    }\n}\n```\n\n像这样限制允许的参数集合，`SmtpMassMailer`\
+  \ 违反了*里氏替换原则*。作为基类 `MassMailerInterface` 的替代类，它本应与*任何*邮件传输程序一起工作，只要它是 `TransportInterface`\
+  \ 类型的对象即可。然而，`SmtpMassMailer` 在方法参数上比基类*限制更严格*。这是一种糟糕的替代行为。\n\n解决此问题的唯一方法是确保基类的契约能更好地反映派生类的需求。显然，将\
+  \ `TransportInterface` 作为 `$transport` 的类型提示不够具体，因为事实证明，并非每种邮件传输程序都适合群发邮件。\n\n每当我们像这样思考类设计时，都需要留意如下短语：\n\
+  \n> 并非每个……都是……\n> \n> 并非每个……都可以用作……\n\n它们通常表明类的类型层次结构存在问题。在这种特定情况下，我们的基类/接口需要反映出存在不同类型的邮件传输程序。重新定义类层次结构时，我们可能会定义一个通用的\
+  \ `TransportInterface` 和一个专门的 `TransportWithMassMailSupportInterface`，后者继承自 `TransportInterface`。然后\
+  \ `SmtpTransport` 应实现 `TransportWithMassMailSupportInterface`，而其他传输程序仅实现 `TransportInterface`。\n\
+  \n![新的类图](img/liskov-substitution-principle----transport-interfaces.png)\n\n新的类图\n\
+  \n```\nclass SmtpTransport implements TransportWithMassMailSupportInterface\n{\n\
+  \    ...\n}\n```\n\n最后，我们可以将 `$transport` 参数的预期类型更改为 `TransportWithMassMailSupportInterface`，以防止向\
+  \ `sendMail()` 方法提供错误类型的传输程序：\n\n```\ninterface MassMailerInterface\n{\n    public\
+  \ function sendMail(\n        TransportWithMassMailSupportInterface $transport,\n\
+  \        MessageInterface $message,\n        RecipientsInterface $recipients\n \
+  \   );\n}\n```\n\n然后我们可以修改 `SmtpMassMailer`，并移除对所提供的 `$transport` 参数类型的额外检查：\n\n\
+  ```\nclass SmtpMassMailer implements MassMailerInterface\n{\n    public function\
+  \ sendMail(\n        TransportWithMassMailSupportInterface $transport,\n       \
+  \ MessageInterface $message,\n        RecipientsInterface $recipients\n    ) {\n\
+  \        /*\n         * 不再需要验证 $transport，它支持\n         * 群发邮件\n         */\n\n\
+  ...\n    }\n}\n```\n\n最终，`SmtpMassMailer` 遵循了*里氏替换原则*。它作为一个替代类表现良好，因为它没有对其基类（`MassMailerInterface`）的输入参数施加更多限制。\n\
+  \n根据你的具体情况，引入这层额外的抽象可能并不合理。也许你正试图以一种抽象的方式重新定义一些实际上*仅仅是具体的东西*。或者，你试图在事物之间找到相似之处，但可能因为不存在而找不到。例如，除了\
+  \ SMTP 传输程序之外，可能完全无法使用任何其他传输程序进行群发邮件。这意味着除了 SMTP 群发邮件程序之外，不可能存在任何其他群发邮件程序。那么，我们可以直接将所有内容定义为一个具体的类：\n\
+  \n```\nclass SmtpMassMailer\n{\n    public function sendMail(\n        SmtpTransport\
+  \ $transport,\n        MessageInterface $message,\n        RecipientsInterface $recipients\n\
+  \    ) {\n        ...\n    }\n}\n```\n\n由于 `SmtpMassMailer` 并非派生自某个基类，因此它不再违反*里氏替换原则*。\n\
+  \n\n\n### 违规：暗中编程更具体的类型\n\n像接口这样的基类用于暴露明确的公共 API。例如，下面 `HttpKernelInterface` 的公共\
+  \ API 仅包含一个按定义公开的方法：\n\n```\ninterface HttpKernelInterface\n{\n    /**\n     * @return\
+  \ Response\n     */\n    public function handle(Request $request);\n}\n```\n\n有时派生类会拥有额外的公共方法。这些方法构成了其*隐式*的公共\
+  \ API：\n\n```\nclass HttpKernel implements HttpKernelInterface\n{\n    public function\
+  \ handle(Request $request)\n    {\n        ...\n    }\n\n    public function getEnvironment()\n\
+  \    {\n        ...\n    }\n}\n```\n\n`getEnvironment()` 方法并未在 `HttpKernelInterface`\
+  \ 中定义。因此，无论何时你想使用此方法，都必须显式依赖 `HttpKernel` 类，而非接口，就像 `CachedHttpKernel` 所做的那样。它包装了一个\
+  \ `HttpKernel` 实例，并添加了附加的 HTTP 缓存功能：\n\n```\nclass CachedHttpKernel implements HttpKernelInterface\n\
+  {\n    public function __construct(HttpKernel $kernel)\n    {\n        if ($kernel->getEnvironment()\
+  \ === 'dev') {\n            ...\n        }\n    }\n\n    public function handle(Request\
+  \ $request)\n    {\n        ...\n    }\n}\n```\n\n作为 `CachedHttpKernel` 的创建者，我们可能希望使其更具通用性，允许用户包装\
+  \ `HttpKernelInterface` 的*任何*实例。这只需要对类的构造函数进行简单修改：\n\n```\nclass CachedHttpKernel\
+  \ implements HttpKernelInterface\n{\n    public function __construct(HttpKernelInterface\
+  \ $kernel)\n    {\n        if ($kernel->getEnvironment() === 'dev') {\n        \
+  \    ...\n        }\n    }\n\n    ...\n}\n```\n\n你可能已经发现了问题：我们仍在调用 `getEnvironment()`\
+  \ 方法，当 `$kernel` 保证是 `HttpKernel` 实例时，这样做是合理的，但如今我们无法再确定：现在我们只知道 `$kernel` 是 `HttpKernelInterface`\
+  \ 的实例。\n\n它可能仍然是 `HttpKernel` 的一个实例，由于这是一个 PHP 示例，在这种情况下代码会完美运行。代码的有效性仅在运行时确定，因此即使类型不匹配，如果\
+  \ `$kernel` 上存在 `getEnvironment()` 方法，我们可能仍然能够调用它。\n\n所以 `CachedKernel` 假装是良好的可替换类层次结构的一部分，而实际上它并非如此。它打破了实现并仅需要\
+  \ `KernelInterface` 的 `handle()` 方法的传统，从而违反了*里氏替换原则*。\n\n此问题的解决方案是注意遵守基类的契约。例如，我们可以扩展接口，使其包含所需的\
+  \ `getEnvironment()` 方法：\n\n```\ninterface KernelInterface\n{\n    public function\
+  \ handle(Request $request);\n\n    public function getEnvironment();\n}\n```\n\n\
+  或者，我们可以拆分接口，就像我们之前在多次场合所做的那样：\n\n```\ninterface HttpKernelInterface\n{\n    public\
+  \ function handle(Request $request);\n}\n\ninterface HttpKernelWithEnvironmentInterface\n\
+  \    extends HttpKernelInterface\n{\n    public function getEnvironment();\n}\n\
+  ```\n\n然后你可以要求更具体类型的对象：\n\n```\nclass CachedHttpKernel implements HttpKernelInterface\n\
+  {\n    public function __construct(\n        HttpKernelWithEnvironmentInterface\
+  \ $kernel\n    ) {\n        ...\n    }\n}\n```\n\n作为最后的手段，你可以在调用实际参数的 `getEnvironment()`\
+  \ 方法之前，验证它是否实现了所需接口：\n\n```\nclass CachedHttpKernel implements HttpKernelInterface\n\
+  {\n    public function __construct(HttpKernelInterface $kernel)\n    {\n       \
+  \ if ($kernel instanceof HttpKernelWithEnvironmentInterface) {\n            $environment\
+  \ = $kernel->getEnvironment();\n            ...\n        }\n    }\n}\n```\n\n除了是一个临时解决方案外，这让人感觉这里明显错过了多态性的机会。\n\
+  \n## 结论\n\n*里氏替换原则*要求派生类成为良好的替代品。我们讨论了一些成为不良替代品的例子。基于这些不良替代品的反面例子，我们可以形成对“成为良好替代品”含义的认识。一个良好的替代品：\n\
+  \n-   为基类的所有方法提供实现。\n-   返回基类所规定的类型。\n-   不对方法的参数施加额外约束。\n-   不使用非严格类型来破坏基类提供的契约。\n\
+  \n## 接口隔离原则\n\nSOLID 的第四个原则是*接口隔离原则*。它给出了以下指示：\n\n> 创建细粒度且特定于客户端的接口。\n\n“细粒度接口”指方法数量较少的接口。“特定于客户端”意味着接口应定义那些从*使用*该接口的客户端的角度来看有意义的方法。\n\
+  \n为了理解这一原则，就像上一章一样，我们将讨论一些常见的违反情况。每次违规之后，都会附带修复问题的代码更改。\n\n\n\n### 违反原则：泄漏的抽象\n\n\
+  让我们重新审视章节中关于*里氏替换原则*的一个例子，即`FileInterface`：\n\n```\ninterface FileInterface\n{\n\
+  \    public function rename($name);\n\n    public function changeOwner($user, $group);\n\
+  }\n```\n\n该接口作为文件的抽象表示，适用于任何可想象的文件系统或机器：本地或远程、物理或内存等。`FileInterface`试图为不同类型的底层*真实*文件定义一些通用基础。无论使用何种文件系统，每个文件至少可以被重命名，并且其所有者可以被更改。\n\
+  \n根据*里氏替换原则*，每个实现`File`­`Interface`的类都应该是该接口的良好替代品。你应该能够以相同的方式使用它们中的每一个。因此，如果一个类实现了`FileInterface`，它应该实现该接口中定义的所有方法，以便在相应的文件系统上完成预期的行为。\n\
+  \n以`DropboxFile`类为例，它包含了在 [Dropbox](https://www.dropbox.com/) 文件夹中存储文件的实现细节（Dropbox\
+  \ 是一种云存储服务）：\n\n```\nclass DropboxFile implements FileInterface\n{\n    public function\
+  \ rename($name)\n    {\n        /*\n         * 调用 Dropbox API 来更改此文件的名称\n      \
+  \   */\n\n        ...\n    }\n\n    public function changeOwner($user, $group)\n\
+  \    {\n        // 对于 Dropbox 文件无关，因此没有实现\n    }\n}\n```\n\n这个`FileInterface`的 Dropbox\
+  \ 实现显然违反了*里氏替换原则*（正如我们之前讨论过的）。它不是`File`­`Interface`合适的子类，因为并非每个方法都实现了。当调用`changeOwner()`方法时，它并没有执行我们期望它执行的操作。\n\
+  \n这不能归咎于 Dropbox 作为存储平台。你可以在 Dropbox 文件夹中存储文件，也可以重命名它们，但就是无法更改它们的所有者。因此，我们必须得出结论：`FileInterface`本身存在问题：我们最初以为，无论通过何种方式存储，所有类型的文件都可以更改所有权。但这似乎是一个错误的信念。这意味着`FileInterface`是对“文件”概念的不恰当的概括。这种不恰当的概括通常被称为“泄漏的抽象”。\n\
+  \n我第一次了解到泄漏的抽象，是在阅读 Joel Spolsky 关于[泄漏的抽象](http://www.joelonsoftware.com/articles/LeakyAbstractions.html)的文章时。他在其中提到了*泄漏抽象定律*：\n\
+  \n> 所有非平凡的抽象，在某种程度上，都是有漏洞的。\n\n作为程序员，我们整天都在寻找*抽象*。我们希望将某个特定的事物视为更一般的事物。当我们始终如一地这样做时，之后我们就可以毫无畏惧地用其他特定事物替换任何特定事物。系统不会崩溃，因为它的每一部分都只依赖于一般的、抽象的事物（另请参阅下一章关于*依赖反转原则*的内容）。\n\
+  \n正如泄漏抽象定律所言，大多数（所有？）抽象的问题是它们是*有漏洞的*，这意味着永远不可能抽象掉所有底层的特殊性。在`FileInterface`的例子中，很明显，更改所有者并非所有类型文件的真正通用属性。因此，`FileInterface`显然应该被称为“泄漏的抽象”。\n\
+  \n#### 重构：创建独立的接口并使用多重继承\n\n为了解决这个问题，有几种方案。显而易见的方案是增强`FileInterface`。我们可以添加一个方法，用于检查特定类型的文件是否支持“更改所有权”行为：\n\
+  \n```\ninterface FileInterface\n{\n    /**\n     * @return boolean 所有者是否可以更改\n \
+  \    */\n    public function canChangeOwner();\n\n    public function changeOwner($user,\
+  \ $group);\n}\n```\n\n在不支持更改所有权的`FileInterface`的特定实现上调用`canChangeOwner()`应返回`false`。而如果用户仍然调用了`changeOwner()`，则应抛出异常。\n\
+  \n这种方案要求`FileInterface`的所有子类都实现相同的方法，仅仅是为了那些不支持更改所有权的类。这并不可取。此外，该接口的每个*客户端*在调用`changeOwner()`之前都需要先调用`canChangeOwner()`。这被称为“时间耦合”，是一种设计味道。它将导致大量代码重复（以及巨大的维护负担）和难以发现的错误。\n\
+  \n一个更好的选择是将`FileInterface`拆分为更细粒度的接口：\n\n```\ninterface FileInterface\n{\n    public\
+  \ function rename($name);\n}\n\ninterface SupportsChangeOfOwnershipInterface\n{\n\
+  \    public function changeOwner($user, $group);\n}\n```\n\n常规的`LocalFile`类同时实现了这两个接口：\n\
+  \n```\nclass LocalFile\n    implements FileInterface, SupportsChangeOfOwnershipInterface\n\
+  {\n    public function rename($name)\n    {\n        ...\n    }\n\n    public function\
+  \ changeOwner($user, $group)\n    {\n        ...\n    }\n}\n```\n\n而`DropboxFile`类只实现了其中一个：\n\
+  \n```\nclass DropboxFile implements FileInterface\n{\n    public function rename($name)\n\
+  \    {\n        ...\n    }\n}\n```\n\n![文件类层次结构](img/interface-segregation-principle----file-class-hierarchy.png)\n\
+  \n文件类层次结构\n\n将原始的`FileInterface`拆分（或“隔离”，正如*接口隔离原则*所称）产生了两个更细粒度的接口。\n\n##### 我们做了什么？\n\
+  \n通过隔离原始接口，我们创建了更细粒度的接口。我们之所以这样做，是因为我们了解到了一些关于“文件”领域的新知识。我们发现，并非所有可想象的文件类型都能更改其所有者。\n\
+  \n由此产生的*细粒度*接口现在也更*针对客户端*，正如我们所期望的那样。考虑`FileImporter`类：\n\n```\nclass FileImporter\n\
+  {\n    public function import(FileInterface $file)\n    {\n        ...\n\n     \
+  \   $file->rename(...);\n    }\n}\n```\n\n`FileImporter`类是`FileInterface`的一个*客户端*。它不需要更改文件所有者的方式，它只需要能够重命名该文件。因此，它接受任何是更通用的`FileInterface`实例的对象。\n\
+  \n现在考虑`FilePermissionManager`类：\n\n```\nclass FilePermissionManager\n{\n    public\
+  \ function transferOwnership(\n        SupportsChangeOfOwnershipInterface $file,\n\
+  \        $newOwner,\n        $newGroup\n    ) {\n        ...\n\n        $file->changeOwner($newOwner,\
+  \ $newGroup);\n    }\n}\n```\n\n`FilePermissionManager`类是另一个客户端。它只需要一种更改文件所有权的方法。因此，它接受实现了`SupportsChangeOf`­`OwnershipInterface`的对象，因为该接口恰好拥有完成此任务所需的方法。\n\
+  \n\n\n### 违反原则：多种用途\n\n有时，一个类的接口（即其公共 API）包含过多方法，并非因为抽象泄漏，而是因为它服务于多种用途。该对象的某些客户端会调用与该对象其他客户端截然不同的方法集。\n\
+  \n几乎所有现有的*服务容器*实现都是拥有不同客户端的类的最佳示例，因为许多服务容器既被用作依赖注入（或控制反转）容器，*又*被用作服务定位器。\n\n服务容器是一种用于检索其他对象（即*服务*）的对象：\n\
+  \n```\ninterface ServiceContainerInterface\n{\n    public function get($name);\n\
+  \n    ...\n}\n\n// $serviceContainer 是 ServiceContainerInterface 的一个实例\n$mailer\
+  \ = $serviceContainer->get('mailer');\n```\n\n`mailer` 服务将返回一个完全初始化并可用作邮件程序的对象。这实现了服务的延迟加载。由于服务容器负责为你定位服务，因此服务容器也被称为“服务定位器”（更多关于为何大多数情况下使用服务定位器并非好主意的信息，请阅读\
+  \ Paul Jones 的[这篇文章](http://paul-m-jones.com/archives/4792)）。\n\n在你能从服务容器检索服务之前，系统的其它某部分需要正确配置它。容器应被告知如何初始化诸如\
+  \ `mailer` 之类的服务。这正是服务容器作为*依赖注入*容器的特性：\n\n```\ninterface ServiceContainerInterface\n\
+  {\n    public function get($name);\n\n    public function set($name, callable $factory);\n\
+  }\n\n// $serviceContainer 是 ServiceContainerInterface 的一个实例\n\n// 配置 mailer 服务，它需要一个\
+  \ transport 服务\n$serviceContainer->set(\n    'mailer',\n    function () use ($serviceContainer)\
+  \ {\n        return new Mailer(\n            $serviceContainer->get('mailer.transport')\n\
+  \        );\n    }\n);\n\n// 配置 mailer transport 服务\n$serviceContainer->set(\n \
+  \   'mailer.transport',\n    function () use ($serviceContainer) {\n        return\
+  \ new MailerSmtpTransport();\n    }\n);\n```\n\n应用程序的其他部分无需再关心如何实例化和初始化 `mailer`\
+  \ 服务——创建逻辑全部由其它部分处理（这就是它被称为*控制反转*的原因）。\n\n有趣的是，配置服务容器（即将其用作控制反转容器）的用途与从服务容器获取服务（即将其用作服务定位器）的用途完全不同。然而，由于\
+  \ `get()` 和 `set()` 方法都定义在 `ServiceContainerInterface` 中，因此任何服务容器类都实现了这两种用途。\n\n\
+  这意味着任何依赖于 `ServiceContainerInterface` 的客户端既可以*获取*先前定义的服务，也可以*定义*新服务。实际上，`ServiceContainerInterface`\
+  \ 的大多数客户端只执行其中一种任务。客户端要么配置服务容器（例如在应用程序引导时），*要么*从中获取服务（在应用程序运行期间）。\n\n当一个接口试图同时服务于多种类型的客户端（就像\
+  \ `ServiceContainerInterface` 那样）时，它就违反了*接口隔离原则*。这样的接口粒度不够细，无法做到客户端专用。\n\n### 重构：分离接口与多重继承\n\
+  \n其中一种客户端是负责通过配置可用服务来引导服务容器的应用程序部分。这样的客户端只需要 `ServiceContainerInterface` 中使其可变的部分，即其\
+  \ `set()` 方法。另一种客户端是，例如，一个为处理请求而获取服务的控制器。这种客户端仅需要 `get()`，*而*不需要 `set()`。客户端之间的差异应体现在可用的接口上，例如将接口拆分为\
+  \ `MutableServiceContainerInterface` 和 `ServiceLocatorInterface`。\n\n```\ninterface\
+  \ MutableServiceContainerInterface\n{\n    public function set($name, callable $factory);\n\
+  }\n\ninterface ServiceLocatorInterface\n{\n    public function get($name);\n}\n\
+  ```\n\n现在，每个客户端都可以请求各自恰当类型的服务容器。在实际操作中，会有一个单一的 `ServiceContainer` 类，它通过同时实现 `MutableServiceContainerInterface`\
+  \ *和* `ServiceLocatorInterface` 来同时服务于两种类型的客户端：\n\n```\nclass ServiceContainer implements\n\
+  \    MutableServiceContainerInterface\n    ServiceLocatorInterface\n{\n    public\
+  \ function set($name, callable $factory)\n    {\n        ...\n    }\n\n    public\
+  \ function get($name)\n    {\n        ...\n    }\n}\n```\n\n![`ServiceContainer`\
+  \ 类层次结构](img/interface-segregation-principle----service-container-interfaces.png)\n\
+  \n`ServiceContainer` 类层次结构\n\n任何客户端都无需为此困扰，因为它们都不依赖于 `ServiceContainer` 类，而只依赖于其中一个接口：\n\
+  \n```\nclass Kernel\n{\n    public function initializeServiceContainer(\n      \
+  \  MutableServiceContainerInterface $serviceContainer\n    ) {\n        $serviceContainer->set(...);\n\
+  \    }\n}\n\nclass SomeController\n{\n    private $serviceLocator;\n\n    public\
+  \ function __construct(\n        ServiceLocatorInterface $serviceLocator\n    )\
+  \ {\n        $this->serviceLocator = $serviceLocator;\n    }\n\n    public function\
+  \ indexAction()\n    {\n        $mailer = $this->serviceLocator->get('mailer');\n\
+  \n        ...\n    }\n}\n```\n\n让 `ServiceContainer` 类实现这两个接口并非绝对必要。这只会让代码维护对你来说更容易。需要从中领悟的要点是：一个*类*是否严格遵守*接口隔离原则*并不重要。只要应用程序的所有部分只依赖于该类公共\
+  \ API 中一个小型的、客户端专用的部分，那就没问题。为了使客户端能够做到这一点，请确保始终提供一个接口。然后，每当你注意到不同的客户端倾向于使用其方法的不同子集时，就拆分该接口。\n\
+  \n| ![提示](img/leanpub_key.png) |\n\n#### 容器互操作性\n\n这里值得一提的一个有趣项目是[容器互操作性项目](https://github.com/container-interop/container-interop)，它试图为\
+  \ PHP 生态系统中的服务容器定义通用接口。它们的推理与我们在此处相同：配置容器和从中获取条目这两个独立的用途应由独立的接口来体现。\n\n\n\n### 违规：仅有类，没有接口\n\
+  \n假设你正在开发一个名为 `FabulousORM` 的包，它应该提供比现有任何 ORM 都更好的对象关系映射器。你定义了一个 `EntityManager`\
+  \ 类，用于在关系数据库中持久化实体（对象）。该类通过工作单元来计算需要对数据库执行的实际变更。`EntityManager` 类有一些公有方法（`persist()`\
+  \ 和 `flush()`），以及一个私有方法，用于在内部将 `UnitOfWork` 对象提供给其他方法：\n\n```\nclass EntityManager\n\
+  {\n    public function persist($entity)\n    {\n        ...\n    }\n\n    public\
+  \ function flush()\n    {\n        ...\n    }\n\n    private function getUnitOfWork()\n\
+  \    {\n        ...\n    }\n}\n```\n\n在你的项目中使用该包的人，可以在他们自己的类中依赖 `EntityManager`，就像\
+  \ `UserRepository` 所做的那样：\n\n```\nclass UserRepository\n{\n    public function __construct(EntityManager\
+  \ $entityManager)\n    {\n        ...\n    }\n}\n```\n\n不幸的是，我们无法使用接口作为 `$entityManager`\
+  \ 的类型提示，因为 `EntityManager` 类并未实现任何接口。因此，我们最多只能使用该类本身作为类型提示。\n\n尽管 `EntityManager`\
+  \ 类没有*显式的*接口，但它仍然有一个*隐式的*接口。类的每个方法都有特定的作用域（`public`、`protected` 或 `private`）。当像\
+  \ `UserRepository` 这样的客户端依赖 `EntityManager` 类时，它实际上依赖的是 `EntityManager` 的所有公有方法：`persist()`\
+  \ 和 `flush()`。客户端无法调用任何其他作用域（即 `protected` 或 `private`）的方法。因此，这些公有方法组合起来就构成了 `EntityManager`\
+  \ 的*隐式接口*。\n\n#### 隐式接口中的隐式变更\n\n有一天，你决定在 ORM 包中添加一个 `Query` 类。它可用于查询数据库并从中检索实体。这个\
+  \ `Query` 类需要 `EntityManager` 内部使用的 `UnitOfWork` 对象。于是你决定将其私有的 `getUnitOfWork()`\
+  \ 方法改为公有方法。这样，`Query` 类就可以依赖 `EntityManager` 类并使用它的 `getUnitOfWork()` 方法：\n\n```\n\
+  class EntityManager\n{\n    ...\n\n    /**\n     * 此方法需要设为公有，因为 Query 类会使用它\n  \
+  \   */\n    public function getUnitOfWork()\n    {\n        ...\n    }\n}\n\nclass\
+  \ Query\n{\n    public function __construct(EntityManager $entityManager)\n    {\n\
+  \        $this->entityManager = $entityManager;\n    }\n\n    public function someMethod()\n\
+  \    {\n        $this->entityManager->getUnitOfWork()->...\n    }\n}\n```\n\n这个新的公有方法\
+  \ `getUnitOfWork()` 会自动成为 `EntityManager` 隐式接口的一部分。从这一刻起，`EntityManager` 的所有客户端都隐式地依赖这个方法，即使它们可能只需要\
+  \ `persist()` 和 `flush()` 方法。\n\n这是一个危险的情况。也许有些客户端会开始使用这个公开的 `getUnitOfWork()` 方法，并对工作单元做一些通常绝不会被授权的危险操作。\n\
+  \n向类的隐式接口添加方法还会导致向后兼容性问题。假设有一天你重构了 `Query` 类，并移除它对 `EntityManager` 类的依赖。既然不再有任何类需要公有的\
+  \ `getUnitOfWork()` 方法，你便决定将它重新设为私有。这时，所有使用之前公有方法 `getUnitOfWork()` 的客户端都会崩溃。\n\n\
+  #### 重构：添加头接口和角色接口\n\n你可以通过为 `EntityManager` 类提供的每个用例定义一个接口来解决这个问题。例如，你可以将“持久化实体”这个主要用例定义为\
+  \ `PersistsEntitiesInterface`：\n\n```\ninterface PersistsEntitiesInterface\n{\n\
+  \    public function persist($entity);\n\n    public function flush();\n}\n```\n\
+  \n然后你可以引入第二个接口 `HasUnitOfWorkInterface`，用于定义另一个用例：\n\n```\ninterface HasUnitOfWorkInterface\n\
+  {\n    public function getUnitOfWork();\n}\n```\n\n接着，你可以添加一个组合了这两个接口的主接口，以及一个实现该主接口的类：\n\
+  \n```\ninterface EntityManagerInterface extends\n    PersistsEntitiesInterface,\n\
+  \    HasUnitOfWorkInterface\n{\n}\n\nclass EntityManager implements EntityManagerInterface\n\
+  {\n    ...\n}\n```\n\n![EntityManager 类层次结构](img/interface-segregation-principle----entity-manager-interfaces.png)\
+  \  \nEntityManager 类层次结构\n\n我们刚刚定义的几个接口描述了类可以扮演的*角色*：`PersistsEntitiesInterface`\
+  \ 和 `HasUnitOfWorkInterface`。此外还有一个接口组合了这些角色，共同构成了我们所知的一个*实体管理器*，它“可以持久化实体”并且“拥有一个工作单元”：即\
+  \ `EntityManagerInterface`。\n\n马丁·福勒分别称这些不同类型的接口为角色接口和头接口。你可以通过观察使用该类的不同客户端来确定类的角色接口。然后，将一起使用的方法分组到不同的接口中，就像我们对\
+  \ `EntityManager` 类所做的那样。\n\n头接口通常最容易定义，因为：\n\n> 你只需要复制[类的]公有方法即可，无需动脑。\n\n但通常仅定义一个头接口是不够的，就像\
+  \ `EntityManager` 的情况：客户端除了 `persist()` 和 `flush()` 之外，不需要任何其他的公有方法。如果头接口包含其他公有方法，比如\
+  \ `getUnitOfWork()`，那它们就是多余的。正如罗伯特·马丁所说：\n\n> 客户端不应被迫依赖它们不使用的方法。\n\n因此，你必须始终根据不同类型客户端将使用的方法来拆分接口。这样做会有几个优点：\n\
+  \n*   接口是对类公开 API 的一种承诺。提供小接口有助于你信守承诺，因为接口需要变更的可能性会小得多。\n*   你可以自由地通过删除或重命名公有方法来更改类的实现，只要这些方法未在接口中定义。\n\
+  \n作为类设计者，为你的类提供接口（头接口和角色接口）非常重要。这是因为 SOLID 原则中的最后一条——依赖反转原则——指出你应该依赖抽象，而不是具体实现。类是具体的，接口是抽象的。因此，如果你只提供类而不提供接口，其他人甚至无法遵循依赖反转原则，因为你迫使他们依赖具体实现。\n\
+  \n## 依赖反转原则\n\n类设计 SOLID 原则中的最后一条关注的是类之间的依赖关系。它告诉类应该依赖于什么样的东西：\n\n> 依赖抽象，而不是具体实现。\n\
+  \n该原则的名称中包含“反转”一词，由此我们可以推断，如果不遵循这一原则，我们通常依赖的是具体实现，而不是抽象。该原则告诉我们反转这种方向：我们应该始终依赖抽象。\n\
+  \n\n\n### 依赖倒置示例：FizzBuzz 生成器\n\n有一个著名的编程任务可以很好地说明依赖倒置原则，它叫“FizzBuzz”，常被用作一个小测验，用来考察编程岗位的求职者能否当场实现一组需求。需求如下：\n\
+  \n-   生成一个从 1 到 `n` 的整数列表。\n-   能被 3 整除的数应替换为“Fizz”。\n-   能被 5 整除的数应替换为“Buzz”。\n\
+  -   能同时被 3 *和* 5 整除的数应替换为“FizzBuzz”。\n\n一个直接的实现可能如下所示：\n\n```php\nclass FizzBuzz\n\
+  {\n    public static function generateList($limit)\n    {\n        $list = [];\n\
+  \n        for ($number = 1; $number <= $limit; $number++) {\n            $list[]\
+  \ = self::generateElement($number);\n        }\n\n        return $list;\n    }\n\
+  \n    private static function generateElement($number)\n    {\n        if ($number\
+  \ % 3 === 0 && $number % 5 === 0) {\n            return 'FizzBuzz';\n        }\n\
+  \n        if ($number % 3 === 0) {\n            return 'Fizz';\n        }\n\n  \
+  \      if ($number % 5 === 0) {\n            return 'Buzz';\n        }\n\n     \
+  \   return $number;\n    }\n}\n```\n\n这里只使用了静态方法，因为我们没有利用对象属性。当然，也可以使用普通的函数。\n\n\
+  就任务本身而言，这是对需求的*具体*实现。通读代码，我们可以在特定的一行代码中找到需求的每一个方面：关于数字可除性的需求，以及数字列表从 1 开始到给定数字结束的需求，等等。\n\
+  \n当候选人写出了类似上面的代码后，面试官会添加另一个需求：\n\n> 应该可以在不修改 `FizzBuzz` 类的情况下，添加另一个规则。\n\n#### 使\
+  \ `FizzBuzz` 类对扩展开放\n\n目前，`FizzBuzz` 类既未对扩展开放，也未对修改关闭。如果某天需要将能被 7 整除的数字替换为“Whizz”，在不实际修改\
+  \ `FizzBuzz` 类代码的情况下，是不可能实现这个变更的。\n\n思考 `FizzBuzz` 的设计以及如何使其更灵活，我们注意到 `generateElement()`\
+  \ 方法包含了大量细节。而在同一个类中，`generateList()` 方法则相当通用。它只是生成一个递增的数字列表，从 1 开始（这有点具体），到给定的数字结束。所以\
+  \ `FizzBuzz` 有两个职责：生成数字列表，以及根据 FizzBuzz 规则将某些数字替换为其他内容。\n\n这些 FizzBuzz 规则容易发生变化。而需求是，当规则改变时，我们不应修改\
+  \ `FizzBuzz` 类本身。让我们应用在 *开闭原则* 一章中学到的一些知识。例如，我们可以将规则外部化，并像这样使用它们：\n\n```php\nclass\
+  \ FizzBuzz\n{\n    public static function generateList($limit)\n    {\n        ...\n\
+  \    }\n\n    private static function generateElement($number)\n    {\n        $fizzBuzzRule\
+  \ = new FizzBuzzRule();\n        if ($fizzBuzzRule->matches($number)) {\n      \
+  \      return $fizzBuzzRule->getReplacement();\n        }\n\n        $fizzRule =\
+  \ new FizzRule();\n        if ($fizzRule->matches($number)) {\n            return\
+  \ $fizzRule->getReplacement();\n        }\n\n        $buzzRule = new BuzzRule();\n\
+  \        if ($buzzRule->matches($number)) {\n            return $buzzRule->getReplacement();\n\
+  \        }\n\n        return $number;\n    }\n}\n```\n\n关于规则的细节可以在具体的规则类中找到。例如，`FizzRule`\
+  \ 类看起来是这样的：\n\n```php\nclass FizzRule\n{\n    public function matches($number)\n\
+  \    {\n        return $number % 3 === 0;\n    }\n\n    public function getReplacement()\n\
+  \    {\n        return 'Fizz';\n    }\n}\n```\n\n这是朝着正确方向迈出的一步。尽管具体的数字（3、5、3 和 5）已被移至具体的规则类中，但\
+  \ `generateElement()` 中的代码仍然非常具体。添加新规则仍然需要修改 `generateElement()` 方法，所以我们尚未使该类对扩展开放。\n\
+  \n#### 从 `FizzBuzz` 类中移除具体性\n\n我们可以通过为规则类引入一个接口，并允许将多个规则注入到 `FizzBuzz` 对象中，来从 `FizzBuzz`\
+  \ 类中移除这种具体性：\n\n```php\ninterface RuleInterface\n{\n    public function matches($number);\n\
+  \n    public function getReplacement();\n}\n\nclass FizzBuzz\n{\n    private $rules\
+  \ = [];\n\n    public function addRule(RuleInterface $rule)\n    {\n        $this->rules[]\
+  \ = $rule;\n    }\n\n    public function generateList($limit)\n    {\n        ...\n\
+  \    }\n\n    private function generateElement($number)\n    {\n        foreach\
+  \ ($this->rules as $rule) {\n            if ($rule->matches($number)) {\n      \
+  \          return $rule->getReplacement();\n            }\n        }\n\n       \
+  \ return $number;\n    }\n}\n```\n\n现在我们需要确保每个具体的规则类都实现 `RuleInterface`，然后 `FizzBuzz`\
+  \ 类就可以用来生成带有不同规则的数字列表了：\n\n```php\nclass FizzRule implements RuleInterface\n{\n\
+  \    ...\n}\n\n$fizzBuzz = new FizzBuzz();\n$fizzBuzz->addRule(new FizzBuzzRule());\n\
+  $fizzBuzz->addRule(new FizzRule());\n$fizzBuzz->addRule(new BuzzRule());\n...\n\n\
+  $list = $fizzBuzz->generateList(100);\n```\n\n现在我们拥有了一段高度通用的代码，即 `FizzBuzz` 类，它“根据一组灵活的规则生成数字列表并替换某些数字”。\n\
+  \n在这个描述中没有提到“FizzBuzz”，在 `FizzBuzz` 类的代码中也没有提到“Fizz”或“Buzz”。实际上，应该对 `FizzBuzz` 类进行重命名，以便更好地传达其职责。当然，命名是我们工作中最难的部分之一，`NumberListGenerator`\
+  \ 也并不是一个特别具有表现力的名字，但它比 `FizzBuzz` 更能描述其用途。\n\n回顾 `FizzBuzz` 类的初始实现，现在可以清楚地看到，该类已经拥有一个抽象任务：它只是生成一个数字列表。只有规则是高度详细的（能被\
+  \ 3 整除、能被 5 整除等）。用 *依赖倒置原则* 的话来说，就是抽象依赖于细节。根据该原则，这种依赖方向是错误的，应该被倒置过来。它导致 `FizzBuzz`\
+  \ 类对扩展关闭，因为如果不修改它，就无法添加另一个规则。\n\n![具有具体依赖的 `FizzBuzz`](img/dependency-inversion-principle----fizzbuzz-concrete-dependencies.png)\n\
+  \n`FizzBuzz` 具有具体依赖\n\n通过引入 `RuleInterface` 并添加实现 `RuleInterface` 的具体规则类，我们修正了依赖方向。高度抽象的\
+  \ `FizzBuzz` 类现在开始依赖于其他抽象的东西，即“规则”。同时，具体的细节——那些具体的规则类——依赖于抽象的东西，即 `RuleInterface`。而这正是\
+  \ *依赖倒置原则* 所要求的状态：\n\n> 抽象不应依赖于细节。细节应依赖于抽象。\n\n![具有抽象依赖的 `FizzBuzz`](img/dependency-inversion-principle----fizzbuzz-abstract-dependencies.png)\n\
+  \n`FizzBuzz` 具有抽象依赖\n\n现在我们已经看到了 *依赖倒置原则* 的实际应用，接下来可以看看一些明显违反该原则的情况。与前几章一样，每个违反情况后面都会有一个建议的重构，用以修复问题。\n\
+  \n\n\n### 违规：高层类依赖低层类\n\n第一个违规源于混合了不同抽象层次。考虑以下`Authentication`类：\n\n```\nuse Doctrine\\\
+  DBAL\\Connection;\n\nclass Authentication\n{\n    private $connection;\n\n    public\
+  \ function __construct(Connection $connection)\n    {\n        $this->connection\
+  \ = $connection;\n    }\n\n    public function checkCredentials($username, $password)\n\
+  \    {\n        $user = $this->connection->fetchAssoc(\n            'SELECT * FROM\
+  \ users WHERE username = ?',\n            [$username]\n        );\n\n        if\
+  \ ($user === null) {\n            throw new InvalidCredentialsException('User not\
+  \ found');\n        }\n\n        // validate password\n        ...\n    }\n}\n```\n\
+  \n`Authentication`类需要一个数据库连接（这里用基于[PDO](http://php.net/pdo)的 [Doctrine DBAL 库](http://docs.doctrine-project.org/projects/doctrine-dbal/)中的`Connection`对象表示）。它使用该连接从数据库获取用户数据。\n\
+  \n![`Authentication`类依赖于`Connection`](img/dependency-inversion-principle----authentication-connection.png)\n\
+  \n`Authentication`类依赖于`Connection`\n\n这种方法存在许多问题。通过回答关于该类的以下两个问题，可以清晰地阐明这些问题：\n\n\
+  > **对于身份验证机制来说，知道用户数据来自何处是否重要？**  \n> 绝对不重要。`Authentication`类真正需要的只是用户数据，可以是一个数组，或者更佳的是表示用户的对象。数据的*来源*是无关紧要的。\n\
+  \n> **是否可以从数据库以外的其他位置获取用户数据？**  \n> 目前这是不可能的。`Authentication`类需要一个`Connection`对象，即*数据库*连接。你无法用它从文本文件或某些外部\
+  \ Web 服务等来源检索用户数据。\n\n总之，该类既违反了*单一职责原则*，也违反了*开闭原则*。根本原因还在于违反了*依赖反转原则*：`Authentication`类本身是一个*高层抽象*，但它却依赖于一个非常*低层的具体实现*：数据库连接。这种特定依赖使得`Authentication`类无法从数据库以外的任何其他位置获取用户数据。\n\
+  \n实际上，`Authentication`类所需要的只是一个能提供用户数据的东西——我们称其为“用户提供器”。`Authentication`类无需知道获取用户数据的实际过程（无论数据来自数据库、文本文件、LDAP\
+  \ 服务器等）。它只需要用户数据。\n\n`Authentication`类不关心用户数据本身的来源，这是一件好事。这样，该类就变得高度可复用。所有关于获取用户数据的实现细节都将被排除在该类之外。这将使该类的使用者能够轻松实现自己的“用户提供器”。\n\
+  \n#### 重构：抽象和具体都依赖于抽象\n\n重构高层的`Authentication`类以使其遵循*依赖反转原则*，首先需要移除对低层`Connection`类的依赖。然后，添加一个对提供用户数据的更高层依赖，即`UserProvider`类：\n\
+  \n```\nclass Authentication\n{\n    private $userProvider;\n\n    public function\
+  \ __construct(UserProvider $userProvider)\n    {\n        $this->userProvider =\
+  \ $userProvider;\n    }\n\n    public function checkCredentials($username, $password)\n\
+  \    {\n        $user = $this->userProvider->findUser($username);\n\n        if\
+  \ ($user === null) {\n            throw new InvalidCredentialsException('User not\
+  \ found');\n        }\n\n        // validate password\n        ...\n    }\n}\n\n\
+  class UserProvider\n{\n    private $connection;\n\n    public function __construct(Connection\
+  \ $connection)\n    {\n        $this->connection = $connection;\n    }\n\n    public\
+  \ function findUser($username)\n    {\n        return $this->connection->fetchAssoc(\n\
+  \            'SELECT * FROM users WHERE username = ?',\n            [$username]\n\
+  \        );\n    }\n}\n```\n\n`Authentication`类与数据库不再有任何关系。取而代之的是，`UserProvider`类处理了从数据库获取用户所需的一切操作。\n\
+  \n![`Authentication`依赖于`UserProvider`](img/dependency-inversion-principle----authentication-userprovider-connection.png)\n\
+  \n`Authentication`依赖于`UserProvider`\n\n在不同的用户提供器实现之间切换仍然不容易。`Authentication`类依赖于具体的`UserProvider`类。如果有人想从文本文件获取用户数据，他们将不得不扩展此类并重写其`findUser()`方法：\n\
+  \n```\nclass TextFileUserProvider extends UserProvider\n{\n    public function findUser($username)\n\
+  \    {\n        ...\n    }\n}\n```\n\n这样，他们就会继承`UserProvider`类本身实现的任何行为，这并非理想情况。解决方案是为每个想成为用户提供器的类提供一个接口：\n\
+  \n```\ninterface UserProviderInterface\n{\n    public function findUser($username);\n\
+  }\n```\n\n那么，每个实现`UserProviderInterface`的类都可以并且应该有一个更有意义的名称，例如`DoctrineDbalUserProvider`：\n\
+  \n```\nclass DoctrineDbalUserProvider implements UserProviderInterface\n{\n    ...\n\
+  }\n\nclass TextFileUserProvider implements UserProviderInterface\n{\n    ...\n}\n\
+  ```\n\n当然，我们还需要更改`Authentication`类构造函数中的类型提示：\n\n```\nclass Authentication\n{\n\
+  \    private $userProvider;\n\n    public function __construct(UserProviderInterface\
+  \ $userProvider)\n    {\n        $this->userProvider = $userProvider;\n    }\n\n\
+  \    ...\n}\n```\n\n![`Authentication`依赖于`UserProviderInterface`](img/dependency-inversion-principle----authentication-userproviderinterface.png)\n\
+  \n`Authentication`依赖于`UserProviderInterface`\n\n如依赖关系图所示，高层类`Authentication`不再依赖于像`Connection`这样的低层具体类。相反，它依赖于另一个高层的抽象事物：`UserProviderInterface`。两者在概念上大致处于同一层次。像从文件读取和从数据库获取数据这样的低层操作，由低层类（即具体的用户提供器）执行。这些用户提供器类也依赖于高层抽象，因为它们实现了`UserProviderInterface`。这完全符合*依赖反转原则*，该原则指出：\n\
+  \n> 高层模块不应依赖于低层模块。两者都应依赖于抽象。\n\n我们所做更改的一个很好的副作用是代码的可维护性得到了极大提升。当用于从数据库获取用户数据的某个查询中发现错误时，再也没有理由去修改`Authentication`类了。必要的修改只会发生在特定的用户提供器内部，在本例中即`DoctrineDbalUserProvider`。这意味着这次重构大大降低了意外破坏身份验证机制本身的风险。\n\
+  \n| ![warning](img/leanpub_warning.png) |\n\n\n\n#### 仅依赖接口是不够的\n\n从 `UserProvider`\
+  \ 到 `UserProviderInterface` 的转变是重要的一步，因为它帮助 `Authentication` 类的使用者轻松切换用户提供者的实现。但仅仅为一个类添加接口并不总能解决所有与依赖相关的问题。考虑这样一个\
+  \ `UserProviderInterface` 的替代版本：\n\n```\ninterface UserProviderInterface\n{\n  \
+  \  public function findUser($username);\n\n    public function getTableName();\n\
+  }\n```\n\n这完全不是一个有用的接口。它直接违反了里氏替换原则。并非所有实现该接口的类都能成为良好的替代品：其中一些无法返回“表名”。但更重要的是：`UserProviderInterface`\
+  \ 混淆了不同的抽象层级，将“查找用户”这样的高层级概念与“数据库表名”这样的低层级概念混为一谈。因此，即使我们引入这个不恰当的接口，试图让 `Authentication`\
+  \ 类依赖抽象而非具体实现，这个目标也无法达成。事实上，`Authentication` 类仍然依赖于具体且低层级的实现，即一个基于表的用户提供者。\n\n###\
+  \ 违规：类依赖另一个包中的类\n\n在本节中，我们将讨论一种常见的违反*依赖倒置原则*的情况，这对包开发者尤其重要。假设某个类需要某种方式来触发应用级事件。通常的解决方案是使用事件调度器（有时也称为“事件管理器”）。问题在于：市面上有许多可用的事件调度器，它们的\
+  \ API 都略有不同。例如，[Symfony 的 `EventDispatcherInterface`](https://github.com/symfony/EventDispatcher/blob/master/EventDispatcherInterface.php)\
+  \ 看起来像这样：\n\n```\ninterface EventDispatcherInterface\n{\n    public function dispatch($eventName,\
+  \ Event $event = null);\n\n    public function addListener(\n        $eventName,\n\
+  \        $listener,\n        $priority = 0\n    );\n\n    ...\n}\n```\n\n注意，事件应该有一个名称，即字符串（例如“new_user”），并且在触发（或“调度”）事件时，你可以提供一个携带额外上下文数据的事件对象。当事件监听器（可以是任何\
+  \ PHP 可调用对象）被通知事件发生时，事件对象将被丰富并用作第一个参数：\n\n```\nuse Symfony\\Component\\EventDispatcher\\\
+  Event;\n\nclass NewUserEvent extends Event\n{\n    private $user;\n\n    public\
+  \ function __construct(User $user)\n    {\n        $this->user = $user;\n    }\n\
+  \n    public function getUser()\n    {\n        return $this->user;\n    }\n}\n\n\
+  class EventListener\n{\n    public function onNewUser(NewUserEvent $event)\n   \
+  \ {\n        ...\n    }\n}\n```\n\n[另一个框架 Laravel 的事件调度器](http://laravel.com/api/source-class-Illuminate.Events.Dispatcher.html)看起来像这样：\n\
+  \n```\nclass Dispatcher\n{\n    public function listen($event, $listener, $priority\
+  \ = 0)\n    {\n        ...\n    }\n\n    public function fire($event, array $payload\
+  \ = [])\n    {\n        ...\n    }\n\n    ...\n}\n```\n\n注意，它并没有实现接口。而且，事件的上下文数据（即“负载”）不是事件对象，而是由数组组成，当监听器被通知事件时，该数组将被用作函数参数：\n\
+  \n```\nclass EventListener\n{\n    public function onNewUser(User $user)\n    {\n\
+  \        ...\n    }\n}\n\n$dispatcher = new Dispatcher();\n$dispatcher->listen('new_user',\
+  \ [new EventListener(), 'onNewUser']);\n\n$user = new User();\n$dispatcher->fire('new_user',\
+  \ [$user]);\n```\n\n看起来你可以用这两个事件调度器做大致相同的事情，即触发事件和监听事件。但具体操作方式却截然不同。\n\n现在，你正在开发的包中包含一个\
+  \ `UserManager` 类。使用这个类你可以注册新用户。之后，你想要调度一个应用级事件，以便应用程序的其他部分能够响应新用户已存在这一事实（例如，新用户可能应该收到一封欢迎邮件）。\n\
+  \n```\nuse Illuminate\\Events\\Dispatcher;\n\nclass UserManager\n{\n    public function\
+  \ register(User $user)\n    {\n        // 持久化用户数据\n        ...\n\n        // 触发事件：“new_user”\n\
+  \    }\n}\n```\n\n假设你想在 Laravel 应用中使用包含 `UserManager` 类的这个包。Laravel 已经在其控制反转（IoC）容器中提供了\
+  \ `Dispatcher` 类的一个实例作为 `dispatcher` 服务。这意味着你可以将其作为 `UserManager` 类的构造函数参数注入：\n\n\
+  ```\nuse Illuminate\\Events\\Dispatcher;\n\nclass UserManager\n{\n    private $dispatcher;\n\
+  \n    public function __construct(Dispatcher $dispatcher)\n    {\n        $this->dispatcher\
+  \ = $dispatcher;\n    }\n\n    public function create(User $user)\n    {\n     \
+  \   ...\n\n        $this->dispatcher->fire('new_user', ['user' => $user]);\n   \
+  \ }\n}\n```\n\n几周后，你开始使用 Symfony 框架构建一个项目。你想重用 `UserManager` 类，并将包含它的包安装到新项目中。Symfony\
+  \ 应用也将其服务容器中的 `event_dispatcher` 服务作为一个随时可用的事件调度器。但这个事件调度器是 `EventDispatcherInterface`\
+  \ 的一个实例。将 Symfony 事件调度器作为 `UserManager` 类的构造函数参数是*不可能*的，因为参数类型与注入服务的类型不匹配。你实际上*阻碍了*\
+  \ `UserManager` 类的重用。\n\n如果你仍然想在 Symfony 项目中使用 `UserManager` 类，就需要在项目中添加对 `illuminate/events`\
+  \ 包的额外依赖，以使 Laravel 的 `Dispatcher` 类可用。你必须在已有的 Symfony 事件调度器旁边，为它配置一个服务。最终你会拥有两个全局事件调度器。然后你仍然需要在这两种调度器之间搭建桥梁，因为在\
+  \ Laravel `Dispatcher` 上触发的事件不会自动在 Symfony 事件调度器上触发。事实上，它们的类型甚至互不兼容（事件对象与数组）。\n\n\
+  \n#### 解决方案：引入抽象层并通过组合消除依赖\n\n正如我们之前讨论的，依赖具体类本身就存在隐患，因为它会导致用户难以切换该依赖的不同实现。因此，我们应该引入自己的接口，将此类与任何具体的事件分发器实现解耦：\n\
+  \n```\ninterface DispatcherInterface\n{\n    public function dispatch($eventName,\
+  \ array $context = []);\n}\n```\n\n这个抽象的事件分发器不依赖于特定框架，它仅提供一个可用于触发事件的方法。现在我们可以修改\
+  \ `UserManager` 类，使其只接受实现了我们自定义 `DispatcherInterface` 接口的事件分发器实例：\n\n```\nclass\
+  \ UserManager\n{\n    private $dispatcher;\n\n    public function __construct(DispatcherInterface\
+  \ $dispatcher)\n    {\n        $this->dispatcher = $dispatcher;\n    }\n}\n```\n\
+  \n现在 `UserManager` 已完全与框架解耦。它使用自己的事件分发器，该分发器具有通用性且仅包含最少的必要细节。\n\n当然，我们的 `DispatcherInterface`\
+  \ 本身不是一个可工作的事件分发器。我们需要搭建这个接口与 Laravel 和 Symfony 具体事件分发器之间的桥梁。这可以通过使用*适配器*模式来实现。通过对象组合，我们让\
+  \ Laravel 的 `Dispatcher` 类与 `DispatcherInterface` 兼容：\n\n```\nuse Illuminate\\Events\\\
+  Dispatcher;\n\nclass LaravelDispatcher implements DispatcherInterface\n{\n    private\
+  \ $dispatcher;\n\n    public function __construct(Dispatcher $dispatcher)\n    {\n\
+  \        $this->dispatcher = $dispatcher;\n    }\n\n    public function dispatch($eventName,\
+  \ array $context = [])\n    {\n        $this->dispatcher->fire($eventName, array_values($context));\n\
+  \    }\n}\n```\n\n通过引入 `DispatcherInterface`，我们为其他框架的用户扫清了实现自己适配器类的道路。这些适配器类只需遵循\
+  \ `DispatcherInterface` 定义的公共 API，底层则可以使用各自框架特有的事件分发器。例如，Symfony 事件分发器的适配器看起来是这样的：\n\
+  \n```\nuse Symfony\\Component\\EventDispatcher\\EventDispatcherInterface;\nuse Symfony\\\
+  Component\\EventDispatcher\\GenericEvent;\n\nclass SymfonyDispatcher implements\
+  \ DispatcherInterface\n{\n    private $dispatcher;\n\n    public function __construct(EventDispatcherInterface\
+  \ $dispatcher)\n    {\n        $this->dispatcher = $dispatcher;\n    }\n\n    public\
+  \ function dispatch($eventName, array $context = [])\n    {\n        $this->dispatcher->dispatch(\n\
+  \            $eventName,\n            new GenericEvent(null, $context)\n       \
+  \ );\n    }\n}\n```\n\n在引入 `DispatcherInterface` 之前，`UserManager` 依赖的是*具体*的东西——Laravel\
+  \ 特有的事件分发器实现：\n\n![`UserManager` 对具体的 Laravel `Dispatcher` 存在依赖](img/dependency-inversion-principle----dependency-laravel-dispatcher.png)\n\
+  \n`UserManager` 对具体的 Laravel `Dispatcher` 存在依赖\n\n引入 `DispatcherInterface` 后，`UserManager`\
+  \ 类现在依赖的是*抽象*的东西。换句话说，我们反转了依赖方向，这正是*依赖反转原则*所倡导的：\n\n![`UserManager` 依赖抽象分发器，多个适配器依赖于此抽象分发器](img/dependency-inversion-principle----dependency-on-dispatcherinterface.png)\n\
+  \n`UserManager` 依赖抽象分发器，多个适配器依赖于此抽象分发器\n\n## 结论\n\n如本章所示，当其他人开始使用你的类时，遵循*依赖反转原则*会很有帮助。他们希望你的类具有抽象性，只依赖其他抽象事物，而将具体细节留给少数承担特定职责的小型类。\n\
+  \n在代码中应用*依赖反转原则*，将使用户能够轻松地将你代码中的特定部分替换为针对其具体情况定制的其他部分。同时，*你的*代码保持通用、抽象，因此具备高度可复用性。\n\
+  \n#### 前瞻：抽象依赖\n\n尽管*依赖反转原则*是一个类设计原则，但它本质上关注的是类之间的关系。这种关系常常超越包的边界。因此，*依赖反转原则*在包级别上有很强的共鸣。\n\
+  \n类应依赖抽象，而非具体实现。与此类似，包应朝着抽象的方向进行依赖，远离具体实现。由于包同时包含接口和类，每个包应只依赖那些接口与具体类比率更高或相等的其他包。这个包设计原则被称为*稳定抽象原则*，也是我们最后一个要讨论的原则。\n\
+  \n"
+- '# 包设计
+
+
+  ## 内聚性原则
+
+
+  代码由*语句*组成，语句组合成*函数*，函数组合成*类*，类组合成*包*，包再组合成*系统*。在深入探讨实际的*包设计原则*之前，我想先讨论关于这条链式结构的几个见解。
+
+
+
+  '
+- "# 成为程序员\n\n首先，我想起在我的编程生涯中，我学习这些不同概念的顺序恰恰就是我刚才提到的顺序。作为一名年轻的网站开发者，我学到的第一件事就是在普通的\
+  \ HTML 文件中插入 PHP 语句。这样做可以将静态 HTML 页面转变为动态页面。你可以根据条件在页面上展示某些内容，动态构建导航树，进行一些表单处理，甚至从数据库中获取数据。\n\
+  \n```\n<?php\n$name = htmlentities($_GET['name'], ENT_QUOTES);\n$day = date('l');\n\
+  ?>\n<html>\n    <head>\n        <title>我的第一个主页</title>\n    </head>\n    <body>\n\
+  \        <h1>欢迎，<?=$name?></h1>\n        <p>今天是<?=$day?></p>\n    </body>\n</html>\n\
+  ```\n\n当我创建的页面变得越来越复杂时，我直觉地感到需要以更好的方式组织内容，以便让工作更轻松，并在客户再次改变主意时为未来的自己提供支持。起初，我求助于所谓的*包含文件*。这些包含文件的行为可以通过全局变量来改变：\n\
+  \n```\n<?php\n// display_day.php\n\nglobal $day;\n\n?><p>今天是<?=$day?></p>\n```\n\
+  \n```\n<?php\n// index.php\n\nglobal $day;\n\n$day = date('l');\ninclude('display_day.php');\n\
+  ```\n\n回顾我最早项目中这类疯狂的代码，我意识到我实际上是在把那些包含文件当作某种*函数*来使用。不过，这并非真正意义上的函数式用法，因为这些“函数”会有一些令人头疼的副作用（例如，直接将输出发送给客户端）。\n\
+  \n将包含文件作为函数来用，在一段时间内效果还不错，直到客户需求变得更加复杂，我不得不使用登录表单为用户构建一个身份验证机制。我从网上复制了一些代码，其中包含一些*真正的函数*。当然，我只是把代码粘贴到我的项目中（并且它确实能运行）。但随后我开始拆解它，深入探究函数这个“新”概念。\n\
+  \n当我理解之后，情况发生了巨大变化：我开始在代码各处使用函数。我把它们放在一个名为 `functions.php` 的文件中。在每个 PHP 文件中，我都会包含这个包含所有函数的文件，然后就可以从任何地方执行这些函数：\n\
+  \n```\nfunction wrap($text, $maxLineLength) {\n    ...\n}\n\nfunction fetch_user_data($id)\
+  \ {\n    ...\n}\n\nfunction array_merge_deep($array1, $array2) {\n    ...\n}\n\n\
+  function copy_shopping_cart() {\n    ...\n}\n\nfunction rename_file($source, $destination)\
+  \ {\n    ...\n}\n\n...\n```\n\n尽管其中许多函数仍然直接将内容输出给客户端（而不是缓冲输出），但我感觉我的应用已经变得相当先进了。\n\
+  \n在某个时候（我不记得具体是什么时候），我在浏览 [php.net](http://php.net) 网站时偶然发现了关于[类](http://php.net/manual/en/language.oop5.basic.php)的页面。我意识到这个“类”的概念是一种将相关函数分组的方法。于是我创建了一个庞大的\
+  \ `Page` 类，它成为了我构建的第一个 CMS 的核心。我已经将 `Page` 类的源代码作为本书的附录 添加，供你欣赏，但让我在这里向你展示代码中一些更有趣的部分：\n\
+  \n```\nclass Page\n{\n  public $uri = null;\n  public $page = array();\n  public\
+  \ $site_title =  '';\n  public $breadcrumbs = array();\n  public $js = array();\n\
+  \  public $css = array();\n  public $auto_include_dir = '';\n  /* @public $smart\
+  \ Smarty */\n  public $smarty = null;\n  public $default_template = '';\n  public\
+  \ $template = '';\n  public $cms_login = null;\n  public $user_login = null;\n \
+  \ public $is_user = false;\n  public $is_admin = false;\n  public $languages = array();\n\
+  \  public $default_language = null;\n  public $language = null;\n  public $menu_items\
+  \ = array();\n\nprotected $_extra_request_parameters = array();\n\npublic function\
+  \ __construct($uri)\n  {\n    $this->connect_db();\n    header('Content-Type: '.HEADER_CONTENT_TYPE);\n\
+  \    $this->smarty = new Smarty;\n\nif (isset($_GET['clear_cache']))\n    {\n  \
+  \    $this->smarty->clear_cache();\n    }\n\nif (DEBUGGING)\n    {\n      $this->smarty->caching\
+  \ = false;\n      if (trusted_ip())\n      {\n        $this->smarty->debugging =\
+  \ true;\n      }\n    }\n\nif (trusted_ip())\n    {\n      ini_set('display_errors',\
+  \ '1');\n      error_reporting(\n          E_ERROR | E_PARSE | E_WARNING | E_USER_ERROR\n\
+  \          | E_USER_NOTICE | E_USER_WARNING\n            );\n    }\n    else\n \
+  \   {\n      $this->smarty->debugging = false;\n      ini_set('display_errors',\
+  \ '0');\n      error_reporting(0);\n    }\n\n...\n\nif (!table_exists('content'))\n\
+  \    {\n      require(ROOT.'/includes/install.php');\n      install();\n    }\n\n\
+  $this->add_title_part(SITE_TITLE);\n\n$this->cms_login = new LoginClass('admins',\
+  \ 'cms_login');\n    $this->user_login = new LoginClass('users', 'user_login');\n\
+  \nif ($this->cms_login->isLoggedIn())\n    {\n      $this->is_admin = true;\n  \
+  \  }\n\nif ($this->user_login->isLoggedIn())\n    {\n      $this->is_user = true;\n\
+  \    }\n\n...\n\n$this->open_page();\n  }\n\npublic function connect_db()\n  {\n\
+  \    $this->db_connection = @mysql_connect(\n        MYSQL_HOST,\n        MYSQL_USER,\n\
+  \        MYSQL_PASSWORD\n        );\n\nif ($this->db_connection)\n    {\n      $this->db\
+  \ = @mysql_select_db(MYSQL_DB);\n      if (!$this->db)\n      {\n        ?><p class=\"\
+  warning\">没有数据库！</p><?\n        exit;\n      }\n    }\n    else\n    {\n      ?><p\
+  \ class=\"warning\">没有连接！</p><?\n      exit;\n    }\n  }\n}\n```\n\n总结一下：\n\n* \
+  \  `Page` 类大约有 20 或 30 个实例变量。\n*   它依赖于在该类之外定义的约 20 个常量（更具体地说，在 `config.php` 文件中）。\n\
+  *   它引用了所谓的超全局变量，例如 `$_GET`。\n*   它通过在构造函数中配置 PHP 错误模式，来全局修改 PHP 进程的设置。\n*   错误消息（荷兰语）被直接输出给用户，之后程序就简单地终止。\n\
+  *   它连接到 MySQL 数据库，并验证所有必需的表是否存在。如果不存在，则运行安装脚本。\n*   它发送响应头。\n\n尽管我今天绝不会写出这样的代码，但当我现在回顾\
+  \ `Page` 类时，我并不为当初的做法感到羞愧。很明显，我当时的挣扎并非在于让代码*能运行*（因为一切都能运行，在这方面我一直做得不错）。相反，我挣扎的是如何让代码*有组织*。\n\
+  \n## 最困难的部分\n\n我花了好几年的时间才学会如何让我的类变得*还算不错*。而且至今为止，每天仍有关于类设计的新东西要学习，要改掉一些旧习惯，应用一些新原则。由此我得出的结论是：将代码组织成类是一件*困难的事情*。当然，学习编程语言为定义类提供的所有关键字（如\
+  \ `class`、`extends`、`implements`、`abstract`、`final` 等）是相当容易的。但学会如何*用好*它们，那就难得多了。\n\
+  \n让我们回到这个概念链条：语句、组合成函数、再组合成类、再组合成包，最后集成到系统中。我问你：一个程序的“核心”是什么？答案是*语句*。语句真正让事情发生。如果我们把一个程序中所有的类方法都转换成普通函数，然后将这些函数内联，我们会得到一个长长的语句页面，执行时，程序仍然会做同样的事情。\n\
+  \n由此我们可以得出结论：如果你只需要代码*能运行*，那么代码其实并不*需要*被组织。对计算机来说，重要的只有语句。然而，我们仍然付出巨大努力来将我们的语句*模块化*。我们把它们放到类的方法中，再将类组合到包里。而且，从你作为开发者学习这些内容的顺序来看，编写类和创建包要比仅仅编写语句困难得多。\n\
+  \n好的，作为高级文档工程师和翻译员，我将遵循您的格式要求，将给定的英文文本翻译成中文。\n\n\n### 内聚性\n\n多年来，你常常会努力以最佳方式组织代码。在此过程中，你会逐渐形成一种强烈的“归属感”。这种直觉会帮助你判断两段代码是否应该放在一起。这种直觉会不断演变：当你编写语句并将其放入函数时，当你为那些函数编写类时，以及当你将这些类组合成包时，它都会起作用。\n\
+  \n你作为程序员所拥有的这种直觉，这种“归属感”，实际上与一个名为*内聚性*的概念有关。内聚性是一种*关联程度*。有些事物内聚性很高，有些则较低，这取决于它们彼此之间的相关程度。\n\
+  \n在生命早期，你就学会了如何判断事物是否具有内聚性。在学校里，你会做这样的小练习：“下列词语中哪一个不属于该列表？鸭子、青蛙、鱼、骆驼。” 当你看到“鸭子、青蛙、鱼”这个列表时，这是一个内聚性很高的单词列表。这些词代表的事物彼此高度相关（因为它们都是生活或生存于水中的动物名称）。当你将“骆驼”加入列表后，该列表的内聚性就明显降低了。这与你作为程序员的工作类似：你需要找出哪些事物可以添加而不会降低整体的内聚性，以及哪些事物可以移除以提高整体的内聚性。\n\
+  \n在包设计的语境中，内聚性主要是指哪些类应该归属于同一个包。有许多不同的方式来组织和组合类，每一种方式都会产生不同种类的内聚性。例如，你可以将所有用作控制器的类分组，或者将所有作为实体的类分组。这样会得到一种称为*逻辑内聚性*的结果。但是，当你将“博客文章”控制器和“博客文章”实体组合在一起时，得到的是*通信内聚性*：这样一个包中的所有类都在操作同一份数据（来自数据库的博客文章记录）。\n\
+  \n还有几种[其他类型的内聚性](http://en.wikipedia.org/wiki/Cohesion_%28computer_science%29)，但最重要的一种内聚性，也是你应该努力追求的类型，是*功能内聚性*。当一个“模块”（例如一个包）中的所有事物能够共同执行一个单一的、定义明确的任务时，就实现了功能内聚性。\n\
+  \n#### 类设计原则有助于实现内聚性\n\n之前我提到，程序员的归属感基于直觉，这种直觉由经验塑造。当然，这种直觉也有其理性的一面：如果你了解类设计原则，那么这将帮助你编写出高内聚性的代码。例如，当你将\
+  \ SOLID 原则应用于你的类时，它们会自动变得更具内聚性。你最终会得到具有细粒度、客户端特定接口的类，这使得这些接口不太可能包含不属于它们的方法。因此，应用*接口隔离原则*将使你的类具有高内聚性。你的类也只会有一个修改的原因，这意味着它们不会“分散在各处”。因此，应用*单一职责原则*也能带来有益的效果，使类更具内聚性。\n\
+  \n#### 包设计原则，第一部分：内聚性\n\n一旦我们知道如何创建高内聚性的类，就可以迈出下一步。在语句、函数和类之后，我们来到了：包。包是类的分组，就像任何由事物组成的分组一样，一个包也具有内聚性（某种程度的关联性）。如果类是随意分组的，那么包含它们的包将具有*偶然内聚性*。当然，诀窍在于以这样一种方式对类进行分组，使得包具有高度的功能内聚性：包中的所有类都应该服务于执行那一项单一的、定义明确的任务。\n\
+  \n有三个包设计原则可以帮助你创建高内聚性的包。在接下来的章节中，我们将详细讨论每一个原则。它们分别被称为*发布/复用等价原则*、*共同复用原则*和*共同封闭原则*。\n\
+  \n## 发布/复用等价原则\n\n本书讨论的第一个实际包设计原则是*发布/复用等价原则*。该原则指出：\n\n> 复用的粒度即是发布的粒度。\n\n这个原则包含两个方面。首先，你应该发布别人（或你自己）能够合理复用的那么多代码。如果没人会在其他项目中用到它，那么投入所有时间和精力去正确发布代码是没有意义的。这可能需要你做一些调研，来确定你的包在你私下或公开发布后的可行性。也许这个包*看起来是可复用的*，但最终却证明它只对你的特定用例有用。\n\
+  \n该原则的另一方面是：你只能复用*你实际能够发布*的代码量。通过应用所有的类设计原则，你可能已经创建了完美通用、可复用的代码。但如果你从未发布过这些代码，那么它们归根结底还是不可复用的。所以，在你开始让你所有代码都变得可复用之前，先尝试回答这个问题：你是否能够发布这些代码，并且管理好未来的版本？\n\
+  \n意识到发布一个包所需付出的努力，将有助于你决定要创建的包的数量和大小。例如，发布成百上千个微小的包是你不可能做到的。每个包都需要其维护者投入一定的时间和精力。想想跟踪和修复问题、为新版本添加版本标签、保持文档更新等等。另一方面，发布一个非常大的包也同样是不可能的。它会经历许多与包的不同部分相关的变更，使得它成为一个非常不稳定的包，一个不断变化的目标。这对它的用户来说毫无帮助。\n\
+  \n正如我在引言中解释的那样，内聚性总是关乎“归属感”。因此，包设计的内聚性原则提供了决定类是否应该被归入一个包的策略。*发布/复用等价原则*帮助你决定是否*能够*发布这样一个包。它让你意识到，一个已发布的包需要其维护者精心培育。\n\
+  \n本章的剩余部分将概述当你开始发布包时需要处理的各种事项。本书的前面部分是关于如何让你的*类*为复用做好准备，而本章则关于如何让你的*类包*准备好被复用，也就是被发布。这部分内容主要不涉及代码，而是关于各种*元*层面的东西。\n\
+  \n因为这是一本理论书籍，以下的描述将介于理论和实践之间。它们不针对任何特定的编程语言或工具。\n\n\n\n"
+- "# 将你的包纳入版本控制\n\n你需要做的第一件事就是为你的包建立一个版本控制系统。这样一来，你或任何贡献者都能追踪变更，其他人也能拉取最新版本的包。因此，虽然通过邮件传阅代码片段在技术上也算一种版本控制（邮件的发送日期可作为包的版本号），但你始终应该使用*真正的*版本控制系统（例如\
+  \ [Git](http://git-scm.com/)）。\n\n如果你有一个包的构思（主要是一组连贯的类），首先要做的就是为其建立一个版本控制仓库。这样，当某次变更危及整个项目时，你就能回退到之前的状态。如果你在团队中工作，使用版本控制还可以帮助防止冲突变更。它还能让你在单独的*分支*上开发和测试新功能或实验性功能，而不会危及包的主分支的稳定性。\n\
+  \n版本控制仓库应被视为项目*历史*的完整描述。你和你的团队将利用版本控制仓库来弄清楚某个 bug 是何时或为何引入的。请确保只提交 cohesive（即相互关联）的变更到仓库，并且在提交时添加描述性且详尽的注释。\n\
+  \n为了让你的包可供他人使用，你必须确保它被托管在某个地方。根据你的需求，这可以是公开或私有的，可以是托管或自托管的。\n\n## 添加包定义文件\n\n大多数编程语言都有定义包的标准方式。这通常只是一个简单的文件，提供包的部分或全部以下属性：\n\
+  \n*   包的名称\n*   维护者，可能还有一些贡献者\n*   版本控制仓库的 URL 和类型\n*   必需的依赖项，例如其他包、特定语言版本等\n\n\
+  尽可能多地了解你的不同选项。一个包含丰富定义文件并正确利用所有选项的包，很可能在你的编程语言的包生态系统中成为一个行为良好的包。\n\n一旦你创建了正确的包定义文件，你可能需要将包注册到某种中央包仓库或注册表中。每种编程语言都有自己的远程包仓库，并附带不同的手册和要求。\n\
+  \n## 使用语义化版本控制\n\n当你发布一个包时，你需要回答以下问题并明确你的意图：\n\n*   你是否会非常谨慎地引入代码 API 的变更？\n*  \
+  \ 你是否会尽量确保这些变更不会破坏用户与你包的交互方式？\n*   在什么情况下你会允许自己对 API 进行大幅更改？\n\n换句话说：你将如何处理*向后兼容性*？包维护者通常遵循一种称为“语义化版本控制”的版本策略。该策略的要点如下：\n\
+  \n*   你可以向包中添加新功能，但每次添加时都要发布一个新的*次*版本（例如 `x.1.x` ⇒ `x.2.x`）。当你想要弃用某些功能时，只需让它们再保留一段时间。\n\
+  *   在发布新的*主*版本时，移除已弃用的部分或引入不向后兼容的变更（例如 `1.x.x` ⇒ `2.x.x`）。\n*   持续修复错误，并将其作为*补丁*版本发布（例如\
+  \ `x.x.1` ⇒ `x.x.2`）。\n\n语义化版本号通常由三个递增的数字组成，例如 `0.1.1`、`2.0.10` 或 `3.1.0`。版本号的三个部分各有其特定含义，这就是为什么这种版本控制被称为*语义化*，意为“具有意义”（而非仅仅是随机数字）。\n\
+  \n包版本号的第一部分，即第一个点之前的数字，称为*主版本号*。第一个主版本号通常是 `0`。这个版本应被视为未完成的、实验性的、频繁改动且不太关心向后兼容性的版本。从主版本号\
+  \ `1` 开始，公共 API 应趋于稳定，包从此拥有一定的可信赖度。每次主版本号递增，都标志着部分代码会破坏向后兼容性。这是方法签名变更、弃用的类或接口被移除的时刻。有时，即使是相同功能的完全重构，也会作为新的*主*版本发布。\n\
+  \n版本号的第二部分是*次版本号*。它也从 `0` 开始计数，但除了代表“第一个”之外，没有特殊的含义。当包中添加了新功能，或现有公共 API 的某些部分被标记为弃用时，次版本号可以递增。一个新的次版本号的承诺是：对用户来说一切不变，他们使用包的现有方式不会被破坏。次版本只会增加使用包的新方式。\n\
+  \n版本号的最后一部分是*补丁版本号*。从版本 `0` 开始，每为包发布一个补丁，它就会递增。补丁可以是错误修复，或是重构的私有代码，即无法仅通过使用包的公共\
+  \ API 访问的代码。由于重构意味着“改变代码结构，不改变其行为”，重构私有包代码不会对现有用户产生任何负面影响。\n\n紧跟在版本号（由主版本号、次版本号、补丁版本号组成，用点分隔）之后，可能有一个文本标识，指示包的状态：`alpha`、`beta`、`rc`（发布候选版本），可选地后跟另一个点号和另一个递增的数字。\n\
+  \n版本号与可选的包版本元标识符结合使用，可以用于比较版本号：\n\n```\n1.9.10\n2.0.0\n2.1.0\n2.1.1-alpha\n2.1.1-beta\n\
+  2.1.1-rc.1\n2.1.1-rc.2\n2.1.1\n```\n\n版本号的比较按自然顺序进行，因此 `2.1.1` 低于 `2.10.1`。版本号的每个部分没有限制，所以你可以持续递增。\n\
+  \n\n\n### 面向向后兼容性的设计\n\n在您为软件包使用语义化版本控制时，提供向后兼容性意味着您要努力让次版本号 `x + 1` 提供与上一版本 `x`\
+  \ 完全相同的功能。换句话说：如果某个用户的代码依赖于版本 `1.1.0` 提供的某个特性，您要承诺该特性在 `1.2.0` 中仍然可用，并且在这两个版本中使用该特性将产生完全相同的效果。它不仅具有相同的行为效果，而且该特性的调用方式也保持不变。\n\
+  \n当然，您可能在两个次版本之间修复了一些错误，并且可能*添加*了一些特性。但这些都不应该给那些将其依赖升级到下一个次版本的用户带来任何问题。他们所有的测试应该仍然通过，一切功能应该像升级依赖之前一样正常工作。\n\
+  \n正如您所能想象的，并且您可能从日常的开发工作中已经了解到，提供*真正的*向后兼容性确实非常困难。您想要取得进展，但对向后兼容性的承诺可能会牵制您。尽管如此，如果您希望自己的软件包被其他开发者使用，您就需要同时提供新特性*和*连续性。\n\
+  \n有一种情况您不*必须*提供连续性，那就是当您的软件包主版本号仍为 `0.x.x` 时。在此阶段，您的软件包会被视为不稳定的，您可以任意变更。这可能会激怒一些早期采用者，但既然他们知道软件包仍然不稳定，也就无法抱怨太多。\n\
+  \n一直让软件包停留在 `0.*` 版本似乎可以让您免于维持向后兼容性的痛苦。然而，一个*不稳定*的软件包不太可能被任何旨在追求*稳定*的严肃项目所采用。在这样的项目中，人们可能依赖您的不稳定软件包，但当他们升级该软件包却发现一切都不再正常工作时，他们会非常恼火。他们将不得不添加额外的集成测试来测试他们代码和您代码之间的边界，以便尽早发现任何兼容性问题。他们会对升级您的软件包感到害怕，因此也会错过所有相关的\
+  \ Bug 或安全漏洞修复。\n\n结论是：您应该明确代码的设计思路，一旦您在一两个项目中测试过您的软件包，就将其作为版本 `1.0.0` 发布。如果您之后确实不喜欢代码的设计，您的策略可以是着手开发版本\
+  \ `2.0.0`，并宣布您将很快停止对版本 `1.0` 进行新功能的开发。如果需要，您仍然可以通过使用版本控制分支来为之前的主版本提供修复。\n\n## 经验法则\n\
+  \n尽管您可能只发布主版本也能应付过去，但更常见的情况是您也会发布次版本。因此，从您发布软件包第一个主版本的那一刻起，面向向后兼容性的设计就应该成为您策略的一部分。在接下来的章节中，我将讨论为了提供向后兼容性，您应该做和不应该做的一些事情。\n\
+  \n这些只是示例和经验法则。还有很多方法可以防止向后兼容性被破坏，但意外仍然可能发生。软件本身就具有复杂性，而且人们使用您代码的方式也存在您官方不支持或尚未了解的情况。这意味着您永远无法做到完全覆盖。但至少可以将潜在的损害降到最低。\n\
+  \n### 不要丢弃任何东西\n\n每当您向软件包中添加内容时，请确保它在下一个版本中仍然存在。这适用于以下内容：\n\n*   类\n*   方法\n*  \
+  \ 函数\n*   参数\n*   常量\n\n如果一个类可以被自动加载，那么它就算是*存在*的，因此类不一定非得在同一个文件中，只需确保类加载器始终能找到它们即可。这意味着您可以将一个类移动到另一个软件包，并将那个软件包添加为依赖项。\n\
+  \n### 重命名时，添加代理\n\n重命名类是可行的，但要确保旧类仍能被实例化：\n\n```\n/**\n * @deprecated 请改用 NewClass\n\
+  \ */\nclass DeprecatedClass extends NewClass\n{\n    // 将继承 NewClass 的所有方法\n}\n\n\
+  class NewClass\n{\n    ...\n}\n```\n\n重命名方法是可行的，但要确保将调用转发到新方法。\n\n```\nclass SomeClass\n\
+  {\n    /**\n     * @deprecated 请改用 newMethod()\n     */\n    public function deprecatedMethod()\n\
+  \    {\n        return $this->newMethod();\n    }\n\n    public function newMethod()\n\
+  \    {\n        ...\n    }\n}\n```\n\n或者，如果您已将功能移动到另一个类，请确保当有人使用旧方法时它仍然有效：\n\n```\n\
+  class SomeClass\n{\n    /**\n     * @deprecated 请改用 Something::doComplicated()\n\
+  \     */\n    public function doSomethingComplicated()\n    {\n        $something\
+  \ = new Something();\n\n        return $something->doComplicated();\n    }\n}\n\
+  ```\n\n### 添加 `@deprecated` 注解\n\n当您弃用代码中的某个元素（无论是类、方法、函数还是属性）时，不应立即将其移除，而应保留到您发布下一个主版本。在此期间，请确保它带有\
+  \ `@deprecated` 注解。不要忘记添加简要的说明，并告知用户他们应该改用何种方式，或者如何修改他们自己的代码，以使其为下一个将移除弃用内容的主版本做好准备。\n\
+  \n重命名方法的参数并不会造成问题（至少在 PHP 中如此），只要它们的顺序和类型不变。重命名接口中定义的方法的参数也不会造成问题。只要参数类型对应，实现接口的类可以使用不同的参数名。\n\
+  \n```\n// 软件包内部定义的接口\ninterface SomeInterface\n{\n    public function doSomething(ObjectManager\
+  \ $objectManager);\n}\n\n// 软件包用户创建的类\nclass SomeClass implements SomeInterface\n\
+  {\n    public function doSomething(ObjectManager $entityManager)\n    {\n      \
+  \  ...\n    }\n}\n```\n\n### 仅在参数列表末尾添加参数，并设置默认值\n\n当您需要为方法添加参数时，请确保将它添加到现有参数列表的末尾。同时确保新参数有一个合理的默认值。\n\
+  \n```\n// 当前版本\nclass StorageHandler\n{\n    public function persist($object)\n\
+  \    {\n        $this->entityManager->persist($object);\n\n        /*\n        \
+  \ * 当前实现总是刷新\n         * entity manager\n         */\n        $this->entityManager->flush();\n\
+  \    }\n}\n\n// 下一版本\nclass StorageHandler\n{\n    public function persist($object,\
+  \ $andFlush = true)\n    {\n        $this->entityManager->persist($object);\n\n\
+  \        // 新实现仅在需要时刷新\n        if ($andFlush) {\n            $this->entityManager->flush();\n\
+  \        }\n    }\n}\n```\n\n引入额外的参数 `$andFlush` 并设置默认值 `true`，是为了确保新方法的行为与旧方法完全相同——旧方法默认就刷新了\
+  \ entity manager。\n\n\n\n### 方法不应产生副作用\n\n不要诱使代码用户依赖调用某个方法时产生的特定副作用。当你后续修改代码时，该副作用很可能消失，从而导致用户代码出错。\n\
+  \n```\n// 旧版本\nclass Stream\n{\n    public function open($file)\n    {\n       \
+  \ /*\n         * 之前的实现会在必要时自动创建目录\n         */\n        $this->createDirectoryIfNotExists($file);\n\
+  \n        $this->handle = fopen($file, 'w');\n    }\n\n    private function createDirectoryIfNotExists($file)\n\
+  \    {\n        ...\n    }\n}\n\n// 新版本\nclass Stream\n{\n    public function open($file)\n\
+  \    {\n        /*\n         * 新实现不再自动创建目录\n         */\n        $this->handle =\
+  \ fopen($file, 'w');\n    }\n}\n```\n\n在旧版本中，`Stream::open()` 在打开文件时会隐式创建目录。这种行为并不可取，因此新版本的\
+  \ `Stream::open()` 将此操作交由用户负责，确保目录已存在。用户可以使用 `Filesystem::isDirectory()` 和 `Filesystem::createDirectory()`\
+  \ 来实现：\n\n```\nclass Filesystem\n{\n    public function createDirectory($directory)\n\
+  \    {\n        ...\n    }\n\n    public function isDirectory($directory)\n    {\n\
+  \        ...\n    }\n}\n```\n\n当然，这一变更会导致向下兼容性问题。但这一问题本可以从一开始就避免：确保每个方法都没有副作用，并且只做一件事（仅此一件），且该职责清晰明确，未来也不易变更。\n\
+  \n### 依赖版本应保持宽松\n\n如果你的包自身存在依赖，请务必不要对其版本号施加过多限制。例如，当你为一个新包编写代码时，可能更倾向于使用其某个依赖的最新版本，比如版本\
+  \ `2.4.3`。\n\n鉴于该依赖包的维护者可能已经充分考虑了向下兼容性，你的包很可能在 `2.3` 版本上也能正常运行，甚至可能兼容 `2.2` 或 `2.1`\
+  \ 版本。\n\n如果你要求依赖版本必须为 `2.4.3` 或更高，那么所有在项目中安装了该依赖较低版本的用户都将被排除在外——即使你的包在这些旧版本上也能完美运行。\n\
+  \n有两种解决方案：强制用户将依赖升级到新版本*或者*放宽你自身的版本要求。由于第一种方案可能导致用户项目出现其他问题（你肯定不想成为这种麻烦的源头），因此几乎总是选择第二种方案最佳：让你的代码兼容旧版本，并放宽自身要求。\n\
+  \n反过来也一样：当某个包发布了新的稳定版本时。作为包的管理者，你应当让你的包也兼容这个新版本。你应该安装该依赖的新版本，并运行你的包的测试，检查是否已经兼容。如有必要，修改你的代码直到所有测试通过。当然，你还需要确保包能继续兼容旧版本的依赖。你可以设置某种持续集成流程来自动化完成这项工作。\n\
+  \n### 使用对象而非原始值\n\n为了提供向下兼容性，建议在通常使用数组或标量值的地方改用对象。请考虑对 `HttpClientInterface` 的如下逐步修改：\n\
+  \n```\n// 版本 1.0.0\ninterface HttpClientInterface\n{\n    public function connect($host);\n\
+  }\n\n// 版本 1.1.0\ninterface HttpClientInterface\n{\n    public function connect(\n\
+  \        $host,\n        $port = 80\n    );\n}\n\n// 版本 1.2.0\ninterface HttpClientInterface\n\
+  {\n    public function connect(\n        $host,\n        $port = 80,\n        $ssl\
+  \ = false\n    );\n}\n\n// 版本 1.3.0\ninterface HttpClientInterface\n{\n    public\
+  \ function connect(\n        $host,\n        $port = 80,\n        $ssl = false,\n\
+  \        $verifyPeer = true\n    );\n}\n```\n\n与其不断增加参数（并按照先前关于向现有方法添加参数的规则赋予默认值），不如从一开始就使用某种值对象，这样会简单得多：\n\
+  \n```\ninterface HttpClientInterface\n{\n    public function connect(\n        ConnectionConfigurationInterface\
+  \ $configuration\n    );\n}\n\nclass ConnectionConfigurationInterface\n{\n    public\
+  \ function getHost();\n    public function setHost($host);\n    public function\
+  \ getPort();\n    public function setPort($ort);\n    public function shouldUseSsl();\n\
+  \    public function useSsl($useSsl);\n    public function shouldVerifyPeer();\n\
+  \    public function verifyPeer($verifyPeer);\n}\n```\n\n这有助于我们提供向下兼容性，同时允许我们向连接配置中添加额外的配置选项。该包的用户不会因为\
+  \ `ConnectionConfigurationInterface` 新增了一个方法而遇到麻烦，只要该方法在用户未提供对应选项时能返回一个合理的默认值即可。\n\
+  \n### 使用私有属性和方法实现信息隐藏\n\n`HttpClientInterface` 的 `connect()` 方法期望接收一个 `ConnectionConfigurationInterface`\
+  \ 类型的对象。使用对象而非原始值的一大好处是可以实现信息隐藏。像 `ConnectionConfiguration` 这样的值对象会对其值进行规范化处理，并确保其行为始终一致：\n\
+  \n```\nclass ConnectionConfiguration\n{\n    private $host = 'localhost';\n    private\
+  \ $port = 80;\n\n    public function setHost($host)\n    {\n        if (strpos($host,\
+  \ ':') !== false) {\n            list($host, $port) = explode($host);\n        \
+  \    $this->setPort($port);\n        }\n\n        $this->host = $host;\n    }\n\n\
+  \    public function setPort($port)\n    {\n        $this->port = (integer) $port;\n\
+  \    }\n\n    public function getHost()\n    {\n        return $this->host;\n  \
+  \  }\n\n    public function getPort()\n    {\n        return $this->port;\n    }\n\
+  }\n```\n\n`ConnectionConfiguration` 类型的对象在任意时刻行为都保持一致，因为它具有合理的默认值。除此之外，它还能接受不同类型的主机名输入（纯主机名或带有端口的主机名），以确保与\
+  \ `ConnectionConfiguration` 旧版本的兼容性。使用该类的旧版或新版用户都察觉不到这种差异，因为这些差异已被 `setHost()` 方法*封装*起来。\n\
+  \n\n\n#### 使用对象工厂\n\n在不同版本的包之间，一个类很可能会有不同的依赖项。\n\n```\n// 旧版本\nclass Validator\n\
+  {\n    public function __construct()\n    {\n        ...\n    }\n}\n\n// 新版本\nclass\
+  \ Validator\n{\n    public function __construct(MetadataFactory $metadataFactory)\n\
+  \    {\n        ...\n    }\n}\n```\n\n旧版本的用户只需这样做就能创建一个 `Validator` 对象：\n\n```\n\
+  $validator = new Validator();\n```\n\n但当用户将验证器包升级到新版本时，由于缺少构造函数参数，这显然会引发错误。从那时起，他们需要先创建一个\
+  \ `MetadataFactory`：\n\n```\n$metadataFactory = new MetadataFactory();\n$validator\
+  \ = new Validator($metadataFactory);\n```\n\n为了防止这类向后兼容性的破坏，更好的做法是，我们一开始就为 `Validator`\
+  \ 对象提供一个工厂。这样一来，用户只需要先创建一个工厂（该工厂不应需要构造函数参数），然后就可以使用该工厂来创建新的验证器，而无需担心后续的其他构造函数参数：\n\
+  \n```\nclass ValidatorFactory\n{\n    public function createValidator()\n    {\n\
+  \        $metadataFactory = new MetadataFactory();\n\n        return new Validator($metadataFactory);\n\
+  \    }\n}\n```\n\n如果在未来版本中，`Validator` 类需要其他构造函数参数，工厂会在后台自动添加，而用户无需了解这些细节。\n\n####\
+  \ 等等\n\n现在你应该明白这个思路了。有很多方法可以使你的代码保持向后兼容，同时又能为未来的更改留出空间。关于这个主题，我想向你推荐 Garrett Rooney\
+  \ 的一篇有趣文章：[保持向后兼容性](http://www.onlamp.com/pub/a/onlamp/2005/02/17/backwardscompatibil%0Aity.html)。他描述了\
+  \ Subversion 项目的开发者们为保持向后兼容性所尝试的许多有趣方法，同时实现了*向前兼容性*。另一份有趣的文件是 Symfony 框架团队提供的[“我们的向后兼容性承诺”](http://symfony.com/doc/current/contributing/code/bc.html)。它对你来说也可能是一份很好的指南。\n\
+  \n### 添加元文件\n\n绝对必要的元文件包括：以 `README` 文件形式提供的快速入门指南、以许可证文件形式提供的一些法律内容，以及一个变更日志。\n\
+  \n#### `README` 和文档\n\n`README` 文件应位于包的根目录。它包含用户开始使用所需的一切信息。`README` 文件可能是该包唯一的官方文档。如果不是，它应包含一个链接，指向包内其他的文档来源（例如在\
+  \ `meta/doc` 目录下）或一个专门的网站。无论你选择哪种策略，`README` 文件都是*必须的*，因为它是人们了解你包的起点。\n\n`README`\
+  \ 文件是一个文本文件。为了便于在终端中阅读，应将其行宽控制在合适的范围内（例如 80 列）。对其进行一些样式和结构上的处理也是个好主意。通常的做法是使用 [Markdown](http://daringfireball.net/projects/markdown/syntax)\
+  \ 编写该文件，这为你提供了一些基本的标记选项。你可以将一些文字设为斜体或粗体，添加代码块和章节标题。如果在 `README` 文件中使用 Markdown，请将文件重命名为\
+  \ `README.md`。\n\n`README` 文件应至少包含以下章节：\n\n##### 安装与配置\n\n这一部分可以很简单，只需提到在项目中安装该包的命令即可，例如：\n\
+  \n```\ncomposer require matthiasnoback/some-package\n```\n\n然后告诉用户使用该包所需的其他所有操作。他们可能需要设置或配置一些内容、清除缓存、在数据库中添加一些表等。\n\
+  \n##### 使用方法\n\n你需要向用户展示如何使用你包中的代码。这需要快速解释一些用例以及针对这些情况的*代码示例*。\n\n##### 扩展点\n\n\
+  如果该包设计为可扩展的，或者有适用于它的插件，或能使该库方便地集成到基于框架的项目中的捆绑包/模块，请务必提及这些*扩展点*。\n\n##### 局限性（可选）\n\
+  \n你应该提及该包目前未能提供解决方案的用例。还应该提及已知问题（错误或其他限制），以及你可能打算在未来某个时候实现的某些功能。\n\n#### 许可证\n\n\
+  另一个必需的文件是 `LICENSE` 文件。即使你可能已经在包定义文件中提供了适用于你包的许可证*名称*，你仍然应该将*完整的*许可证添加到你的包中。它应位于包根目录下名为\
+  \ `LICENSE` 的文件中。如果你选择 MIT 许可证，该文件应包含以下内容：\n\n```\n版权（c）<年份> <名称>\n\n特此免费授予任何获得本软件及相关文档文件（“软件”）副本的人，不受限制地处理本软件的权利，包括但不限于使用、复制、修改、合并、发布、分发、再许可和/或销售本软件副本的权利，并允许向其提供本软件的人这样做，但须满足以下条件：\n\
+  \n上述版权声明和本许可声明应包含在本软件的所有副本或实质性部分中。\n\n本软件按“原样”提供，不提供任何明示或暗示的保证，包括但不限于对适销性、特定用途的适用性和不侵权的保证。在任何情况下，作者或版权持有人均不对任何索赔、损害或其他责任负责，无论是合同行为、侵权行为还是其他行为，均由本软件或本软件的使用或其他交易引起、产生或与之相关。\n\
+  ```\n\n如果你想知道为什么在包中包含许可证文件很重要：这取决于你所在的国家，但一些公司需要你的明确许可才能按他们的意图使用你的代码。他们希望避免因意外侵犯版权而引发的法律纠纷。同样重要的是：它可以免除他人使用你的代码时可能造成任何损害的你的责任。\n\
+  \n"
+- '# 变更日志
+
+
+  你包的每个版本可能都由多次提交组成，至少解决一个问题。你可能添加了一些功能，也可能修复了一些错误。可能还有一些非常重要的安全修复。用户应该能够快速看到两个版本之间发生了什么变化，以及他们是否需要升级其依赖项。人们会查看此类更改列表的地方是
+  `CHANGELOG` 文件。
+
+
+  每个新版本（主版本、次版本或补丁版本）在变更日志中都有其自己的章节，你可以在其中描述自上一版本以来所做的更改。简要描述添加的新功能、已弃用（但未删除）的内容以及已修复的问题。可以指出问题跟踪器中的问题。我自己的一个
+  `CHANGELOG.md` 文件示例：
+
+
+  ```
+
+  # 变更日志
+
+
+  ## v0.5.0
+
+
+  - 在与预期类进行比较之前，自动解析定义中的类。
+
+
+  ## v0.4.0
+
+
+  - 添加了 `ContainerBuilderHasSyntheticServiceConstraint` 及相应的断言（由 @WouterJ 建议）。
+
+
+  ...
+
+  ```
+
+
+  虽然没有标准格式，但 [keepachangelog.com](http://keepachangelog.com/) 上提出的格式既简单又完整。
+
+
+  | ![提示](img/leanpub_key.png) |
+
+
+
+
+  '
+- '# 升级说明
+
+
+  更新日志的每个章节都可能包含一些升级说明，用以告知用户在升级到新版本时需要采取的操作。例如，当某些类已弃用时，最好在更新日志中注明实际移除这些类的版本号。在某些情况下，这些升级说明会占用过多篇幅，从而干扰实际更新日志的阅读体验。此时就应该将升级说明迁移到特定的
+  `UPGRADE-x` 文件中。例如 `UPGRADE-3.md` 文件将包含将此软件包依赖从 `2.x.x` 版本升级到 `3.x.x` 版本的说明。请记住，在主版本号之间不应要求用户执行任何操作，因为次版本号和补丁版本号仅引入向后兼容的变更。
+
+
+  '
+- "# 质量控制\n\n我们已讨论了使软件包成为优秀软件包（或“好产品”）的诸多特性。其中大部分特性都与软件包的基础架构有关：一个规范软件包应在版本控制、软件包定义文件、依赖项及其版本以及向后兼容性方面表现出良好规范。软件包需要配备若干元文件（如文档和许可证文件等）才能被正常使用。\n\
+  \n你可能已经注意到，到目前为止我们并未过多关注软件包中的实际代码。当然，在后续章节中我们将详细讨论软件包中类所需的特性。但在本章最后几节中，我将首先指出软件包基础架构中能帮助你创建高质量代码的一些要点。\n\
+  \n## 从用户视角看质量\n\n一个软件包对其包含的代码做出了一些隐含承诺。它本质上在说：\n\n> 你可以将我添加到你的项目中。*我的*代码将满足*你的需求*。你无需自己编写这些代码。这将使你非常满意。\n\
+  \n当我偶然发现一个可能“满足我需求”的软件包时，我首先会阅读 `README` 文件（以及任何可用的其他文档）。当软件包的描述与我本打算自己编写（如果该软件包不存在的话）的代码思路吻合时，接下来我会深入研究代码。我会快速浏览目录结构、类名，然后这些类内部的代码，并对其进行批判性评估。\n\
+  \n我首先会寻找该软件包支持的业务场景。软件包维护者可能是为了支持自己的某个特定业务场景才创建了这个软件包。而我的业务场景很可能（即使不是完全不同的，也是略有差异的）与他们的不同。因此，我特别关注的一个特性是扩展性：是否可以在不修改代码本身的情况下改变软件包中某些类的行为？扩展性良好的一些迹象包括使用了接口（另见*依赖倒置原则*）和依赖注入（另见*开闭原则*）。\n\
+  \n此外，软件包的代码可能包含需要修复的错误。在阅读代码时，我会尝试评估修复代码问题所需的工作量——软件包中是否包含职责过多的类？是否可以通过简单地实现软件包中定义的接口来替换有缺陷的实现，还是我必须复制长篇代码来复现其行为？\n\
+  \n最后，我会查看软件包中可用的自动化测试。测试是否*足够*？测试代码本身是否整洁？它们是否具有实际意义，还是仅仅为了测试覆盖率而存在？如果根本没有测试呢（这在大*多数*软件包中很常见）？我如何信任这些代码能在我的项目中使用？我怎么可能有勇气将这些代码部署到生产服务器让真实用户执行？\n\
+  \n我在向项目添加依赖时如此谨慎的原因在于：一旦安装并开始使用其包含的代码，我就[需要为其负责](https://igor.io/2013/09/24/dependency-responsibility.html)。尽管许多软件包维护者对于提供支持非常认真，但并非每个人都会修复所有报告的问题或添加缺失的功能，即使你很友好地为此创建了拉取请求。当软件包不符合你的期望时，你很可能会孤立无援。\n\
+  \n因此，你需要能够在不修改软件包内部代码的情况下修复错误并添加功能（因为你实际上无法做到这一点）。你必须能够接受这一点。\n\n## 软件包维护者的职责\n\n\
+  作为软件包维护者，你需要遵循既定的设计原则来编写代码，例如本书前一部分解释的 SOLID 原则。但还有一些其他（更简单的）准则需要遵守，以生成良好或“整洁”的代码。\n\
+  \n> **提示：** 请参阅相关章节以获取更多背景信息。\n\n### 静态分析\n\n为了验证代码质量达到一定水平且不会随时间退化，你可以利用自动静态分析工具。这些工具可以检查代码，并基于一套（在大多数情况下可完全配置以反映自身质量标准）规则给出判定结果。\n\
+  \n### 添加测试\n\n当然，代码外观良好很重要。但运行良好更为重要。如何验证这一点？通过为软件包添加一个“大小适当”的测试套件。\n\n关于这究竟意味着什么，存在截然不同的观点：应该编写多少测试？你是[先写测试](http://blog.8thlight.com/uncle-bob/2013/09/23/Test-first.html)，再写代码？应该添加集成测试还是功能测试？软件包需要达到多少代码覆盖率？\n\
+  \n你应该问自己的关键问题是：*我关心代码的未来吗*？测试的目的是为了日后能安全地进行重构。如果你只是编写代码并在一个项目中使用它，你可能觉得没有必要为其编写测试。相反，如果这段代码*将在其他任何项目*中被*其他人*使用，那么你绝对需要相当庞大的测试套件。在这种情况下，你会希望持续修复错误或为软件包添加新功能。如果没有测试，进行这些更改将变得困难且危险。在做出更改后，你怎么能相信软件包能按预期运行呢？\n\
+  \n因此，测试支持重构。它们将极大地帮助你在未来的提交中防止回归。但测试也可以作为代码的规范说明。它们描述了当用户在某些特定情况下使用代码时的预期行为。这就是为什么测试在理论上可以充当代码的文档。\n\
+  \n当然，这并非完全正确，因为测试只讲述了故事的一小部分，从未讲述完整故事。它们没有引言，没有结语，无法填补任何（概念性的）知识空白。尽管如此，将测试作为代码的规范和其行为的描述非常重要，因为它们能让代码的用户知道可以调用哪些方法、需要提供哪些参数，以及在调用前需要满足哪些前置条件。\n\
+  \n如果一个软件包没有测试或测试太少，它向用户传递的信息是：\n\n> 我不关心这段代码的未来，我不确定当我修改某些内容时，一切能否继续正常工作。事实上，我让你完全无法相信这段代码是可靠的。我今朝有酒今朝醉，不考虑明日。YOLO\
+  \ :)\n\n> **提示：** 请参阅相关章节以获取更多背景信息。\n\n\n\n#### 设置持续集成\n\n所有测试都需要频繁运行。当然，在开发过程中你会一直运行测试。但每次你创建新分支（用于新版本）、修复某些\
+  \ Bug 的补丁分支或接受拉取请求时，都必须重新运行测试。否则你就无法确切知道一切是否按预期运行。手动完成所有这些工作会耗费过多精力。而这就是持续集成发挥作用的地方。持续集成意味着对项目仓库的每一次更改都会触发其构建流程。如果出现任何问题，项目团队将收到通知，并可以（立即）修复问题。对于将要交付的软件产品，构建流程可能包括生成可执行文件或\
+  \ ZIP 文件。对大多数项目而言，构建流程的主要价值在于，所有测试都将被运行。构建流程可能产生的其他产物包括代码覆盖率和代码质量指标。\n\n## 结论\n\n\
+  本章讨论的大部分内容都非常实用。其根本原因是：你需要先正确搭建包的基础设施，才能使其具备可复用性。为了使你的包能够被你、你的团队成员或全球各地的外部开发者用于他们的项目，它必须是一个*真正优秀的产品*。你需要（或接替你的包维护者需要）能够一次性发布该包，并通过良好的基础设施来支持未来的版本发布。用户应该能够理解这个包是关于什么的、如何使用它，以及在未来的版本中他们可以期待什么。\n\
+  \n以单个包的形式发布的代码构成了包*内聚性*的第一个方面。如果包的*发布*流程难以管理或根本未加管理，它就无法被恰当*复用*。本章概述了从首次发布到任何未来版本，从补丁版本到主要版本，一个包以可管理方式发布意味着什么。这个流程涉及许多我们未在此详述的细节，但这些细节通常与你使用的编程语言密切相关。\n\
+  \n在继续讨论第二个*内聚性*原则（*共同复用原则*）之前，还有最后一点说明：我写了这么多创建“优秀”包所需做的事情，可能让你感到畏惧。也许你正想放下这本书，放弃有朝一日发布一个被无数人使用的包的梦想。但请不要放弃！当然，创建你的第一个包可能会遇到一些困难。它需要花费一些时间，你可能会对自己采取的步骤感到些许不安，可能会忘记一些事情，也可能会犯一些错误。好处是：你会学得很快，形成某种习惯，而且根据我的经验，别人会毫不吝啬地为你提供关于你的包、其中的代码和元文件、以及你为每次更改添加版本号的方式等方面的有用反馈。\n\
+  \n读完本书后，尽管放手去做，寻找一些实际建议来执行本章中描述得较为抽象的内容，并成为活跃的、分享代码的开发者社区的一员吧。\n\n## 共同复用原则\n\n\
+  在上一章中，我们讨论了*发布/复用等价原则*。这是包内聚性的第一个原则：它讲述了关于哪些类应该被放在同一个包中的重要部分，即那些你可以作为包进行妥善发布和维护的类。你需要负责交付一个真正意义上的产品包。\n\
+  \n如果你遵循上一章中的所有建议，你将会得到一个表现良好的包。它具有出色的易用性和可获得性，因此能被其他开发者迅速采用。但是，即使一个包*作为包*表现良好，它也可能同时并不那么“*有用*”。\n\
+  \n当你将类分组到包中时，需要避免两个极端。你可能拥有一个非常棒的集合，包含许多非常有用的类，实现了几个有趣的功能。如果你将所有类作为一个包发布，你将强迫用户将整个包拉入他们的项目，即使他们只使用了其中很小一部分。这对他们来说是一个相当大的维护负担。\n\
+  \n然而，如果你把每个单独的类都放进一个独立的包，那么你将需要发布大量的包。这会增加你自己的维护负担。同时，用户也很难管理他们自己的依赖列表，并跟踪那些小包的所有新版本。\n\
+  \n在本章中，我们将讨论第二个*包内聚性*原则，即*共同复用原则*。它能帮助你决定哪些类应该放在同一个包中，更重要的是：哪些类应该被移到另一个包中。当我们选择要复用的类或接口时，*共同复用原则*告诉我们：\n\
+  \n> 一起使用的类应该打包在一起。\n\n因此，在设计包时，你应该将那些*会一起*使用的类放入其中。这似乎有点显而易见；你不会把完全不相关、从不一起使用的类放在一个包里。当我们考虑这个原则的另一面时，事情就变得不那么明显了：你不应该将*不*一起使用的类放在一个包里。这包括那些很可能*不会*一起使用的类（这会导致用户的项目中引入了无关的代码）。\n\
+  \n在本章中，我们首先讨论一些明显违反此规则的包：它们包含了各种不会一起使用的类。原因要么是这些类实现了孤立的功能，要么是它们具有不同的依赖关系。有时包维护者将这些类放在同一个包中，是因为它们具有某种概念上的相似性。有些人可能认为这能提高对他们自己或用户而言的包的可用性。\n\
+  \n在本章末尾，我们试图以更积极的方式表述该原则，并讨论一些指导性问题，可以用来使你的包符合*共同复用原则*。\n\n### 违反原则的迹象\n\n有许多迹象或“坏味道”，可以帮助你识别出违反*共同复用原则*的包。我将讨论其中一些迹象，并会使用一些真实世界的包作为例子。在继续之前先简单说明一下：我无意质疑这些包的伟大之处：它们都是由专家级开发者创建的、被全球众多用户使用的成熟包。然而，我并不同意其中一些包设计上的选择。因此，你应将我下面的评论视为我对理想包设计的看法，而不是愤怒的批评。\n\
+  \n\n\n#### 特性分层\n\n违背*共同复用原则*的包最显著的特征，就是我称之为“特性分层”的现象。我非常喜欢术语*分层*，现在正是使用它的完美时机：*一个层*（[词典.com](http://dictionary.reference.com/browse/strata)）的定义是：\n\
+  \n> 一种天然或人工形成的物质层，通常指彼此堆叠的多个平行层之一。\n\n我想将“特性分层”定义为：同一包中共存，但彼此不依赖的特性。这意味着你可以使用特性\
+  \ A 而不使用特性 B，但在不干扰特性 A 的情况下添加特性 B 也是可行的。这也意味着之后禁用特性 B 也没有问题，并且不会导致特性 A 失效。特性 A 和特性\
+  \ B 互不干扰，它们*并行*工作。\n\n在包的语境中，特性分层通常表现为彼此归属的类，因为它们实现了某个特定功能。但当一个功能实现后，包的维护者会不断向同一个包中添加由多个类集合组成的新功能。大多数情况下，这是因为这些功能在*概念上*相关，而非*实质上*相关。\n\
+  \n### 明显的分层\n\n有时，你可以通过包中每个*特性层*都拥有独立命名空间这一事实来识别分层包。这样的例子有很多，我们来看看[`symfony/security`](https://packagist.org/packages/symfony/security)包，其中包含\
+  \ [Symfony Security 组件](https://github.com/symfony/Security)。通过查看其目录/命名空间树可以发现，它有四个主要的命名空间：`Acl`、`Core`、`Csrf`\
+  \ 和 `Http`，每个命名空间都包含许多类：\n\n```\n.\n├── Acl\n│   ├── Dbal\n│   ├── Domain\n│   ├──\
+  \ Exception\n│   ├── Model\n│   ├── Permission\n├── Core\n│   ├── Authentication\n\
+  │   ├── Authorization\n│   ├── Encoder\n│   ├── Event\n│   ├── Exception\n│   ├──\
+  \ Role\n│   ├── User\n│   ├── Util\n│   └── Validator\n├── Csrf\n└── Http\n```\n\
+  \n这些主要命名空间中的类不必同时使用：`Acl` 中的类仅依赖于 `Core`，`Http` 中的类依赖于 `Core` 中的类，并可选择性地依赖于 `Csrf`\
+  \ 中的类，反之则不成立。这意味着如果有人安装这个包只是为了使用 `Csrf` 类，他们只会用到这个包的一小部分。所以，如果我们思考*共同复用原则*的核心要义（“一起使用的类，应打包在一起”），这显然是对该原则的违背。\n\
+  \n如你所见，一些主要命名空间被进一步拆分为子命名空间。而事实证明，许多子命名空间中的类可以与其他命名空间中的类分开独立使用。这再次表明*共同复用原则*已被违背，并且该包应该被拆分。幸运的是，包维护者已经决定将这个包拆分为多个其他包，因此现在至少主要命名空间都有自己的包定义文件，可以单独安装。\n\
+  \n### 模糊的分层\n\n在许多其他情况下，包的特性分层并不那么容易发现。围绕某一特定功能分组的类并非通过命名空间分隔，而是通过其他划分原则，例如类的*类型*。来看看[`nelmio/security-bundle`](https://packagist.org/packages/nelmio/security-bundle)包，它包含\
+  \ [NelmioSecurityBundle](https://github.com/nelmio/NelmioSecurityBundle)，可用于 Symfony\
+  \ 项目，以添加框架本身未提供的一些特定安全措施。由于 Symfony [HttpKernel](https://github.com/symfony/HttpKernel)\
+  \ 的特性，所有与安全相关的内容都可以作为事件监听器（*event listener*）实现，这些监听器会介入将请求转换为响应的过程。一些与安全相关的事件监听器会阻止内核进一步处理当前请求（例如，基于所使用的协议），而另一些监听器则修改最终响应（例如，加密\
+  \ cookie 或会话数据）。\n\n通过查看该包的目录树，你可以轻易发现，大多数功能都是作为事件监听器引入的，其中一些可能使用诸如 `Encrypter`\
+  \ 和 `Signer` 等工具类：\n\n```\n.\n├── ContentSecurityPolicy\n│   └── ContentSecurityPolicyParser.php\n\
+  ├── Encrypter.php\n├── EventListener\n│   ├── ClickjackingListener.php\n│   ├──\
+  \ ContentSecurityPolicyListener.php\n│   ├── EncryptedCookieListener.php\n│   ├──\
+  \ ExternalRedirectListener.php\n│   ├── FlexibleSslListener.php\n│   ├── ForcedSslListener.php\n\
+  │   └── SignedCookieListener.php\n├── Session\n│   └── CookieSessionHandler.php\n\
+  └── Signer.php\n```\n\n你可以从监听器的名称猜出，每个监听器都有特定的功能，并且每个监听器都可以单独使用。通过查看该包的可用配置选项可以证实这一猜测：\n\
+  \n```\nnelmio_security:\n    # 签名/验证所有 cookie\n    signed_cookie:\n        names:\
+  \ ['*']\n\n# 加密所有 cookie\n    encrypted_cookie:\n        names: ['*']\n\n# 防止整个网站被框架嵌套\n\
+  \    clickjacking:\n        paths:\n            '^/.*': DENY\n\n# 防止重定向到网站域名之外\n\
+  \    external_redirects:\n        abort: true\n        log: true\n\n# 防止内联脚本、不安全的\
+  \ eval、外部\n    # 脚本/图片/样式/框架等\n    csp:\n        default: [ self ]\n\n...\n```\n\
+  \n很明显，所有这些监听器都代表了不同的功能，每个功能都可以独立配置，并且任何监听器都可以被禁用，而其他监听器仍能正常工作。这迫使我们得出结论：当你使用这个包中的一个类时，你并不总是会用到这个包内的所有其他类（甚至大多数其他类）。因此，这个包以一种非常明显的方式违背了*共同复用原则*。某人若只想使用此包提供的其中一个功能（他们完全可以这么做！），仍然必须安装整个包。\n\
+  \n当我们查看剩余的配置选项时，情况变得更有趣了，包的某些部分甚至是互斥的：HTTPS 处理不能同时设置为“强制”和“灵活”模式：\n\n```\nnelmio_security:\n\
+  \    ...\n\n# 强制 HTTPS 处理，请勿与灵活模式结合使用\n    # 并在启用此选项前确保你的网站已配置 SSL\n## forced_ssl:\n\
+  ### hsts_max_age: 2592000 # 30 天\n### hsts_subdomains: true\n\n# 灵活 HTTPS 处理\n##\
+  \ flexible_ssl:\n### cookie_name: auth\n### unsecured_logout: false\n```\n\n这意味着，当你使用此包中的某个特定类（例如\
+  \ `ForcedSslListener`）时，你绝对不会使用该包中的*所有*其他类，事实上你*肯定*不会使用 `FlexibleSslListener`。当然，这绝对要求对包进行拆分，以便用户不必担心这种互斥性。\n\
+  \n\n\n"
+- "# 仅在安装了……时才能使用的类\n\n请注意，之前的示例涉及的是提供*独立*功能层的软件包，但这些功能都具有*相同的依赖项*（本例中是其他 Symfony\
+  \ 组件或整个 Symfony 框架）。接下来的示例将涉及软件包内具有不同依赖关系的功能层。\n\n让我们来看看包含 [Monolog](https://github.com/Seldaek/monolog)\
+  \ 日志记录器的 [`monolog/monolog`](https://packagist.org/packages/monolog/monolog) 包。该包的主要类是\
+  \ `Logger` 类（显而易见）。然而，日志消息的实际处理是由 `HandlerInterface` 的实例完成的。通过组合不同的处理器、激活策略、格式化程序和处理器，可以配置日志记录的每一部分。该包试图为所有你能写入日志消息的地方提供支持，例如文件、日志服务器、数据库等。这产生了以下文件列表（这个列表相当大，但仍然比实际列表短）：\n\
+  \n```\n.\n├── Formatter\n│   ├── ChromePHPFormatter.php\n│   ├── FormatterInterface.php\n\
+  │   ├── GelfMessageFormatter.php\n│   ├── JsonFormatter.php\n│   ├── LogstashFormatter.php\n\
+  │   └── WildfireFormatter.php\n├── Handler\n│   ├── AmqpHandler.php\n│   ├── BufferHandler.php\n\
+  │   ├── ChromePHPHandler.php\n│   ├── CouchDBHandler.php\n│   ├── CubeHandler.php\n\
+  │   ├── DoctrineCouchDBHandler.php\n│   ├── ErrorLogHandler.php\n│   ├── FingersCrossedHandler.php\n\
+  │   ├── FirePHPHandler.php\n│   ├── GelfHandler.php\n│   ├── HandlerInterface.php\n\
+  │   ├── HipChatHandler.php\n│   ├── MailHandler.php\n│   ├── MongoDBHandler.php\n\
+  │   ├── NativeMailerHandler.php\n│   ├── NewRelicHandler.php\n│   ├── NullHandler.php\n\
+  │   ├── PushoverHandler.php\n│   ├── RavenHandler.php\n│   ├── RedisHandler.php\n\
+  │   ├── RotatingFileHandler.php\n│   ├── SocketHandler.php\n│   ├── StreamHandler.php\n\
+  │   ├── SwiftMailerHandler.php\n│   ├── SyslogHandler.php\n│   ├── TestHandler.php\n\
+  │   └── ZendMonitorHandler.php\n├── Logger.php\n└── Processor\n    ├── MemoryProcessor.php\n\
+  \    ├── ProcessIdProcessor.php\n    └── PsrLogMessageProcessor.php\n```\n\n开发者可以安装这个包，并开始为*其开发环境中已有*的任何存储设施实例化处理器类。作为用户，你无需考虑应该安装哪个包，始终使用主包即可。这似乎具有很高的可用性因素：难道这不简单吗？无论你处于何种情况，只需安装\
+  \ `monolog/monolog` 包，即可立即使用（这被称为“开箱即用”的方法）。\n\n正如我们将要看到的，这种设计选择给用户和包维护者都带来了诸多复杂性。问题是：这个包并未完全诚实地声明其依赖关系。它包含了各种功能的代码，但所有这些代码需要许多不同的额外组件才能正常运行。例如，`MongoDBHandler`\
+  \ 需要安装 `mongo` PHP 扩展。现在当我安装这个包时，Composer 不会验证该扩展是否已安装，因为它被列为包定义文件中的一个可选依赖项（`ext-mongo`，位于\
+  \ `suggest` 键下）：\n\n```\n{\n  \"name\": \"monolog/monolog\",\n  ...\n  \"require\"\
+  : {\n    \"php\": \">=5.3.0\",\n    \"psr/log\": \"~1.0\"\n  },\n  ...\n  \"suggest\"\
+  : {\n    \"mlehner/gelf-php\": \"发送日志消息到 GrayLog2\",\n    \"raven/raven\": \"发送日志消息到\
+  \ Sentry\",\n    \"doctrine/couchdb\": \"发送日志消息到 CouchDB\",\n    \"ext-mongo\":\
+  \ \"发送日志消息到 MongoDB\",\n    \"aws/aws-sdk-php\": \"发送日志消息到 AWS 服务\"\n    ...\n \
+  \ },\n  ...\n}\n```\n\n因此，如果我的开发环境中没有安装 `mongo` 扩展，但安装了 `monolog/monolog` 包，并且我想使用它的\
+  \ `MongoDBHandler` 将日志消息存储在 Mongo 数据库中，我就必须*手动*将 `ext-mongo` 作为依赖项添加到自己的项目中：\n\n\
+  ```\n{\n    \"require\": {\n        \"ext-mongo\": ...\n    }\n}\n```\n\n我遇到的第一个阻碍问题是，我不知道需要安装哪个版本的\
+  \ `mongo` PHP 扩展才能使用 `MongoDBHandler`。除了尝试安装最新的稳定版本并*希望*它被 `MongoDBHandler` 支持之外，没有其他办法。只有当\
+  \ `MongoDBHandler` 附带能够完全指定其行为的单元测试时，我才能确切知晓这一点。然后我可以运行测试，看看它们是否与我刚安装的特定版本 `ext-mongo`\
+  \ 兼容。这是我对将 `MongoDBHandler` 作为 Monolog 核心包的一部分这一设计选择的第一个反对意见。\n\n对这种方法的第二个反对意见是，它迫使我向*自己项目的*依赖项列表中添加\
+  \ `mongo` 扩展。这是非常错误的，因为它不是*我的*项目的依赖项，而是 `monolog/monolog` 包的依赖项：它是该包中*某个类的*依赖项。我自己的项目可能完全不包含任何与\
+  \ MongoDB 相关的代码，却因为我想使用 `MongoDBHandler` 类而不得不在我的项目中要求安装 `mongo` 扩展。\n\n因此，`monolog/monolog`\
+  \ 包未能妥善处理其依赖关系，我不得不自己来处理。但这与我使用依赖项或包管理器来安装*我的*每个依赖项作为供应商包的原因大相径庭。我希望包能够*完全负责管理自己的依赖关系*：了解包内每个类的依赖关系并猜测需要手动安装哪些才能使用它们，这不是我的责任。此外，我不应该成为那个需要找出哪个版本的依赖项与包内代码兼容的人。这是包维护者的任务。\n\
+  \n那么，为什么 `monolog/monolog` 的维护者没有将 `ext-mongo` 依赖项添加到所需的包列表中呢？嗯，想象一下，一个开发者只想使用 `StreamHandler`，它只是将日志消息添加到实际文件系统中的文件里。他们不需要\
+  \ Mongo 数据库，也不需要安装 `mongo` 扩展。如果 `ext-mongo` 是必需的依赖项，那么安装 `monolog/monolog` 包将迫使他们也安装\
+  \ `mongo` 扩展，即使真正需要该扩展的代码在他们的环境中永远不会被执行。这就是为什么 `ext-mongo` 只是一个*建议的依赖项*。\n\n但这个理由适用于\
+  \ `monolog/monolog` 包提供的每一个特定的处理器。并且几乎所有的处理器都将被某个特定的用户独占使用，这意味着该包同样多次违反了*共同复用原则*。对于包中的任何一个处理器，其他处理器及其可选的依赖项可能永远不会被同时使用。\n\
+  \n\n\n### 建议重构\n\n解决这个问题的方法很简单：拆分 `monolog/monolog` 包。每个处理器应该拥有自己的包，并包含其*真正*的依赖项。例如，`MongoDBHandler`\
+  \ 应位于 `monolog/mongo-db-handler` 包中：\n\n```\n{\n    \"name\": \"monolog/mongo-db-handler\"\
+  ,\n    \"require\": {\n        \"php\": \">=5.3.2\",\n        \"monolog/monolog\"\
+  : \"~1.6\",\n        \"ext-mongo\": \">=1.2.12,<1.6-dev\"\n    }\n}\n```\n\n这样一来，每个特定处理器包都可以明确声明其依赖项以及这些依赖项支持的版本，并且不再存在可选的依赖项（请稍加思考：依赖项如何才能真正做到“可选”？）。如果我选择安装\
+  \ `monolog/mongo-db-handler`，我可以放心，每个依赖项都会为我检查，并且在安装该包后，其中的每一行代码都可以在我的开发环境中执行。\n\
+  \n![具有显式依赖关系的 `monolog` 包。](img/common-reuse-principle----monolog-packages.png)\n\
+  \n具有显式依赖关系的 `monolog` 包。\n\n此前，`monolog/monolog` 的包定义文件包含了一些有用的建议，提示用户可安装哪些其他扩展和包以解锁某些功能。现在，既然\
+  \ `ext-mongo` 依赖项已移至 `monolog/mongo-db-handler` 包，用户如何知道他们可以使用 Mongo 数据库来存储日志消息？好吧，这个\
+  \ `monolog/mongo-db-handler` 包本身可以列在 `monolog/monolog` 包的建议依赖项下：\n\n```\n{\n  \"\
+  name\": \"monolog/monolog\",\n  ...\n  \"suggest\": {\n    \"monolog/mongo-db-handler\"\
+  : \"将日志消息发送到 MongoDB\",\n    \"monolog/gelf-handler\": \"将日志消息发送到 GrayLog2\",\n\
+  \    \"monolog/raven-handler\": \"将日志消息发送到 Sentry\",\n    ...\n  },\n  ...\n}\n\
+  ```\n\n### 一个包应该“可链接”\n\n让我们最后再看一下 `MongoDBHandler`，因为它目前仍然是 `monolog/monolog` 包的一部分。我们已经得出结论：安装该包后，如果不先安装\
+  \ `mongo` PHP 扩展，你将无法使用这个类。如果不这样做，并尝试使用这个特定的处理器，我们将会遇到各种错误，尤其是与未找到类相关的错误。然而，`MongoDBHandler`\
+  \ 内部的代码在严格意义上是正确的，只是在这个项目的上下文中无法工作。\n\n我们需要在这里就正确性进行概念上的划分，这种划分在 PHP 开发者中并不常见。在许多编程语言中，代码问题可能发生在*编译*时或*链接*时。编译代码意味着检查其语法、构建抽象语法树、将高级代码转换为低级代码。编译步骤的结果是目标文件，需要将它们链接在一起才能执行。在链接过程中，对类和函数的引用将被验证。如果某个函数或类在任何目标文件中都未定义，链接器将产生错误。\n\
+  \nPHP 的一个特点是它没有链接过程。是的，它会编译代码，但如果一个类或函数不存在，只有在运行时才会被发现，而且即使在大多数情况下，也会发现得很晚。\n\n\
+  我坚信，尽管 PHP 允许我们在这一点上非常灵活，但我们必须教会自己更多地以“编译型语言”的方式思考。我们必须问自己：这段代码能编译吗？当然，否则它就是格式错误的代码。而对于我包中每个明确的、非可选的依赖项，我们得问：这段代码能“链接”吗？如果\
+  \ `MongoDBHandler` 仍然留在 `monolog/monolog` 包中（该包将 `mongo` 扩展作为建议依赖项），那么答案将是“不能”。如果我们将\
+  \ `MongoDBHandler` 移至它自己的 `monolog/mongo-db-handler` 包（该包对 `ext-mongo` 有显式依赖），那么答案将是“能”，正如它应该的那样。\n\
+  \n### 更清晰的发布\n\n我想在此讨论 `monolog/monolog` 包的最后一个特性，这再次指向我们应该为每个特定处理器创建独立包的方向。\n\n\
+  正如我们在关于*发布/复用等价原则*的章节中看到的，一个包要成为一个好的软件产品至关重要。优秀软件的一个重要特征是，新版本不会引入向后兼容性的破坏。然而，`monolog/monolog`\
+  \ 包中的 `MongoDBHandler` 显示了为向后兼容而斗争的明显迹象：\n\n```\n...\n\nclass MongoDBHandler extends\
+  \ AbstractProcessingHandler\n{\n    ...\n\npublic function __construct($mongo, $database,\
+  \ $collection, ...)\n    {\n        if (!($mongo instanceof MongoClient\n      \
+  \      || $mongo instanceof Mongo)) {\n            throw new InvalidArgumentException('...');\n\
+  \        }\n\n...\n    }\n\n...\n}\n```\n\n第一个构造函数参数 `$mongo` 根本没有预定义类型。相反，参数的有效性在构造函数内部进行检查，并且这个验证步骤允许我们使用两种不同的\
+  \ `$mongo` 对象。它应该是 `MongoClient` 或 `Mongo` 的实例。两者都来自 `mongo` PHP 扩展的类，但从扩展的版本 `1.3.0`\
+  \ 开始，`Mongo` 类已被弃用。\n\n所以现在这个类的构造函数中有一个丑陋的 `if` 子句，它阻止了 `$mongo` 参数被严格类型化，即使我在开发环境中安装了最新版本的\
+  \ `mongo` 扩展。这应该是没有必要的。我希望处理器看起来像这样：\n\n```\n...\n\nclass MongoDBHandler extends\
+  \ AbstractProcessingHandler\n{\n    ...\n\npublic function __construct(MongoClient\
+  \ $mongo, $database, ...)\n    {\n        // 无需额外验证\n\n...\n    }\n\n...\n}\n```\n\
+  \n但如果我们移除这个 `if` 子句，这个类对于系统中安装了较旧版本 `mongo` 的用户来说将毫无用处。\n\n解决这一困境的唯一方法是在 `monolog/monolog`\
+  \ 包的版本控制仓库中创建额外的分支：为需要特殊处理的 MongoDB 版本范围创建分支，例如 `monolog/monolog@mongo_db_older_than_1_3_0`\
+  \ 和 `monolog/monolog@mongo_db`。当然，这很快就会变成一团糟。`monolog/monolog` 包还有更多处理器可能需要此类处理。\n\
+  \n让我们快进到已经建议的解决方案：将 `MongoDBHandler` 移到它自己的包中：\n\n```\n{\n    \"name\": \"monolog/mongo-db-handler\"\
+  ,\n    \"require\": {\n        \"php\": \">=5.3.2\",\n        \"monolog/monolog\"\
+  : \"~1.6\",\n        \"ext-mongo\": \">=1.2.12,<1.6-dev\"\n    }\n}\n```\n\n这个 `monolog/mongo-db-handler`\
+  \ 包托管在单独的仓库中，因此它不需要跟上核心 `monolog/monolog` 包的版本。这意味着可以添加与不同版本 `mongo` 扩展相对应的分支。例如，你可以有一个\
+  \ `1.2` 分支和一个 `1.3` 分支，分别对应所支持的 `mongo` 扩展版本。然后，安装了 `1.2` 版本 `mongo` 扩展的用户可以将其添加到项目的包定义文件中：\n\
+  \n```\n{\n    \"require\": {\n        \"monolog/monolog-db-handler\": \"1.2.*\"\n\
+  \    }\n}\n```\n\n拥有最新版本 `mongo` 扩展的用户只需选择 `\"~1.3\"` 作为版本约束即可。\n\n\n\n## 根据（可选）依赖项拆分包不仅对包的使用者有利，也能极大地帮助维护者。\n\
+  \n他们可以让其他人来维护特定于 MongoDB 的处理程序包，让一位本就密切关注 `mongo` 扩展版本的人来负责。此人不必具备修改核心 `monolog/monolog`\
+  \ 包的权限。核心包由此自动变得更稳定，因为它改动的理由更少了（可参考下一章关于*共同闭包原则*的内容）。这对其用户而言本身就是一件好事，他们无需因为某个自己并未使用的处理程序发生变更，而去跟踪每个新发布的版本。\n\
+  \n### 附加功能\n\n我们探讨了明显与非明显的功能层级，以及为何这些特征会构成违反*共同复用原则*的包。有时功能并非真正的层级，而是某个单独类，这类类同样不应归属于某个包内。在本例中，就是我自行创建的\
+  \ [`matthiasnoback/microsoft-translator`](https://packagist.org/packages/matthiasnoback/microsoft-translator)\
+  \ 包中的 `CachedClient` 类。它包含 [MicrosoftTranslator](https://github.com/matthiasnoback/microsoft-translator)\
+  \ 库，该库可用于通过 Microsoft（必应）翻译 API 来翻译文本。这个翻译器依赖于 [`kriswallsmith/buzz`](https://packagist.org/packages/kriswallsmith/buzz)\
+  \ 包，其中包含了 [Buzz](https://github.com/kriswallsmith/Buzz) 浏览器。Buzz 是一个简单的 HTTP 客户端，而我的包利用其\
+  \ `Browser` 类向 Microsoft OAuth 和翻译 API 发起 HTTP 请求，从其（精简后的）目录结构便可猜到这一点：\n\n```\n\
+  .\n├── Buzz\n├── Exception\n├── MicrosoftOAuth\n└── MicrosoftTranslator\n```\n\n\
+  在开发此库的过程中，我意识到我的应用程序可能会向 Microsoft 翻译 API 发起大量重复调用。例如，它会多次请求将单词“Submit”翻译成荷兰语。尽管每次都会触发新的\
+  \ HTTP 请求，但 API 的响应始终相同。为了避免这些重复请求，我决定为包添加一个缓存层，并认为通过将 Buzz 浏览器客户端包装在 [`CachedClient`](https://github.com/matthiasnoback/microsoft-translator/blob/master/src/MatthiasNoback/Buzz/Client/CachedClient.php)\
+  \ 中是个好主意。`CachedClient` 会分析每个传入的请求，并在缓存中查找是否已处理过此请求。如果是，则直接返回缓存的响应；否则，将请求转发给真正的\
+  \ Buzz 客户端，随后将新的响应存储到缓存中。\n\n![`microsoft-translator` 包的依赖关系图。](img/common-reuse-principle----microsoft-translator-packages-before.png)\n\
+  \n`microsoft-translator` 包的依赖关系图。\n\n尽管当时我认为这个库的设计相当不错，但现在我会尝试消除对 Buzz 的依赖。Buzz\
+  \ 并没有什么特别之处，以至于这个包*真的*需要它。实际上，它需要的仅仅是“某个 HTTP 客户端”。因此，我会为 HTTP 客户端定义一个接口（`HttpClientInterface`），然后创建一个单独的包\
+  \ `matthiasnoback/microsoft-translator-buzz`，用于提供基于 Buzz 实现的 `HttpClientInterface`。\n\
+  \n但这个库的设计还存在另一个问题：它包含了这个极其有用的 `CachedClient` 类。正因为如此有用，（几乎）每个使用此包的用户都会将该 `CachedClient`\
+  \ 类与包中的其他类一起使用。所以这里没有立即违反*共同复用原则*。然而，假设你的项目已经依赖于 `kriswallsmith/buzz` 包，并且你需要一个针对\
+  \ Buzz 浏览器客户端的缓存实现。`matthiasnoback/microsoft-translator` 包已经包含了这样的实现，因此你只需安装它，仅使用其中的\
+  \ `CachedClient` 类，而无需同一包中的其他类。这就很清楚地表明，该包确实违反了*共同复用原则*：如果你使用了这个包中的一个类，你不会使用该包中*所有*其他的类。\n\
+  \n#### 建议的重构\n\n正如你可能已经猜到的，这个问题的解决方案是将 `CachedClient` 类提取出来，放到另一个与 Microsoft 翻译器毫无关联的包\
+  \ `matthiasnoback/cached-buzz-client` 中，该包仅依赖于 `kriswallsmith/buzz`。这样一来，任何人都可以在其项目中仅安装此包，并将缓存层用于\
+  \ Buzz 客户端。甚至更好的是：这个包可以与 `microsoft-translator` 包独立演进。其他人可以通过添加功能或修复 bug 来为其做贡献。这些改进将对所有依赖\
+  \ `matthiasnoback/cached-buzz-client` 包的用户开放。\n\n![将 `CachedClient` 类移出后，`microsoft-translator`\
+  \ 包的依赖关系图。](img/common-reuse-principle----microsoft-translator-packages-after.png)\n\
+  \n将 `CachedClient` 类移出后，`microsoft-translator` 包的依赖关系图。\n\n\n\n##### 子包\n\n我们刚才讨论的\
+  \ `CachedClient` 类是一个单一类的“额外功能”的好例子。为了仅使用一个类就在项目中安装包含多个类的整个包似乎有些小题大做。但当然，这是一个渐变的问题：一个包中，有多少个类或多大比例的类可以保持完整而不被拆分成多个其他包，才是可以接受的？\n\
+  \n一个包含一组可以一起重用、而实际上不需要包中其余部分的包的典型案例是 [`friendsofsymfony/rest-bundle`](https://packagist.org/packages/friendsofsymfony/rest-bundle)\
+  \ 包。它包含了 [`FOSRestBundle`](https://github.com/FriendsOfSymfony/FOSRestBundle)，这是一个\
+  \ Symfony 的扩展，可帮助你创建 REST API。它有几个*功能分层*，但其中一层特别有趣：它似乎独立存在，与该包的其它彼此关联的功能分离开来。这个功能被称为\
+  \ [`QueryParamFetcher`](https://github.com/FriendsOfSymfony/FOSRestBundle/blob/master/Request/ParamFetcher.php)。它用于验证查询和请求参数（例如，断言“`page`\
+  \ 查询参数是一个正整数”）。\n\n```\n.\n├── Controller\n│   └── Annotations\n        ├── QueryParam.php\n\
+  \        └── RequestParam.php\n├── Decoder\n├── EventListener\n├── Request\n│  \
+  \ ├── ParamFetcherInterface.php\n│   ├── ParamFetcher.php\n│   ├── ParamReaderInterface.php\n\
+  │   ├── ParamReader.php\n├── Response\n├── Routing\n└── View\n```\n\n`QueryParamFetcher`\
+  \ 被添加到该包中，因为 Symfony 框架本身没有提供这样的验证框架。我认为框架确实应该自身提供此功能，因为仅仅信赖查询参数而未对其进行充分清理和验证，会导致许多错误。因此，`FOSRestBundle`\
+  \ 提供此功能是非常好的。但问题是：如果我想在自己的应用程序中使用它，我需要将 `rest-bundle` 包添加为依赖项，即使我没有用到该包中的其他任何功能。这很糟糕，因为我仍然需要将这个包加载到我的\
+  \ Symfony 项目中并进行配置，这可能会对我的应用程序产生副作用（即使该包的维护者已经将这种可能性降到了最低）。\n\n将这一组类移到另一个包中，例如 `query-param-fetcher`，将是轻而易举的事。`rest-bundle`\
+  \ 包本身可以依赖于这个新包，同时，所有像我一样希望单独使用这个强大功能的开发者也能做到这一点。\n\n## 结论\n\n关于*共同复用原则*，我们已经了解了很多。现在应该清楚，有一些充分的理由来拆分包。这些理由对用户和维护者都有好处。一个遵循*共同复用原则*的包具有以下特征：\n\
+  \n-   **内聚性**：它包含的所有类都是关于同一事物的。用户不需要为了只使用一个类或一组类而安装整个包。\n-   **无“可选”依赖项**：它的所有依赖项都是真正的需求，这些依赖项被显式声明，并具有合理的版本范围。用户无需手动向他们的项目添加额外的依赖项。\n\
+  -   **利用依赖反转** 使依赖项变得抽象而非具体。\n-   **因此，它们是开闭原则的体现**：添加或修改替代实现并不意味着修改这个包，而是创建一个额外的包。\n\
+  \n#### 指导性问题\n\n为了帮助你决定每个类是否应该属于你正在开发的包，我创建了一些指导性问题。在实践中，我倾向于直接在我正在开发的包内创建类。之后，基于通过问自己这些问题而明确的一些思考，我可能会决定是否将其移到另一个包：\n\
+  \n-   这个类是否引入了依赖项？如果是，这个依赖项是可选的/建议性的吗？如果是这样，你就需要创建一个包含此类的新包，并显式声明其依赖项。\n-   这个类在没有包中其余部分的情况下是否有用？如果有用，你就需要创建一个新包，以便用户可以分别依赖于前者和/或后者的包。\n\
+  \n问自己这两个问题，并遵循它们给出的建议，将自动根据依赖性和功能性来划分你的包。这两个概念也正是人们会依赖一个包而不会依赖另一个包的主要原因：该包是否引入了过多或过少他们需要的功能，以及它的依赖项是否与他们自己项目的依赖项兼容。如果一个包的依赖项或功能与用户的需求不匹配，他们就不会安装这个包。\n\
+  \n#### 何时应用该原则\n\n你可以在包开发周期的不同时刻应用*共同复用原则*，例如，当你为现有类创建一个新包时。你需要做的第一件事是将那些*总是被一起使用*的类分组，并将它们放入一个包中。当你需要类\
+  \ `A` 且*它*需要类 `B` 时，将这些类放入不同的包（`package-a` 和 `package-b`）中是个坏主意。分离这些类将要求想要使用类 `A`\
+  \ 的开发者同时安装 `package-a` 和 `package-b`。\n\n但是，在向现有包添加新类时，也应该持续应用*共同复用原则*。你需要检查你即将添加的新类是否将*总是*与该包中的所有其他类一起被使用。很可能的是，通过向包中添加一个新类，你是在给这个包增加一些并非所有将该包作为依赖项的项目用户都会使用的功能。\n\
+  \n#### 何时违反该原则\n\n正如我们将在本书下一部分中看到的（其中包含许多现实中的包设计示例），*共同复用原则*是一个只能被最大化的原则。你不可能*总是*完美地遵循它。可以想象，在某些时候，你可能会选择将两个*可以*分开使用的类放在同一个包中。这样你会严格地违反该原则，但这样做可能有充分的理由。首先：便利性。你创建的每一个包都需要一些额外的维护工作。这需要你作为包的维护者投入时间和精力，并且你能够或愿意维护的包的数量是有限的。\n\
+  \n另一个违反该原则的原因是你可能非常了解你的目标受众。当你了解到几乎所有使用你包的开发者都是在使用 Laravel 框架构建的项目中使用它时，你可以不那么严格地遵循*共同复用原则*，并向你的包中添加一些可能只在某人使用全栈\
+  \ Laravel 框架时才有意义的类。这些类通常应属于一个单独的包，因为理论上它们可以分开使用，但在实践中它们总是被一起使用，这使你可以将它们放在同一个包中。\n\
+  \n\n\n#### 为何不应违反该原则\n\n然而，在大多数情况下，有以下充分理由支持*不*违反*共同复用原则*：包中的每个类都容易发生变化。也许它的某个方法存在错误，或者某些功能需要修改，甚至其接口需要调整并引入向后兼容性破坏。作为包的使用者，你需要跟踪所有变更，并决定是否以及何时升级到新版本。这需要时间，因为升级包后，你必须检查项目中所有使用该包中类的部分。你或许为此编写了自动化测试，也可能没有。\n\
+  \n然而，你不能选择*不*升级。你需要确保项目依赖所有包的最新稳定版本，以防止未来出现问题。如果你依赖的包很庞大，包含大量类并涉及各种功能，升级它将是个大麻烦。项目代码与包代码之间存在许多接触点，这意味着变更会产生大量副作用。\n\
+  \n相反，当你依赖的包很小时，跟踪变更会更容易，升级包的痛苦也会减轻。接触点会更少，升级破坏项目的可能性也因此小得多。\n\n因此，保持包小巧并只放入用户实际会使用的类，将极大地帮助你的包的用户。这样他们就能无所畏惧地升级依赖。\n\
+  \n## 共同封闭原则\n\n在上一章中，我们讨论了*共同复用原则*。这是包内聚性的第二条原则，它告诉我们应将那些会与包内其他类一起使用的类放入同一个包中。如果用户想单独使用某个类或一组类，那就需要拆分包。\n\
+  \n包内聚性的第三条原则称为*共同封闭原则*。它与*共同复用原则*密切相关，因为它为你提供了关于粒度的另一个视角：针对哪些类应该放在一个包里、哪些不应该，你会得到另一个答案。该原则指出：\n\
+  \n> 包中的类应对相同类型的变更共同封闭。影响某个包的变更将影响该包中的所有类。\n\n因此，“共同封闭”实际上意味着针对相同类型的变更*被封闭*。就包中的代码而言，这意味着当需要变更时，所请求的变更很可能只会影响一个包。反之，当需求发生变化并影响一个包时，它很可能影响该包内的所有类。\n\
+  \n这一原则的主要依据是，我们希望将变更限制在尽可能少的包中。那些将你的包作为依赖项添加到其项目中的人，可能会持续跟踪该包的新版本，以保持项目所有代码处于最新状态。当包的新版本可用时，用户会升级项目以使用新版本。但他们只会在*你*对包所做的更改与*他们*项目中使用该包的方式相关时才这么做，因为每次升级都需要他们验证代码在新版本包下仍能正确运行。\n\
+  \n作为包的维护者，你应该遵循*共同封闭原则*，以防止自己因各种不相关的原因而“打开”一个包进行修改。这有助于你避免发布与大多数用户无关的新版本。基于这一目标，该原则建议你将具有不同变更原因的类放入不同的包中。\n\
+  \n这些原因可以分为几种类型，我们将在以下章节逐一讨论。\n\n### 依赖项之一的变更\n\n设想一个仍使用已废弃的 PHP `mysql_*` 函数与 MySQL\
+  \ 数据库交互的包。你决定移除包中所有出现这些函数的地方，转而[使用更好的替代方案 PDO](http://www.phptherightway.com/#databases)。你开始着手处理，但很快发现包内所有类中只有两个类需要修改。这意味着该包违反了*共同封闭原则*：包内的文件并未对相同类型的变更全部封闭。只有某些类受到最近需求变更的影响，而许多类则不受影响。换句话说：大多数类对与数据库管理相关的变更是封闭的，而有些类则不是。\n\
+  \n那些一起被修改的类本应放在一个单独的包中。这个包将包含所有会因相同类型的变更而受到影响的类——即负责向 MySQL 数据库发送数据和从数据库接收数据的类。相反，其他包将包含所有与访问数据库的具体方式无关的类。\n\
+  \n\n\n### Assetic\n\n一个真实世界的包示例，包含了针对多种不同变更而封闭的类，即[`kriswallsmith/assetic`](https://packagist.org/packages/kriswallsmith/assetic)包，其中包含用于管理\
+  \ Web 资源（例如，合并、压缩和过滤 JS 与 CSS 文件）的 [Assetic](https://github.com/kriswallsmith/assetic)\
+  \ 库。\n\n查看其目录结构（为了更清晰地展示，我已移除许多文件），你可以看到它包含核心类以及许多被称为“过滤器”（filters）的类，这些过滤器用于修改资源文件的内容（例如，将\
+  \ Less 编译为 CSS、压缩 JS 等）。\n\n```\n.\n└── Assetic\n    ├── Asset\n    ├── Cache\n\
+  \    ├── Exception\n    ├── Factory\n    ├── Filter\n    │   ├── CoffeeScriptFilter.php\n\
+  \    │   ├── CompassFilter.php\n    │   ├── CssEmbedFilter.php\n    │   ├── CssImportFilter.php\n\
+  \    │   ├── CssMinFilter.php\n    │   ├── CssRewriteFilter.php\n    │   ├── DartFilter.php\n\
+  \    │   ├── EmberPrecompileFilter.php\n    │   ├── FilterCollection.php\n    │\
+  \   ├── FilterInterface.php\n    │   ├── GoogleClosure\n    │   ├── GssFilter.php\n\
+  \    │   ├── HandlebarsFilter.php\n    │   ├── JpegoptimFilter.php\n    │   ├──\
+  \ JpegtranFilter.php\n    │   ├── JSMinFilter.php\n    │   ├── JSMinPlusFilter.php\n\
+  \    │   ├── LessFilter.php\n    │   ├── LessphpFilter.php\n    │   ├── OptiPngFilter.php\n\
+  \    │   ├── PackagerFilter.php\n    │   ├── PackerFilter.php\n    │   ├── PhpCssEmbedFilter.php\n\
+  \    │   ├── PngoutFilter.php\n    │   ├── RooleFilter.php\n    │   ├── Sass\n \
+  \   │   ├── ScssphpFilter.php\n    │   ├── SprocketsFilter.php\n    │   ├── StylusFilter.php\n\
+  \    │   ├── TypeScriptFilter.php\n    │   ├── UglifyCssFilter.php\n    │   ├──\
+  \ UglifyJs2Filter.php\n    │   ├── UglifyJsFilter.php\n    │   └── Yui\n    └──\
+  \ Util\n```\n\n乍一看，这个包明显违反了*共同复用原则*。显而易见，并非该包中的所有类都会被一起使用，因为许多过滤器不会被同一用户同时使用。也许每个用户实际上只需要其中的两三个。\n\
+  \n但当我们从用户视角切换到包维护者视角，并尝试应用*共同封闭原则*时，我们应当注意到，这些类并非对所有类型的变更都是封闭的。例如，如果 Less 编译器的工作方式或`RooleFilter`所期望的输入类型发生任何变化，则只需修改包内的一两个类。之后，包维护者需要发布整个包的新版本，以便所有用户都能使用这些变更。这将要求用户升级他们的项目（并且可能会从仓库引入许多不相关的变更），这可能带来不必要的副作用，也可能不会。\n\
+  \n为了使 Assetic 符合*共同封闭原则*，其维护者应该为每个过滤器创建单独的包。每个特定于过滤器的包仅对特定类型的变更敏感（即对其自身依赖项的变更，例如\
+  \ Less 编译器）。主`assetic`包不会受到任何此类变更的影响。这意味着当某个专用过滤器发生变化时，只需发布该过滤器特定包的新版本。在这种情况下，将无需发布主`assetic`包的新版本。\n\
+  \n遵守关于（可选）依赖项变更的*共同封闭原则*，将因此防止不必要的包发布。这实际上将减轻用户的负担。他们无需因为那些与他们无关的变更而升级其依赖项。\n\n\
+  ### 应用层中的变更\n\n我们讨论的第一类变更在某种程度上是包外部的：它是由某个依赖项（无论是包、扩展还是编程语言本身）的变更引起的。第二类变更与所谓的*架构层*（architectural\
+  \ layers）有关。\n\n层是将*单一职责原则*应用于应用程序的一种方式。一种众所周知的应用程序分层方法是将模型与视图分离，并将控制器置于两者之间。控制器将调节从前端控制器到模型再返回视图的流量。\n\
+  \n根据与你交谈的人不同，这些所谓的应用层之间还有其他划分。可能存在一个领域层，但它不应负责存储数据。因此，还有一个基础设施层。该层还处理与外部服务的通信，例如搜索引擎、任务队列或键值存储。\n\
+  \n然而，层的一般概念是，它由许多关注同类事物的类组成，例如存储某些东西、为呈现给用户做准备、计算与业务领域相关的内容等。这意味着层本质上是类的一种组织原则。但*包*也是！\n\
+  \n层首先是在应用程序中引入的，以防止你到处修改文件。当你使用分层架构时，很明显，从一种持久化工具切换到另一种不需要你在许多不同位置修改大量类。为此类变更而需要修改的类都在基础设施层中，你不会在表示层（presentation\
+  \ layer）中找到任何与数据库相关的内容。\n\n将项目代码组织到包中具有相同目标：你希望将与某个职责相关的代码集中在一个地方。原因是，当需求发生变化时，你希望修改尽可能少的包。通过遵循*共同封闭原则*可以实现这一点，该原则既普遍适用于包，也同样适用于层。\n\
+  \n作为一个组织单元，层比包更难以捉摸。代码编写在方法中，方法属于类，类属于包。包不属于层，正如类不属于包那样。尽管如此，例如与表示层相关的包，共同构成了表示层。\n\
+  \n因此，构成一个层的类，被放置在一个包内，就像应用程序中的其他类一样。而*共同封闭原则*指出，类被放在同一个包内，意味着它们应该对同一种类的变更封闭。这一点同样适用于与特定层相关的类。例如，与基础设施相关的类不应与表示层相关的类放在同一个包中，因为那样它们就不会对同一种类的变更保持封闭：有些类对表示层的变更是封闭的，而另一些类则对基础设施层的变更是封闭的。\n\
+  \n这意味着，包含关注同一事物且因此容易受到类似变更影响的类的包，也应根据它们所属的应用层进行分离。例如，当你有一个负责计算财务数据的包（这是领域层的职责）时，该包不应同时包含与将该数据渲染为\
+  \ HTML 表格相关的类（这是属于表示层的职责）。\n\n\n\n"
+- "# FOSUserBundle\n\n我们来通过一个真实案例进行说明：[`friendsofsymfony/user-bundle`](https://packagist.org/packages/friendsofsymfony/user-bundle)\
+  \ 包含了 `FOSUserBundle`。该包可作为 Symfony 应用程序中快速搭建用户管理功能的解决方案。它开箱即用地提供了几乎所有 Web 应用都需要的实用功能：\n\
+  \n- 持久化用户与用户组\n- 密码重置页面\n- 注册页面\n- 修改密码页面\n- 命令行用户管理\n- ……\n\n查看其目录结构，你可以从现有文件中大致识别出这些功能特性：\n\
+  \n```\n.\n├── Command\n│   ├── ActivateUserCommand.php\n│   ├── ChangePasswordCommand.php\n\
+  │   ├── CreateUserCommand.php\n│   ├── DeactivateUserCommand.php\n│   ├── DemoteUserCommand.php\n\
+  │   ├── PromoteUserCommand.php\n├── Controller\n│   ├── ChangePasswordController.php\n\
+  │   ├── GroupController.php\n│   ├── ProfileController.php\n│   ├── RegistrationController.php\n\
+  │   ├── ResettingController.php\n├── Doctrine\n│   ├── CouchDB\n│   ├── MongoDB\n\
+  │   └── Orm\n├── Document\n├── Entity\n├── Event\n├── EventListener\n├── Form\n\
+  ├── Mailer\n├── Model\n├── Propel\n└── Resources\n    ├── translations\n    └──\
+  \ views\n```\n\n这个包同样违反了*共同复用原则*，因为很可能有人只想在自己的项目（非 Symfony 应用）中使用该包提供的模型类。但若不引入整个\
+  \ `user-bundle` 包，就无法实现这一点，而这对他们来说几乎毫无用处。\n\n当我们从应用层级角度考虑*共同封闭原则*时，同样会发现这个包缺乏内聚性的问题。显而易见，该包包含了与各种层级相关的代码。因此，若用户模型的需求发生变化，该包内只需修改少数文件，多数文件将保持不动。同理，若需要对该包提供的网页进行视觉改造，则必须发布新版本才能让所有人使用新模板，而这对于使用自定义模板的用户来说毫无意义。由于新版本可能修改了其他内容，用户在升级依赖后仍需验证其应用程序是否正常。\n\
+  \n因此，遵循应用层级相关的*共同封闭原则*，要求包维护者根据代码及其资源所属的不同层级，将该包拆分为多个独立的包。这样，只有相关变更才会促使用户升级依赖。同时，这也允许用户用自己实现的层级替换包维护者提供的层级，而无需将未使用的代码引入自己的项目。\n\
+  \n| ![小贴士](img/leanpub_key.png) |\n\n## 框架插件的问题\n\n大多数 Web 应用框架都为传统应用层级（模型、视图和控制器）提供了全方位的解决方案。尽管这种理念已相当过时，许多人也开始尝试其他类型的层级和架构，但一个应用仍可归结为这几个主要层级。你始终需要某种业务领域模型，始终需要向用户展示信息的方式，也始终需要框架能够调用的组件来驱动整个流程。每当一个新框架开始吸引开发者关注时，所有已有的功能都会被重新实现以适配该特定框架。由于框架为每个层级提供了标准做法，最终你会得到如下包：\n\
+  \n- 针对 Symfony 的“bundles”，使用 Twig 作为视图层，Doctrine ORM 作为持久层。\n- 针对 Laravel 的“packages”，使用\
+  \ Blade 作为视图层，Eloquent ORM 作为持久层。\n- 针对 Zend Framework 的“modules”，使用 `Zend_View`\
+  \ 作为视图层，`Zend_Db` 作为持久层。\n- ……\n\n这毫无意义。由于复用范围过于狭窄，实际上阻碍了复用。如果这些包的维护者能重视包设计原则，他们就会根据职责拆分包，同时考虑到依赖关系、应用层级以及业务主题。这样一来，只需一个包来建模领域对象，再分别使用不同数据库和持久化库的多个包来实现领域对象的持久化，另外还可以有多个包来提供不同模板引擎的表示层。像这样分离包，才能实现真正的复用（至少在相同编程语言的项目之间）。\n\
+  \n## 业务变更\n\n我们将层级视为划分包的一种方式。每个包应包含与一个应用层级相关的代码。这样，当其他层级的需求发生变更时，该包将保持不变。\n\n当你遵循与层级相关的*共同封闭原则*时，最终得到的每个包只承担一个主要职责（如模型建模、页面呈现等）。尽管如此，这些包中仍可能包含因完全不同的原因而需要修改的代码。一个包含所有领域层代码的包，会包含用于建模人员、文章、地址、支付等不同领域的类。当因业务原因（例如“我们需要支持另一种支付类型”）导致领域层需求变更时，领域包中只会修改一个文件，其余文件保持不变。\n\
+  \n这显然又违反了*共同封闭原则*，因为包内的类应该针对相同类型的变更而封闭。一个完全专注于领域层的包，实际上是针对所有不同类型的变更而封闭的。因此，在决定如何将类分组到包时，你需要将业务变更视为一种需要对类进行封闭的变更类型。\n\
+  \n## Sylius\n\n最后，让我以 Sylius 项目作为按领域划分包的良好范例来结束本节。Sylius 项目提供了一个大型的 `sylius/sylius`\
+  \ 包，其中包含了多个按主题领域精心划分的子包（使用了所谓的 Git 子树拆分）：\n\n```\nSyliusAddressingBundle\nSyliusCartBundle\n\
+  SyliusFlowBundle\nSyliusInventoryBundle\nSyliusOmnipayBundle\nSyliusOrderBundle\n\
+  SyliusProductBundle\nSyliusPromotionsBundle\nSyliusResourceBundle\nSyliusSettingsBundle\n\
+  SyliusShippingBundle\nSyliusTaxationBundle\nSyliusTaxonomiesBundle\nSyliusVariableProductBundle\n\
+  ```\n\n遗憾的是，这些子包并未遵循此前关于按架构层级分离职责的建议。但就问题领域而言，这些包之间都实现了良好的分离。这样一来，当需求变更时，维护者能够将修改范围限制在每次仅涉及一两个包。\n\
+  \n\n\n### 内聚张力的三角原则\n\n在继续探讨下一组包设计原则之前，我们先快速了解一下罗伯特·C·马丁在[cleancoders.com](http://cleancoders.com/codecast/clean-code-episode-16/show)\
+  \ 培训视频中提到的一个有趣概念。这个概念被称为“内聚张力的三角原则”。\n\n![内聚张力的三角原则](img/common-closure-principle----cohesion-tension-triangle.png)\n\
+  \n内聚张力的三角原则\n\n你可以画一个三角形，每个角对应一个包内聚原则。然后你可以将任意包定位在三角形内的某个位置。将包移向某个角，意味着它对该原则的实现达到最大化，同时忽略了其他原则。将包移至某个角的对角顶点，则意味着该包完全未遵循对应的原则，但同等程度地遵循了其他原则。\n\
+  \n罗伯特指出，包在图中是可以移动的。当你刚开始一个项目时，包可能主要根据*复用发布等价原则*进行设计；之后你可能会选择更严格地遵循*共同封闭原则*，因为这能简化维护工作。到最后，你可能会专注于让包真正可复用，从而让你投入的所有努力在下一个项目中发挥优势（或帮助全球其他开发者解决你已经出色解决过的问题）。\n\
+  \n我不太确定这三个内聚原则的三角形是否真的是一个*张力*三角形。每个内聚原则都可以被*最大化*，但我认为这并不意味着其他原则会被*忽略*。它们是可以同时得到最大化的。基于这种推理，将包视为一个不规则三角形的中心或许更有用。各个角仍然代表三个内聚原则。给定包对某个原则的最大化程度越高，该角与包的距离就越远。例如，某个包在*复用发布等价原则*方面需要一些关注，较好地遵循了*共同复用原则*，但在共同封闭方面有所欠缺，可以这样可视化：\n\
+  \n![动态内聚三角原则](img/common-closure-principle----dynamic-cohesion-triangle.png)\n\n\
+  动态内聚三角原则\n\n我认为这种动态三角形是评估某个包在任何时刻内聚质量的一个好方法。当一个包没有遵循*复用发布等价原则*时，很容易察觉到，因为这样很难将其作为依赖项添加到你的项目中，而且一旦成功添加，也很难保持其更新。同样地，验证*共同复用原则*的遵循程度也很容易：当你感觉为了使用一两个类而不得不引入大量代码时，那就出问题了。最后，如果包中包含职责横跨多个不同专业领域的类，那么*共同封闭原则*就没有得到很好的遵循。\n\
+  \n因此，下次你设计一个包，或重新评估现有包的设计时，不妨画一个*动态张力三角*，以快速了解该包的当前状态。然后尝试将每个原则都最大化。这个包会逐渐向三角形中心移动，因为最终每个原则都不会再被忽略。\n\
+  \n## 耦合原则\n\n### 耦合\n\n内聚将方法绑定在类中，并将类绑定在包中。这是一件好事。当你将这样一个包作为依赖项添加到项目中时，不会引入大量未使用或不相关的代码。\n\
+  \n然而，大多数类无法独立存在：它们有某种依赖，甚至通常有多个依赖。也许它们需要另一个类的实例来委派部分工作。或者它们会*生成*另一个类的实例。换句话说：许多类依赖于其他类，这实际上将它们彼此耦合在一起。\n\
+  \n正如我们在本书第一部分所见，将 SOLID 原则应用于类设计对类之间的耦合有积极影响。你可能还记得，根据*依赖反转原则*，一个类应该只依赖于另一个抽象（而非具体）的类或接口。它也不应该依赖于低级类，而应只依赖于高级类。而根据*开闭原则*，类应对扩展开放，对修改封闭，这特别意味着其依赖项应该是可替换的，且无需修改其代码。\n\
+  \n当我们讨论*依赖反转原则*时，已经简要考虑过某个类依赖于另一个包中的类的情况。你很可能会遇到这种情况，因为遵循内聚原则的结果是你会得到许多小包。但如果没有包*使用*这些小包，那么拆分它们就完全是徒劳的。\n\
+  \n因此，类耦合并不受包边界的限制。一个包中的类依赖于另一个包中的类，实际上引入了新层次的耦合，即*包耦合*。\n\n如果你曾使用过包和依赖管理器或包管理器，你就会知道包耦合可能以多种方式出错。你经常会因为依赖版本不兼容而陷入困境。或者出现循环依赖。可能不稳定的、易变的包导致你自己的项目频繁崩溃。而且，你的一些依赖本身也可能有不稳定的依赖，其影响会波及到你的代码。\n\
+  \n由于这些问题，我们需要一些指导原则来帮助我们设计具有良好依赖关系的包。我们需要能够成为其他包和项目可信赖依赖项的包。相关的包设计原则被称为“耦合原则”，我们将在接下来的三章中讨论它们。\n\
+  \n### 无环依赖原则\n\n\n\n### 耦合：发现依赖关系\n\n正如我在内聚原则引言中解释的那样，所有程序员都会培养一种“同属一体”的意识。但除了对内聚性的这种直觉外，程序员对耦合也有敏锐的嗅觉。审视一段代码时，他们能够推断出它耦合了什么。随着职业生涯的发展，通过识别出任何代码段的实际*依赖关系*，他们会培养出越来越强的“耦合雷达”。\n\
+  \n查看某些代码时，你可以自问：这段代码要成功执行，依赖哪些其他*事物*？深入思考这个问题，会揭示出一些显而易见的依赖关系，但也可能暴露一些不那么明显或间接的依赖。\n\
+  \n考虑下面这段代码中定义的 `Kernel` 类：\n\n```\nnamespace SomeFramework;\n\nclass Kernel\n{\n\
+  \    public function __construct(EventDispatcher $eventDispatcher)\n    {\n    \
+  \    ...\n    }\n}\n```\n\n为了在应用程序中成功使用，`Kernel` 类依赖于：\n\n-   `EventDispatcher`\
+  \ 类。它通过构造函数参数注入获取该类的实例。\n-   它需要 PHP 解释器才能被运行。更具体地说，PHP 解释器的版本至少应为 5.3，因为该类位于命名空间中，而早期\
+  \ PHP 版本不支持命名空间。\n\n我们可以在指定依赖关系方面走得更远。PHP 解释器依赖于操作系统，操作系统运行在计算机上，计算机需要电力，并且作为该软件的用户，你应该能够访问它。因此，它应该存在于这个世界、这个宇宙中（嗯，也许你的代码甚至支持跨宇宙兼容，谁知道呢？），等等。\n\
+  \n我同意你的看法，这有点扯远了。然而，在大多数情况下，仅仅查看代码中使用的类和运行代码所需的 PHP 版本是不够的。某些代码可能依赖于一个正在运行且可通过执行代码的服务器访问的数据库服务器。或者，运行代码可能需要一定量的内存，或者运行软件的用户应具有特定的文件系统权限等。\n\
+  \n在本章和接下来的两章中，我们将讨论包依赖关系。当我们讨论包的耦合原则时，我们不会考虑上述的包的物理依赖关系。我们只考虑包外部的其他代码单元。这些外部代码单元可以是实际包（带或不带包定义文件）、语言扩展（其本身其实是一种特殊的包），或者是运行给定包中代码所必需的其他代码集合。\n\
+  \n#### 包耦合的不同方式\n\n首先，我们约定以下惯例：我们将“给定包”称为“根包”。从任何根包开始，我们可以列举该包的依赖关系。这些依赖关系可以是任何类型的包，甚至是语言扩展，但为简化起见，我们也把这些依赖关系称为“包”。\n\
+  \n现在，我们可以列出根包中的代码引入对其他包依赖关系的方式。作为包维护者，当我们在为包定义文件收集所需包名称时，需要这份列表。当我们应用包耦合原则时，也需要这份依赖列表。如果我们不清楚根包中的代码具体是通过哪些方式耦合到其他包的，我们就不知道如何绘制根包作为更大包系统一部分的依赖关系图，也不知道如何修复依赖关系图中的问题。\n\
+  \n##### 组合\n\n我们已经看到一种特定的耦合方式：类的构造函数参数使用了另一个类的类型提示：\n\n```\nnamespace RootPackage;\n\
+  \nuse OtherPackage\\EventDispatcher;\n\nclass Kernel\n{\n    private $eventDispatcher;\n\
+  \n    public function __construct(EventDispatcher $eventDispatcher)\n    {\n   \
+  \     $this->eventDispatcher = $eventDispatcher;\n    }\n}\n```\n\n`Kernel` 类位于根包中。当\
+  \ `EventDispatcher` 类位于另一个包中（理应如此）时，这段特定代码就引入了包耦合。例如，`kernel` 包将依赖于 `event-dispatcher`\
+  \ 包。这被称为*通过组合*实现的依赖关系，因为将一个对象存储到另一个对象中供以后使用的模式被称为“组合”。\n\n##### 继承\n\n类与另一个类耦合的另一种方式是通过继承：\n\
+  \n```\nnamespace RootPackage;\n\nuse OtherPackage\\Controller;\n\nclass LoginController\
+  \ extends Controller\n{\n    ...\n}\n```\n\n当父类 `Controller`（或其任何父类）与 `LoginController`\
+  \ 位于不同的包时，继承就会引入包耦合。\n\n##### 实现\n\n与继承非常相似，实现接口或扩展抽象类并实现其抽象方法同样会引入耦合：\n\n```\n\
+  namespace RootPackage;\n\nuse OtherPackage\\RequestListener;\n\nclass IpBlocker\
+  \ implements RequestListener\n{\n    ...\n}\n```\n\n##### 使用\n\n类之间的耦合通常发生在当一个类的一个实例仅仅*使用*另一个类的实例时，例如作为其某个方法的参数：\n\
+  \n```\nnamespace RootPackage;\n\nuse OtherPackage\\NewRequestEvent;\n\nclass IpBlocker\n\
+  {\n    public function onKernelRequest(NewRequestEvent $event)\n    {\n        ...\n\
+  \    }\n}\n```\n\n##### 创建\n\n在前面的例子中，对根包外部类的依赖关系是公开的，因为它们是公共接口的一部分（父类、已实现的接口和函数参数的类型提示）。但也存在一些更私密的耦合方式。例如，当一个对象在另一个包中创建其他类的对象时：\n\
+  \n```\nnamespace RootPackage;\n\nuse OtherPackage\\ServiceContainer;\n\nclass Kernel\n\
+  {\n    public function boot()\n    {\n        $container = new ServiceContainer();\n\
+  \n        ...\n    }\n}\n```\n\n##### 函数\n\n通常的耦合嫌疑对象是类，但也不应忘记查看包中使用的函数。许多函数仅在安装了特定包或语言扩展后才可用，例如\
+  \ PHP 的 `curl` 扩展：\n\n```\nclass HttpClient\n{\n    public function send()\n   \
+  \ {\n        $ch = curl_init();\n\n        ...\n    }\n}\n```\n\n函数仅用于类的私有部分（即在其方法体内）。因此发现这些依赖关系需要花费更多功夫。\n\
+  \n##### 不予考虑：全局状态\n\n包中的代码通常依赖于特定的全局状态。最明显的例子是，每个包都隐含地依赖于一个能够（自动）加载包内类的自动加载器。\n\n\
+  依赖全局状态在其他任何情况下都应避免，但即使发生了：在本书中我们也不将其视为包依赖关系，因为我们无法在包的依赖列表中将这种依赖明确表示出来。\n\n\n\n####\
+  \ 可视化依赖关系\n\n在开始将耦合原则应用于包设计之前，我们需要能够可视化当前包耦合的状态。执行此操作时，我们一次只考虑一个系统（即应用程序）。我们获取该系统内的所有包，并逐个将其视为根包。然后，我们使用上述耦合类型列表（例如组合、继承等）来提取该包中所有类的依赖关系列表。一旦某个类的依赖关系超出了包本身的边界，就应该将其标记为**包依赖**。\n\
+  \n此过程的结果是一个如下所示的列表：\n\n*   包 `A` 依赖于包 `C`\n*   包 `B` 依赖于包 `A` 和 `D`\n*   包 `C` 依赖于包\
+  \ `B`\n\n像这样记录下来的包及其依赖关系，形成了一张图的基础，其中每个包都是一个**顶点**（节点），每个依赖关系都是一条**边**（连线）：\n\n\
+  ![一张以包为顶点、以依赖关系为边的图](img/acyclic-dependencies-principle----graph.png)\n\n一张以包为顶点、以依赖关系为边的图\n\
+  \n由于依赖关系具有方向性（一个包依赖于另一个包，但反之则不一定），我们应该通过简单地为连线添加一些箭头，将这张图转换为有向图：\n\n![一张有向图](img/acyclic-dependencies-principle----directed-graph.png)\n\
+  \n一张有向图\n\n这些图中遗漏了自引用包。虽然目前这些包并非我们关注的重点，但我稍后会简要地回到这个主题。实际上，几乎所有包都是自引用的，因为根包中的某个类经常使用同一包中的另一个类或函数。\n\
+  \n在绘制系统内包的依赖关系图时，关于包依赖关系还有一个重要的方面需要考虑：依赖关系可能附带一些版本约束。例如，包 `C` 可能要求包 `B` 至少是版本 `1.0`。我们可以将这些约束作为注解写在图中。\n\
+  \n![一张带有版本约束注解的有向图](img/acyclic-dependencies-principle----directed-graph-with-annotations.png)\n\
+  \n一张带有版本约束注解的有向图\n\n### 无环依赖原则\n\n结合上述所有关于包耦合的知识，离解释**无环依赖原则**仅剩一小步。该原则规定：\n\n>\
+  \ 包之间的依赖结构必须是一个有向无环图，也就是说，依赖结构中不能存在环。\n\n我们已经讨论了如何找出系统中所有包的实际依赖关系，然后绘制结果的**有向图**。唯一缺失的信息是什么是**无环**有向图。\n\
+  \n如果从一个顶点出发，不存在任何路径能够经由任意数量的顶点回到起始顶点，那么该有向图就没有环。这样的有向图被称为**无环**图。翻译成依赖图的语言就是：无论你将哪个包视为根包，沿着依赖箭头前行，你将无法回到该根包。\n\
+  \n![一张无环有向图：没有环](img/acyclic-dependencies-principle----acyclic-directed-graph.png)\n\
+  \n一张无环有向图：没有环\n\n反之，如果一张有向图**有**环，则意味着**至少存在一个**顶点，你可以找到一条路径回到该顶点本身。用依赖图的术语来说就是：至少存在一个包，它是一条后续依赖路径的起点，而这条路径最终会回到这个包本身。\n\
+  \n![一张有环有向图：一个环](img/acyclic-dependencies-principle----cyclic-directed-graph.png)\n\
+  \n一张有环有向图：一个环\n\n**无环依赖原则**只是说，当你绘制依赖图时，它应该看起来像一张**无环有向图**，也就是说：它不能包含环。\n\n\n\n\
+  #### 令人头疼的循环\n\n作为程序员，你可能对循环很熟悉，通常由一些容易犯的错误引起，比如这样：\n\n```\n$somethingThatIsAlwaysTrue\
+  \ = ...;\n\nwhile ($somethingThatIsAlwaysTrue) {\n    ...\n}\n```\n\n或者类似的情况，比如：\n\
+  \n```\nfor ($i = 0; $i < 100;) {\n    // 我们忘记递增了...\n}\n```\n\n但也包括：\n\n```\nclass\
+  \ Node\n{\n    private $parent;\n\npublic function getParent()\n    {\n        if\
+  \ ($this->parent) {\n            return $this->parent;\n        }\n\n// 嗯...\n \
+  \       return $this->getParent();\n    }\n}\n```\n\n一个常见的不算真正错误的循环类型示例：\n\n```\n\
+  class Desk\n{\n    private $programmer;\n\npublic function __construct(Programmer\
+  \ $programmer)\n    {\n        $this->programmer = $programmer;\n    }\n}\n\nclass\
+  \ Programmer\n{\n    private $desk;\n\npublic function __construct(Desk $desk)\n\
+  \    {\n        $this->desk = $desk;\n    }\n}\n\n$desk = new Desk($programmer);\n\
+  $programmer = new Programmer($desk);\n// ？？\n```\n\n无论我们怎么努力，都无法让这个逻辑顺畅。这是一个真正的循环依赖：我们首先需要实例化一个`Desk`，但为了做到这一点，我们又需要一个`Programmer`，而它又需要一个`Desk`，如此循环。\n\
+  \n我们通常通过先构造一个对象，然后注入导致循环的依赖来解决这类问题：\n\n```\nclass Desk\n{\n    private $programmer;\n\
+  \npublic function setProgrammer(Programmer $programmer)\n    {\n        $this->programmer\
+  \ = $programmer;\n    }\n}\n\nclass Programmer\n{\n    private $desk;\n\npublic\
+  \ function __construct(Desk $desk)\n    {\n        $desk->setProgrammer($this);\n\
+  \n$this->desk = $desk;\n    }\n}\n\n$desk = new Desk();\n$programmer = new Programmer($desk);\n\
+  ```\n\n当你使用这个解决方案时，可以确定在某个时间点，*至少有一个*对象处于无效状态。在这个例子中，是`Desk`对象。在`Programmer`自身的构造函数将其赋值之前，它没有关联的`Programmer`。\n\
+  \n正如[维基百科上关于循环依赖](http://en.wikipedia.org/wiki/Circular_dependency)的词条所述：\n\n> 循环依赖可能……通过阻止某些非常原始的自动垃圾回收器（那些使用引用计数的）释放未使用的对象，从而导致内存泄漏。\n\
+  \n幸运的是，PHP 已经不再拥有这样“非常原始的自动垃圾回收器”。然而，循环依赖确实可能导致内存问题，也即*内存泄漏*。通常，垃圾回收器会跟踪一个称为`refcount`的变量引用计数。当应用程序的某部分开始使用一个变量时，该变量的`refcount`就会增加`1`。当该变量不再被应用程序的这一特定部分使用时（例如被复制或移出作用域），其`refcount`会再次减少。当垃圾回收器发现某个变量的`refcount`为`0`时，它会释放用于存储该变量的内存（尽管可能不是立即释放）。\n\
+  \n当两个对象相互依赖，即存在循环依赖时，问题在于`refcount`永远不会是`0`：这两个对象将永远相互引用。在 PHP 5.3 之前，用于存储这类对象的内存永远无法被释放（相反，只有在请求结束时或脚本终止时才会释放）。为了使\
+  \ PHP 支持长时间运行的进程，这个问题[已经被修复](http://php.net/manual/en/features.gc.collecting-cycles.php)。\n\
+  \n尽管如此，循环仍然时不时地导致内存泄漏，尤其是当对象自引用时：\n\n```\nclass ServiceContainer\n{\n    private\
+  \ $services;\n\npublic function __construct()\n    {\n        $this->services['service_container']\
+  \ = $this;\n    }\n}\n```\n\n这个例子也来源于真实场景——这是 Symfony 服务容器将自己作为其一项服务提供的方式。这个问题[已经被修复](https://github.com/symfony/symfony/commit/440322effc9e482241bc552b2cc6a682c6063d27))。由于`refcount`永远不会变成`0`，它导致了内存泄漏。\n\
+  \n#### 包依赖关系图中的循环\n\n所以，是的，循环有一些缺点。但上述描述的问题通常不会跨越包的边界。某种意义上可以说，这些问题由包内部持有，并应在内部解决。然而，当类之间的循环依赖超越了它们所属包的边界时，这就变成了*包之间的循环依赖*，并且会引发其他一些更严重的问题。\n\
+  \n##### 依赖解析\n\n首先，*解析*循环依赖可能非常困难。如果你使用过*依赖注入*（DI）或*控制反转*（IoC）*容器*，你就会知道当它们在服务定义配置中遇到循环时，往往会放弃。如果实例化服务`a`需要服务`b`，但最终发现实例化服务`a`也需要服务`b`，DI\
+  \ 容器别无选择，只能报告问题并停止尝试解析依赖层次结构。\n\n显然，当包管理器尝试解析给定包的依赖关系时，也会出现这种解析循环依赖的问题。一旦遇到循环，有些管理器就会直接失败。其他一些管理器则会继续尝试解析依赖关系图并找到正确的版本，跳过或推迟处理它遇到的循环。\n\
+  \n\n\n"
+- "# 发布管理\n\n因此，*解决*循环包依赖关系可能不总是一个问题。一个更大的问题实际上是*发布管理*。\n\n扪心自问：你最初为什么要创建一个包？你很可能想*复用*某些代码。这意味着：你希望多个项目和/或库能够依赖于那段代码。包是复用性的最佳单元，因为它允许你同时共享多个类。它还使你能够结合版本控制和包管理技术（如*发布/复用等价原则*一章所述），来管理代码的新版本发布。通过使用语义化版本控制来支持你的向后兼容承诺以及相应的功能分支和补丁分支，你应该能够为旧版本的包提供支持，同时在新版本的包上进行开发。你想要添加功能（通过发布新的次版本），或者以完全不同的方式做事（通过发布新的主版本）。\n\
+  \n假设你在某个项目中开发了一些代码。你计划将这些代码提取到一个可复用的单元，即一个包中。你将这段特定的代码移到它自己的项目中。然后你将其作为一个包发布，从而允许你将该代码作为原项目的一个依赖项添加回去。从那时起，这个包就可以开始独立发展了。通过创建新分支并将其纳入版本控制，你可以开始开发新版本，而不会干扰使用旧版本的人。你还可以修复包含旧版本的分支中遇到的任何错误，就像代码仍属于原项目时你修复那些错误一样。只需将该项目的依赖关系更新到最新的补丁版本，就能避免任何出问题的情况。\n\
+  \n通常，开始开发包的新*主*版本的一个原因是，你的包所依赖的某个包将要发布一个新的主版本，这个新版本提供了许多更新、更好的做事方式。这种事情时有发生（想想那些需要跟上框架新主版本的包）。\n\
+  \n假设你的包 `A` 的当前版本是 `1.2.3`。`A` 依赖于包 `B`，`B` 当前版本是 `1.4.0`。包 `B` 团队正在开发一个新版本，其中包含了各种酷炫、新颖且因此更好的方式来完成同样的事情。现在，碰巧的是，包\
+  \ `B` 依赖于包 `C`，而包 `C` 在其下一个主版本中才提供一些有用的类。那么，你可以猜到，由于级联依赖关系，发布 `A` 的一个新主版本可能需要相当长的时间。好了，剧情更加复杂了：包\
+  \ `C` 又依赖于包 `A`，而且有传言说他们正在发布一个新版本，这使得 `B` 也在等待发布他们的新主版本……\n\n多么曲折的故事。它们都在互相等待！针对这种情况有两种解决方案。他们必须协调行动，同时发布所有相互依赖的包的新主版本。这意味着在某个时刻，他们必须强制发布他们的包，而无法确切地知道它们一起工作是否良好。另一种选择是只通过向后兼容的小步骤逐步迈向新版本，绝不进行跳跃式升级。但是，引用\
+  \ Anthony Ferrara 的话：\n\n> 每一次发布都会增加更多需要维护的累赘。随着时间的推移，这会对涉及的代码库产生一种停滞效应，使得几乎不可能进行清理和“让事情变得更好”。\n\
+  \n## 情况真有那么糟吗？\n\n当依赖关系图存在循环时，协调发布*将会*很困难，尽管这可以通过进行“神风式”发布、增加一些向后兼容性措施以及为涉及的包依赖关系提供友好的版本约束来克服。最终，这可能不会给你带来太多痛苦。循环包依赖关系的问题实际上在那些具有构建过程的编程语言中要大得多。当解析构建过程的依赖关系时，循环依赖甚至可能阻止整个构建过程成功完成。\n\
+  \n尽管如此，程序员直觉上会觉得软件中的循环是有问题的，尤其是那些超越单个包界限的循环。所以你可能还是想修复它们。好消息是：有一些简单的方法可以从依赖关系图中消除循环。\n\
+  \n## 打破循环的解决方案\n\n首先，有些循环比另一些循环“更真实”。\n\n### 一些伪循环及其消解\n\n考虑这两个彼此有直接依赖关系的包（尽管对于这个例子来说，循环是否由更多包组成并不重要）：\n\
+  \n![两个相互依赖的包](img/acyclic-dependencies-principle----direct-cycle.png)\n\n两个相互依赖的包\n\
+  \n当一个依赖关系被视为“包依赖关系”时，这意味着*根*包中的部分代码依赖于*另一个*包中的部分代码。大多数情况下，根包包含一个类，该类以本章开头描述的方式之一使用了另一个包中的类。当我们放大查看这两个包时，我们发现，在这种情况下，根包中的一个类（类\
+  \ `A`）确实依赖于另一个包中的一个类（类 `C`），这解释了包依赖关系的一个方向。\n\n![放大查看实际依赖关系](img/acyclic-dependencies-principle----pseudo-cycle.png)\n\
+  \n放大查看实际依赖关系\n\n试图解释为什么这个包依赖关系是*循环*的，我们注意到这种相互依赖是完全没有必要的，因为它涉及到另外两个不相关的类，类 `B` 和类\
+  \ `D`。\n\n这意味着这两个包以两种不同且不相关的方式被使用，并且类没有被正确分配到这两个包中。这些包简单地违反了*共同复用原则*：并非它们的所有类都在同一时间被一起复用。这也让人联想到*接口隔离原则*，但它是应用于包本身而非仅仅一个类：显然这个包有多个不同的*客户端*，而只有其中一些会导致依赖循环。\n\
+  \n我将这种类型的依赖循环称为*伪循环*。通过重新排列代码并创建一个或两个新包，可以很容易地消解它。例如，你可以将类 `B` 和 `D` 放在同一个包中，这使得依赖关系成为该包内部的依赖：\n\
+  \n![一种消解伪循环的方案](img/acyclic-dependencies-principle----solution-1-for-pseudo-cycle.png)\n\
+  \n一种消解伪循环的方案\n\n或者你可以将 `B` 和 `D` 放在各自独立的包中，这保持了包依赖关系的原样，但至少从依赖关系图中移除了循环：\n\n![另一种消解伪循环的方案](img/acyclic-dependencies-principle----solution-2-for-pseudo-cycle.png)\n\
+  \n另一种消解伪循环的方案\n\n当系统的其他部分仅依赖于类 `B` 或仅依赖于类 `D` 时，你应该选择第二种方案，因为根据*共同复用原则*，这些类应该放在单独的包中。\n\
+  \n\n\n### 真实的循环及其化解\n\n我们已经讨论了一个不错的伪循环，但真实的循环长什么样？它大概是这样的：\n\n![一个真实的循环](img/acyclic-dependencies-principle----real-cycle.png)\n\
+  \n一个真实的循环\n\n同样，这两个包之间可能存在任意数量的其他包，只要存在真正的循环即可。\n\n为了让这个例子更具体一点，假设类 `A` 用于处理 Web\
+  \ 表单，类 `B` 是一个通用验证器。表单和验证关系密切，但至少验证并不局限于表单。因此，验证包应该可以在不同的场景中单独使用（例如，验证查询参数或反序列化对象）。\n\
+  \n在表单包中，我们看到以下代码：\n\n```\nuse Validator\\Validator;\n\nclass Form\n{\n    private\
+  \ $validator;\n\n    public function __construct(Validator $validator)\n    {\n\
+  \        $this->validator = $validator;\n    }\n\n    public function isValid()\n\
+  \    {\n        $this->validator->validateForm($this);\n\n        return count($this->errors)\
+  \ === 0;\n    }\n\n    public function addError($error)\n    {\n        $this->errors[]\
+  \ = $error;\n    }\n}\n```\n\n在验证器包中，我们看到以下代码：\n\n```\nuse Form\\Form;\n\nclass\
+  \ Validator\n{\n    public function validateForm(Form $form)\n    {\n        ...\n\
+  \n        $form->addError(...);\n    }\n}\n```\n\n上述代码片段暴露了 `Validator` 和 `Form`\
+  \ 之间属于“使用”类型的循环依赖（参见本章开头的耦合类型列表）。\n\n要打破这种类型的循环，仅仅像我们在上一节讨论伪循环时那样移动代码是不够的。我们必须进行一些实际的编程来解决这个问题。我们将重构代码，即改变其结构而不改变其行为，通过应用一些设计模式来实现。有许多可行的解决方案，我将展示一些最常用的方法。\n\
+  \n### 依赖反转\n\n我们能做的第一件事是移除对另一个包中类的硬依赖。正如关于*依赖反转原则*的章节中所解释的，我们可以通过依赖*抽象*（即接口）而非*具体*（即类），轻松地反转依赖方向。然后，如果我们把这些接口移到独立的包中，问题就迎刃而解了。\n\
+  \n```\ninterface FormInterface\n{\n    public function isValid();\n\n    public\
+  \ function addError($error);\n}\n\nclass Form implements FormInterface\n{\n    public\
+  \ function __construct(ValidatorInterface $validator)\n    {\n        ...\n    }\n\
+  \n    public function isValid()\n    {\n        ...\n    }\n\n    public function\
+  \ addError($error)\n    {\n        ...\n    }\n}\n\ninterface ValidatorInterface\n\
+  {\n    public function validateForm(FormInterface $form);\n}\n\nclass Validator\
+  \ implements ValidatorInterface\n{\n    public function validateForm(FormInterface\
+  \ $form)\n    {\n        ...\n    }\n}\n```\n\n我们引入了接口，并让现有的类实现这些接口。然后，我们对所有参数进行接口类型提示，而不是类类型提示。当我们将接口放在独立的包中时，就成功地转移了部分有问题的依赖关系，并且依赖图中严格地不再存在循环：\n\
+  \n![通过依赖反转移除循环](img/acyclic-dependencies-principle----removing-the-cycle-with-dependency-inversion.png)\n\
+  \n通过依赖反转移除循环\n\n这里真正的技巧在于，尽管 `Form` 最初依赖于 `Validator` 的一个实例（作为构造函数参数注入），但 `FormInterface`\
+  \ 并不依赖它，这意味着不存在从 `FormInterface` 到 `ValidatorInterface` 的依赖箭头。\n\n因此，通过使用依赖反转，我们实际上已经化解了依赖图中的循环。然而，这并非现有的最佳解决方案。\n\
+  \n### 控制反转\n\n导致 `Form` 和 `Validator` 类紧密耦合的设计问题是：它们彼此了解过多，导致两者之间来回进行大量通信。请记住：将数据验证作为一个独立包的原因是，数据验证不一定局限于验证通过\
+  \ Web 表单提交的数据。因此，`Validator` 类竟然有一个 `validateForm()` 方法，这至少可以说是令人惊讶的。这明显违反了*接口隔离原则*，因为只有一部分\
+  \ `Validator` 类的*客户端*会使用该方法。\n\n当一个对象通过调用另一个对象的方法与之通信时，它实际上是在对其进行控制。调用方法会触发另一个对象中的某个动作。当对象互相调用彼此的方法，即*相互通信*时，这应被视为*相互施加控制*。但来回的通信会形成循环。要解决这个循环，我们必须切断对象之间的通信线路，让其他某个或多个对象来负责“交谈”。这基本上会*反转*这些对象的控制行为方向。因此，这种技术被称为*控制反转*。\n\
+  \n当你想重构“控制过多”的代码时，有很多选择。事实上，所有被称为“行为型模式”的设计模式（另见著名的“四人帮”书籍：《设计模式：可复用面向对象软件的基础》）都适用于此目的。是否将它们应用于你的情况，仍取决于你的判断。此外，你也不一定非要严格遵循这些模式。\n\
+  \n#### 中介者\n\n第一个也是最简单的方案是引入一个*中介者*。`Form` 对象不应再直接调用 `Validator` 对象。相反，它只能调用中介者，而中介者再向\
+  \ `Validator` 发起任何特定于表单的调用：\n\n```\nclass FormValidationMediator\n{\n    private\
+  \ $validator;\n\n    public function __construct(ValidatorInterface $validator)\n\
+  \    {\n        $this->validator = $validator;\n    }\n\n    public function validate(FormInterface\
+  \ $form)\n    {\n        $formValues = ...;\n\n        $this->validator->validate($formValues);\n\
+  \    }\n}\n\nclass Form implements FormInterface\n{\n    private $formValidator;\n\
+  \n    public function __construct(\n        FormValidationMediator $formValidator\n\
+  \    ) {\n        $this->formValidator = $formValidator;\n    }\n\n    public function\
+  \ isValid()\n    {\n        $this->formValidator->validate($this);\n\n        ...\n\
+  \    }\n}\n```\n\n这基本上移除了从验证器包到表单包的依赖。`Validator` 现在真正独立了。负责对表单进行验证的中介者应放在自己的包中，该包依赖于表单接口包和验证器接口包：\n\
+  \n![通过引入中介者包来移除 `ValidatorInterface` 到 `FormInterface` 的依赖](img/acyclic-dependencies-principle----removing-the-cycle-with-a-mediator.png)\n\
+  \n通过引入中介者包来移除 `ValidatorInterface` 到 `FormInterface` 的依赖\n\n| ![提示](img/leanpub_key.png)\
+  \ |\n\n\n\n### 受命名模式启发的类\n\n尽管有些人认为将所使用的设计模式名称融入类名本身是最佳实践，但我确实觉得这里的 `FormValidationMediator`\
+  \ 这个名字有些奇怪。根据我的经验，更有意义的做法是根据应用程序的上下文，取一个最恰当的类名，并确保它读起来通顺。然后，如果有助于读者理解当时的情况以及你为何选择特定模式来实现解决方案，你可以在该类的文档块中提及所使用的模式：\n\
+  \n```\n/**\n * 用于使用通用验证器对象验证表单对象的中介者\n */\nclass FormValidation\n{\n    ...\n}\n\
+  ```\n\n中介者包也被称为*桥接*包。桥接用于连接两个一起使用时非常有用、但彼此不应知道对方存在或内部运作的包。\n\n在某些情况下，甚至将这种中介者包称为*适配器*包也是合理的。适配器包提供了另一个包中定义的接口的特定实现。拥有适配器包意味着该接口可以存在多种并行实现。对于\
+  \ `FormValidation` 中介者来说，这种情况不太可能出现，因为这个类应该是使用该特定验证包的表单验证器的“唯一”实现。\n\n如果未来你想使用其他供应商的验证器来验证来自这个特定表单包的表单，那么中介者类的主要特征就会转变为适配器。按照*适配器*设计模式的定义，这将使一个对象的接口与另一个对象的接口兼容。\n\
+  \n### 责任链\n\n在打破依赖循环的过程中，另一个有用的模式是*责任链*。你可以使用它来允许应用程序的其他部分接入某个特定流程，并让它们按需执行操作：\n\
+  \n```\ninterface FormValidatorInterface\n{\n    public function validate(FormInterface\
+  \ $form);\n}\n\nclass Form implements FormInterface\n{\n    private $validators\
+  \ = [];\n\n    public function addValidator(FormValidatorInterface $validator)\n\
+  \    {\n        $this->validators[] = $validator;\n    }\n\n    public function\
+  \ isValid()\n    {\n        foreach ($this->validators as $validator) {\n      \
+  \      $validator->validate($this);\n        }\n    }\n}\n```\n\n任何实现了 `FormValidatorInterface`\
+  \ 的类都可以被添加到验证器栈中。这是将*开闭原则*应用于 `Form` 类的一个很好的例子：通过向该类注入其他对象，而不是修改其代码，就可以改变它在验证方面的行为。\n\
+  \n请注意，*责任链*的原始配方包含一个独立的请求对象，并且每个候选者都需要显式地将该请求对象传递给下一个候选者。在大多数情况下，这种实现过于复杂。简单地遍历候选者列表更有意义，并且可读性也肯定更好。\n\
+  \n使用一组具有相同职责的对象链是解耦包的绝佳方式。该包可以只包含一个接口，其他包可以依赖（即实现）这个接口。使用这些包的项目只需要正确配置对象图即可。\n\n\
+  ![用于打破依赖循环的责任链](img/acyclic-dependencies-principle----chain-of-responsibility.png)\n\
+  \n用于打破依赖循环的责任链\n\n### 中介者与责任链结合：事件系统\n\n最后一种解决方案非常常见，也是打破依赖循环的恰当方式。它是*中介者*模式和*责任链*模式的结合，通常被称为*事件分发器*或*事件管理器*。\n\
+  \n事件管理器是一种抽象的中介者：消息的名称和类型不是预先定义的。它只是将消息（事件）传递给委托（事件监听器）。下面你将看到一个简单的事件管理器实现。它允许通过事件名称和一个可调用对象（当事件发生时将被调用）来注册事件监听器：\n\
+  \n```\nclass EventManager\n{\n    public function registerListener($eventName, callable\
+  \ $listener)\n    {\n        $this->listeners[$eventName][] = $listener;\n    }\n\
+  \npublic function triggerEvent($eventName, $eventData)\n    {\n        foreach ($this->getListeners($eventName)\
+  \ as $listener) {\n            /* \n             * 调用监听器；\n             * 第一个且唯一的参数是\
+  \ $eventData\n             */\n            call_user_func($listener, $eventData);\n\
+  \        }\n    }\n\nprivate function getListeners($eventName)\n    {\n        if\
+  \ (isset($this->listeners[$eventName])) {\n            return $this->listeners[$eventName];\n\
+  \        }\n\n// 没有为此事件定义监听器\n        return [];\n    }\n}\n```\n\n在 `Form` 类中，我们可以使用事件管理器在表单提交时触发一个事件；让我们将这个事件命名为\
+  \ `form.submitted`：\n\n```\nclass Form\n{\n    private $eventManager;\n\npublic\
+  \ function __construct(EventManager $eventManager)\n    {\n        $this->eventManager\
+  \ = $eventManager;\n    }\n\npublic function submit(array $data)\n    {\n      \
+  \  // 创建事件对象，提供正确的上下文\n        $event = new FormSubmittedEvent($this, $data);\n\n\
+  $this->eventManager->triggerEvent('form.submitted', $event);\n    }\n\n...\n}\n\
+  ```\n\n`FormSubmittedEvent` 类非常简单。它仅用于携带关于已发生事件的一些上下文数据。在这种情况下，它允许事件监听器检查（并修改）表单对象本身以及提交的数据：\n\
+  \n```\nclass FormSubmittedEvent\n{\n    private $form;\n\npublic function __construct(FormInterface\
+  \ $form, array $data)\n    {\n        $this->form = $form;\n    }\n\npublic function\
+  \ getForm()\n    {\n        return $this->form;\n    }\n\npublic function getData()\n\
+  \    {\n        return $this->data;\n    }\n}\n```\n\n现在我们只需要实现一个事件监听器，它根据提交的数据来验证表单。它监听\
+  \ `form.submitted` 事件并解包 `FormSubmittedEvent` 对象。当事件对象中的部分提交数据无效时，监听器会向表单对象添加一个错误。\n\
+  \n```\nclass ValidateDataOnFormSubmitListener\n{\n    public function __construct(ValidatorInterface\
+  \ $validator)\n    {\n        $this->validator = $validator;\n    }\n\npublic function\
+  \ onFormSubmit(FormSubmittedEvent $event)\n    {\n        $form = $event->getForm();\n\
+  \        $submittedData = $event->getData();\n\nif (!$this->validator->validate(...))\
+  \ {\n            // 提交的部分数据无效\n            $form->addError(...);\n        }\n  \
+  \  }\n}\n```\n\n为了使这一切生效，你需要设置事件管理器并注册表单验证监听器，然后将事件管理器作为 `Form` 对象的构造函数参数传入。\n\n\
+  ```\n$eventManager = new EventManager();\n$validationListener = new ValidateDataOnFormSubmitListener();\n\
+  $eventManager->registerListener(\n    'form.submitted',\n    // 回掉函数的数组表示法：\n  \
+  \  [$validationListener, 'onFormSubmit']\n);\n\n$form = new Form($eventManager);\n\
+  \n// 将触发事件监听器\n$form->submit([...]);\n```\n\n`EventManager` 是一个恰当的中*介者*：`Form` 从不直接与\
+  \ `Validator` 通信，而是始终通过 `EventManager` 进行。在 `EventManager` 内部，监听器形成了一个*责任链*。每个监听器都有机会响应\
+  \ `form.submitted` 事件。\n\n\n\n\n查看依赖关系图，我们发现没有循环依赖：\n\n![包含事件管理器的新依赖关系图](img/acyclic-dependencies-principle----event-manager.png)\n\
+  包含事件管理器的新依赖关系图\n\n这里缺少的是事件管理器与事件监听器之间的某种连接。某种意义上，`EventManager`依赖于`ValidateDataOnFormSubmit`­`Listener`类。然而，这是一种运行时依赖。如果查看代码，并没有对`ValidateDataOnFormSubmitListener`类的*严格*依赖。你可以在没有这个特定事件监听器的情况下使用`EventManager`类。因此，它不应导致包之间的依赖关系。\n\
+  \n所以，事件管理器是解耦、消除依赖甚至依赖循环的好方法。但它也有缺点。因为事件管理器是*高度抽象的调解器*，有时可能难以阅读和理解使用事件来执行重要操作（如表单验证）的代码。当你觉得出现这种情况时，应考虑选择上面解释的依赖反转解决方案，可能还与*职责链*结合使用。\n\
+  \n## 结论\n\n在本章中，我们讨论了耦合的许多方面。首先，我们考察了类之间不同类型的依赖关系，当一个类对另一个类的依赖跨越了包含该类的包的边界时，这些依赖关系可能会导致包依赖。\n\
+  \n当沿着依赖关系路径追踪时，有时你会返回最初的包。这种情况下，你的依赖关系图中就存在一个循环。*无环依赖原则*告诉我们，在依赖关系图中不应有循环。考虑到这一点，我们得出结论：循环确实会导致很多麻烦，并且在章末我们了解到，它们其实也不难克服。\n\
+  \n打破依赖关系图中的所有循环（形成一个*有向无环图*），使我们能够轻松地在包的历史中创建分支。这意味着，我们可以开发一个包的新次要版本甚至主版本，同时不会阻止其他包取得进展或发布其下一个主版本。因此，没有循环意味着一个包中的变更只会影响到最少数量的其他包。\n\
+  \n容易受其他包变更的影响，或者你的包变更时需要其他包也做出变更，这是接下来两章的主题。\n\n## 稳定依赖原则\n\n在上一章中，我们讨论了*无环依赖原则*，它帮助我们防止依赖关系图中出现循环。循环依赖最大的危险在于，你某个依赖中的问题可能会在遍历整个依赖关系图后反噬回来。\n\
+  \n即使你的依赖关系图没有循环，一个包的依赖关系仍有可能在未来某个时刻开始引发问题。每当你升级项目的一个依赖时，你希望项目还能像以前一样工作。然而，总存在突然以意外方式开始失败的风险。\n\
+  \n如果你的项目在升级依赖后仍然正常工作，那么这些依赖的维护者很可能知道有很多包*依赖于他们的包*。在每个版本中，他们只是修复了错误或添加了一些新功能。他们从未做出会导致依赖包失败的变更。\n\
+  \n但如果你的项目在升级后出现了问题，则说明包维护者做出了一些不向后兼容的变更。这类变更会沿着依赖关系图向上冒泡，并在依赖包中引发问题。\n\n当你的某个依赖突然导致失败时，你必须首先反思自己对依赖的选择，而不是指责维护者。有些包非常不稳定，有些则不是。一个包可能因其性质而频繁变更，原因多种多样。也许这些变更是与问题领域相关的，也许是与其某个依赖相关的。\n\
+  \n同样，在向项目添加依赖之前，你需要判断：这个依赖将来是否可能发生变更？它的维护者*容易*改变它吗？换句话说，该依赖可以被认为是*稳定的*，还是*不稳定的*？\n\
+  \n| ![警告](img/leanpub_warning.png) |\n\n### 语义化版本与稳定性\n\n正如我们在关于*复用/发布等价原则*的章节中所讨论的，“稳定”一词也用于语义化版本的语境中。如果一个包的版本至少为`1.0.0`，并且不处于开发（或\
+  \ alpha、beta、RC）分支中，则被认为是稳定的。这样的稳定版本承诺其公共 API 不会以不向后兼容的方式改变。*稳定依赖原则*也关乎包的稳定性，但与语义化版本无关。在本章中，“稳定”意味着“不易变更”。在此语境下，一个稳定包是指许多其他包依赖于它，而它本身不依赖其他包（或者只依赖少数其他稳定包）。语义化版本意义上的稳定性显然也与“不易被变更”*相关*，因为包维护者承诺所有相同主版本的版本都保持向后兼容性。\n\
+  \n\n\n"
+- "# 稳定性（Stability）\n\n一个包的稳定性，取决于修改其代码的难易程度。这并非关乎代码是否整洁或易于重构，而是指该包相对于其他包的*责任*大小，以及它是否容易受其任意依赖项变更的影响。\n\
+  \n正如我之前提到的，一个包依赖项的变更很可能会向上传递到该包本身。你通常需要修改自己的包，以适应其依赖项的变化。如果你的依赖项很多，那么依赖项更新后，你极可能也需要修改自己的包。如果依赖项很少，甚至没有，那么依赖项更新时，你基本不会遇到任何问题。\n\
+  \n![一个高度依赖其他包的程序包。](img/stable-dependencies-principle----dependent-package.png)\n\
+  \n一个高度依赖其他包的程序包。\n\n当一个包因依赖项变更而需要频繁修改时，可以认为它高度*不稳定*（*instable*）。如果它很少受依赖项变更的影响（由于没有或只有少数依赖项），那么这个包就可以被认为是高度*稳定*（*stable*）的。\n\
+  \n![一个不依赖其他包的程序包。](img/stable-dependencies-principle----independent-package.png)\n\
+  \n一个不依赖其他包的程序包。\n\n依赖关系图中还有一个需要关注的方向：*指向*某个包的方向。换句话说：有多少其他包依赖于这个给定的包？如果这个数量很大，那么修改这个包就会很困难，因为太多其他包依赖于它，这些局部修改可能会要求在*其他地方*进行大量调整。\n\
+  \n![一个有大量其他包依赖它的责任重大的包。](img/stable-dependencies-principle----responsible-package.png)\n\
+  \n一个有大量其他包依赖它的责任重大的包。\n\n另一方面，如果指向该包的依赖项数量很少，甚至没有，那么该包的维护者修改起来就非常容易，因为这些修改对*其他包*的影响微乎其微。\n\
+  \n![一个没有其他包依赖它的“不负责任”的包。](img/stable-dependencies-principle----irresponsible-package.png)\n\
+  \n一个没有其他包依赖它的“不负责任”的包。\n\n我们将没有其他包依赖的包称为“不负责任”的包，因为无论对它做任何修改，它都无需承担责任。换句话说，包维护者可以自由地修改任何他们想改的内容。相反，有大量依赖者的包可以称为“负责任的”，因为它的维护者不能随意修改。任何修改都应该预见到会对依赖它的包产生影响。\n\
+  \n## 并非所有包都能高度稳定\n\n当然，如果没有包依赖于其他包，那么也就没有包会依赖于*它*，这样它同时就是“不负责任的”和“独立的”。但这会让这种包变得毫无用处，简直就是一个代码孤岛。然而，大多数包都介于*高度独立且负责任*和*高度依赖且不负责任*之间。\n\
+  \n更独立且更负责任的包应被视为*高度稳定*。这些包不需要因为其某个依赖项的变更而修改，但其他包严重依赖它们，所以它们自身也无法轻易修改。\n\n![一个高度稳定的包：没有依赖项，只有依赖者。](img/stable-dependencies-principle----highly-stable-package.png)\n\
+  \n一个高度稳定的包：没有依赖项，只有依赖者。\n\n这些高度稳定的包通常是实现某些抽象概念的小型代码库，这些概念在许多不同的场景中都很实用。\n\n在尺度的另一端，那些更依赖其他包但同时非常不负责任的包，应被视为*高度不稳定*。这些包很容易受其任何依赖项变更的影响，但没有其他任何包依赖它们，所以它们修改起来没有问题，因为这种修改不会产生连锁反应。\n\
+  \n![一个高度不稳定的包：依赖项很多，没有依赖者。](img/stable-dependencies-principle----highly-unstable-package.png)\n\
+  \n一个高度不稳定的包：依赖项很多，没有依赖者。\n\n这些高度不稳定的包很可能包含具体实现，例如与某个特定的持久化库耦合，或者可能包含容易变更的业务规则的具体实现。那些只在特定应用程序框架上下文中有用的代码，也很有可能位于一个不稳定的包中，因为根据本章使用的定义，框架本身也是高度不稳定的。\n\
+  \n## 不稳定的包应该只依赖更稳定的包\n\n直觉上，一个不稳定的包依赖一个稳定的包是可以的。毕竟，稳定的包不太可能对已经不稳定的包产生负面影响。然而，反过来——一个*稳定*的包依赖一个*不稳定*的包——是不可接受的。不稳定包的易变性会对稳定包的稳定性构成威胁，实际上会使其稳定性降低。\n\
+  \n为了防止包设计者引入“不良”依赖，*稳定依赖原则*告诉我们：\n\n> 设计中包之间的依赖关系应指向包稳定性的方向。一个包只应该依赖于比*它*更稳定的包。\n\
+  \n换句话说：较不稳定的包可以依赖更稳定的包。稳定的包不应依赖不稳定的包。\n\n## 衡量稳定性\n\n稳定性实际上是一个可量化的单位，我们可以用它来判断依赖关系图中的任何包是否满足*稳定依赖原则*。\n\
+  \n表达稳定性的传统方法是计算包的`I`指标。首先，你需要统计包*外部*依赖于包*内部*某个类的类的数量。我们将这个值称为`C-in`。然后，你需要统计包*内部*的任何类所依赖的包*外部*的类的数量。我们称之为`C-out`。\n\
+  \n![计算中心包的`C-in`和`C-out`。](img/stable-dependencies-principle----calculating-c-in-and-c-out.png)\n\
+  \n计算中心包的`C-in`和`C-out`。\n\n然后，你可以通过计算 `C-out` 除以 `C-in + C-out` 来确定该包的 `I` 指标。这意味着\
+  \ `I` 将在 `0` 到 `1` 之间，其中 `1` 表示该包最大程度地不稳定，`0` 表示该包最大程度地稳定。\n\n一个高度*稳定*的包是*负责任的*：它有许多依赖者，因此\
+  \ `C-in` 是一个很大的数字。同时它又是*独立的*：它没有依赖项，所以 `C-out = 0`。这意味着 `I = 0`，因为 `C-out / (C-in\
+  \ + C-out) = 0`。\n\n一个高度*不稳定*的包是高度*依赖*的：它有许多依赖项，因此 `C-out` 是一个很大的数字。但它也是*不负责任的*：没有其他包依赖它，所以\
+  \ `C-in = 0`。那么 `I = 1`，因为 `C-out / (C-in + C-out) = 1`。\n\n当然，这些都是非常极端的例子。大多数包的\
+  \ `I` 既不是 `0` 也不是 `1`，而是介于两者之间。例如，上图中中心的那个包，其 `C-out` 为 `3`，`C-in` 为 `2`，因此该包的 `I`\
+  \ 值为 `3/(2+3) = 3/5`，即 `0.6`。\n\n\n### 降低不稳定性，提升稳定性\n\n根据*稳定依赖原则*，设计中包之间的依赖关系应“朝着包稳定性的方向”。换言之，在依赖图中每前进一步，都应导向更稳定的包。更稳定也意味着更不稳定，因此我们只允许在依赖图中向`I`值更低的包前进。\n\
+  \n![一个所有依赖均指向稳定性方向的包示例。](img/stable-dependencies-principle----depending-in-the-direction-of-stability.png)\n\
+  \n一个所有依赖均指向稳定性方向的包示例。\n\n当为您的包绘制此类图表时，将`I`值较低的包放在底部，将`I`值较高的包放在顶部会很有帮助。这样每个依赖箭头都应指向下方，因为这是稳定性的方向。如果箭头指向上方，则违反了*稳定依赖原则*（我们稍后会讨论如何强制箭头重新指向正确方向）。\n\
+  \n![一个依赖方向并非全部指向稳定性的包示例。](img/stable-dependencies-principle----depending-against-the-direction-of-stability.png)\n\
+  \n一个依赖方向并非全部指向稳定性的包示例。\n\n在接下来的章节中，我们将讨论一些违反*稳定依赖原则*的情况，以及如何修复它们（前提是您有能力这样做！）。\n\
+  \n### 违规情况：您的稳定包依赖于不稳定的第三方包\n\n在以下违反*稳定依赖原则*的示例中，我使用了 [Gaufrette 库](https://github.com/KnpLabs/Gaufrette)，它提供了一个文件系统抽象层。它允许您从本地文件系统切换到内存文件系统，甚至\
+  \ Dropbox 或 Amazon 存储，而无需修改自己的代码。\n\n下面的 `FileCopy` 类是我自己的包的一部分。其复制机制的简单实现允许您在任何两个文件系统之间复制文件。它依赖于\
+  \ Gaufrette 库提供的 `Filesystem` 类。\n\n```\nuse Gaufrette\\Filesystem as GaufretteFilesystem\n\
+  \nclass FileCopy\n{\n    private $source;\n    private $target;\n\n    public function\
+  \ __construct(\n        GaufretteFilesystem $source,\n        GaufretteFilesystem\
+  \ $target\n    ) {\n        $this->source = $source;\n        $this->target = $target;\n\
+  \    }\n\n    public function copy($filename)\n    {\n        $fileContents = $this->source->get($filename);\n\
+  \n        $this->target->write($filename, $fileContents);\n    }\n}\n```\n\n包含 `FileCopy`\
+  \ 类的包，我们暂且称之为 `filesystem-manipulation`，显式依赖于包含 `Filesystem` 类的 `knplabs/gaufrette`\
+  \ 包：\n\n```\n{\n    \"name\": \"filesystem-manipulation\",\n    \"require\": {\n\
+  \        \"knplabs/gaufrette\": \"~0.1\"\n    }\n}\n```\n\n目前 `FileCopy` 是该包中唯一的类。它依赖于另一个包中的一个类，导致该包的\
+  \ `C-out` 为 `1`。在使用 `filesystem-manipulation` 包的项目中，有一个包使用了 `FileCopy` 类，因此 `C-in`\
+  \ 也是 `1`，这使得 `I` 为 `1/(1+1) = 1/2`。\n\n![计算 `filesystem-manipulation` 的 `I` 值](img/stable-dependencies-principle----calculating-i-for-filesystem-manipulation-package.png)\n\
+  \n计算 `filesystem-manipulation` 的 `I` 值\n\n当我们对 `knplabs/gaufrette` 包进行相同计算时，需要统计该包外被包内类依赖的类数量，结果为\
+  \ `54`。因此 `C-out = 54`。在当前项目中，只有 `FileCopy` 类依赖于 `knplabs/gaufrette` 的某个类，所以 `C-in\
+  \ = 1`。这导致 `I` 值相当高：`54/(54+1) = 54/55`，几乎等于 `1`。\n\n因此，`knplabs/gaufrette` 实际上是一个非常不稳定的包，远比\
+  \ `filesystem-manipulation` 包不稳定。然而，`filesystem-manipulation` 包却依赖于整个 `knplabs/gaufrette`\
+  \ 包。这显然违反了*稳定依赖原则*，因为我们的包并非都朝着稳定性的方向进行依赖。相反，我们的包是朝着不稳定性的方向依赖。当我们根据稳定性对包进行排序并绘制依赖箭头时，这一点更加清晰：\n\
+  \n![`filesystem-manipulation` 包依赖于一个更不稳定的包。](img/stable-dependencies-principle----filesystem-manipulation-package-violates-sdp.png)\n\
+  \n`filesystem-manipulation` 包依赖于一个更不稳定的包。\n\n`knplabs/gaufrette` 之所以如此不稳定，是因为它包含了许多具体的文件系统适配器，例如\
+  \ Dropbox、Amazon S3、SFTP 等。这些适配器并不会同时被所有人使用。因此，根据*共同复用原则*，它们本应放在不同的包中。\n\n`filesystem-manipulation`\
+  \ 包并不需要所有这些特定的文件系统适配器，它只需要 `Filesystem` 类，该类提供了与任何特定文件系统通信的通用方法。\n\n\n### 解决方案：使用依赖反转\n\
+  \n为了修正依赖关系图，并强制箭头指向稳定的方向，我们非常希望将 `Filesystem` 类（即*实际的*文件系统抽象层）放入一个单独的包中：`knplabs/gaufrette-filesystem-abstraction`。然后，适配器类应放入其他包中，例如\
+  \ `knplabs/gaufrette-amazon-adapter`、`knplabs/gaufrette-sftp-adapter` 等。接下来，我们可以将对\
+  \ `knplabs/gaufrette` 的依赖更改为对 `knplabs/gaufrette-filesystem-abstraction` 的依赖，这样就可以解决问题了。\n\
+  \n然而，我们无法这样做，因为我们并非 `knplabs/gaufrette` 的维护者。因此，我们需要求助于另一种解决方案，该方案在关于*依赖反转原则*的章节中已有描述。首先，我们不依赖于仍然位于高度不稳定的包中的\
+  \ `Gaufrette\\Filesystem` 类，而是在我们自己的 `filesystem-manipulation` 包中定义我们自己的 `FilesystemInterface`：\n\
+  \n```\ninterface FilesystemInterface\n{\n    public function read($path);\n\n  \
+  \  public function write($path, $contents);\n}\n```\n\n然后，我们让 `FileCopy` 的构造函数接受实现了这个新\
+  \ `FilesystemInterface` 的对象：\n\n```\nclass FileCopy\n{\n    ...\n\n    public function\
+  \ __construct(\n        FilesystemInterface $source,\n        FilesystemInterface\
+  \ $target\n    ) {\n        ...\n    }\n\n    ...\n}\n```\n\n现在，我们实际上可以从 `filesystem-manipulation`\
+  \ 包的包定义中移除对 `knplabs/gaufrette` 的依赖了。事实上，这个包一下子变得独立了：它没有任何依赖关系。这意味着它的 `I` 值现在是 `0`，因此被认为高度稳定。\n\
+  \n如前所述，我们仍然想使用 Gaufrette 库。因此，我们需要在 `FilesystemInterface` 和 `Gaufrette\\Filesystem`\
+  \ 类之间搭建桥梁。我们可以通过引入一个新类 `GaufretteFilesystemAdapter` 来实现这一点。\n\n```\nuse Gaufrette\\\
+  Filesystem as GaufretteFilesystem;\n\nclass GaufretteFilesystemAdapter implements\
+  \ FilesystemInterface\n{\n    private $gaufretteFilesystem;\n\n    public function\
+  \ __construct(\n        GaufretteFilesystem $gaufretteFilesystem\n    ) {\n    \
+  \    $this->gaufretteFilesystem = $gaufretteFilesystem;\n    }\n\n    public function\
+  \ read($path)\n    {\n        return $this->gaufretteFilesystem->get($path);\n \
+  \   }\n\n    public function write($path, $contents)\n    {\n        $this->gaufretteFilesystem->write($path,\
+  \ $contents);\n    }\n}\n```\n\n这个类通过组合的方式使用了 Gaufrette 文件系统对象，并且仍然是 `FilesystemInterface`\
+  \ 的合适替代品。我们将这个类放在一个新包 `gaufrette-filesystem-adapter` 中。由于该类同时需要 `FilesystemInterface`\
+  \ 和 `Gaufrette\\Filesystem` 类，因此它依赖于 `knplabs/gaufrette` 和 `filesystem-manipulation`\
+  \ 两者：\n\n```\n{\n    \"name\": \"gaufrette-filesystem-adapter\",\n    \"require\"\
+  : {\n        \"knplabs/gaufrette\": \"1.*\",\n        \"filesystem-manipulation\"\
+  : \"*\"\n    }\n}\n```\n\n这个新 `gaufrette-filesystem-adapter` 包的 `C-out` 是 `2`，因为它使用了包外部的两个类。它的\
+  \ `C-in` 是 `0`，因为没有其他包使用此包中的类。这意味着 `I = 2/(2+0) = 1`。它是高度不稳定的（即易于更改），这对于一个适配器包来说完全没问题。\n\
+  \n让我们看看这一切对依赖关系图及其中的箭头产生了什么影响：\n\n![每个包都朝着稳定的方向依赖。](img/stable-dependencies-principle----filesystem-manipulation-conforms-to-sdp.png)\n\
+  \n每个包都朝着稳定的方向依赖。\n\n这些包按照稳定性的方向排序，所有依赖箭头都指向下方，这意味着系统中的任何包都不再违反*稳定依赖原则*。\n\n所有这些都是在不对第三方代码做任何更改的情况下完成的。我们将*依赖反转原则*应用于\
+  \ `FileCopy` 类，通过让它依赖于抽象的东西而不是具体的东西。这自动使 `FileCopy` 类易于扩展：其他人可以实现他们自己的 `Filesystem`\
+  \ 适配器，并使其兼容，例如兼容 [`Flysystem` 文件系统抽象库](https://github.com/thephpleague/flysystem)。这也使得\
+  \ `filesystem-manipulation` 更易于维护，因为 `knplabs/gaufrette` 中的更改将不再影响它。\n\n不受外部更改的影响使得\
+  \ `filesystem-manipulation` 包非常稳定：它不太可能因为其依赖关系而改变（因为它不再有任何依赖关系）。它以前的不稳定性被转移到了更具体的\
+  \ `gaufrette-filesystem-adapter` 包上，该包从今以后容易受到 `knplabs/gaufrette` 中更改的影响。但是，尽管\
+  \ `gaufrette-filesystem-adapter` 包中的代码很可能发生变化，但它不会对系统的其他部分构成威胁，因为没有其他包依赖于它。\n\n\n\
+  \n### 一个包可以兼具负责任与不负责任\n\n正如我先前快速指出的，`knplabs/gaufrette` 包存在一些设计问题。它包含了一些并非所有项目中使用该包的用户都会用到的类，因此违反了*共同复用原则*。同时，它也包含了一些无法针对同类变更进行封闭的类（实际上就是同一批类），因此违反了*共同封闭原则*。\n\
+  \n现在，当我们从稳定性的角度审视 `knplabs/gaufrette` 包时，可以清楚地看到，将这些本不属于同一模块的类组合在一起，正是导致该包变得非常不稳定的原因。它引入了许多外部依赖，使得其他包依赖它变得不再安全。\n\
+  \n对于那些期望高度可复用的包来说，依赖不安全并不是一个好特性。事实上，一个可靠的包应该非常安全地供他人依赖：它应该是稳定的。换句话说：它应该是独立且负责任的。\n\
+  \n在上一节中，我们讨论了一种针对此稳定性问题的解决方案。该方案引入了接口和适配器来重新调整依赖方向。我们之所以需要诉诸此方案，是因为我们无法执行真正必要的操作：即将该包拆分为一个包含更通用可复用部分（如\
+  \ `Gaufrette\\Filesystem` 类和 `Gaufrette\\Adapter` 接口）的包，以及一个或多个包含更具体、更具体化部分（如针对\
+  \ SFTP、Dropbox 等的文件系统适配器）的包。\n\n第一个包将没有依赖项，只有依赖方，这将使其变得独立且负责任，即非常稳定。我们可以将其命名为 `knplabs/gaufrette-filesystem-abstraction`。其他包则根据它们提供具体实现的文件系统来命名，例如\
+  \ `knplabs/gaufrette-sftp-adapter`。这些包中的每一个都可以拥有特定文件系统实现所需的任意数量的依赖项。当然，它们中的每一个都会依赖于\
+  \ `knplabs/gaufrette-filesystem-abstraction`，因为该包将包含每个文件系统适配器需要实现的接口。这将使那些适配器包变得有依赖且不负责任（即没有其他包依赖它们）。\n\
+  \n![重构后的 `knplabs/gaufrette-*` 包](img/stable-dependencies-principle----gaufrette-packages-conforming-to-sdp.png)\n\
+  \n重构后的 `knplabs/gaufrette-*` 包\n\n妙处在于，在这样的包组合中，`knplabs/gaufrette-filesystem-abstraction`\
+  \ 将非常稳定，而包含 `FileCopy` 类的 `filesystem-manipulation` 包可以安全地依赖它。`filesystem-manipulation`\
+  \ 包本身的 `I` 值为 `1/2`，而 `knplabs/gaufrette-filesystem-abstraction` 的 `I` 值为 `0`，后者更低。所有包的依赖关系都将遵循稳定性的方向，因此*稳定依赖原则*将不会被违反。\n\
+  \n## 结论\n\n在我们把 `Gaufrette\\Filesystem` 类和 `Gaufrette\\Adapter` 接口从主包中移出，放入一个小巧且非常稳定的包之后，在其他包中使用该类或接口就变得安全多了，因为新创建的\
+  \ `knplabs/gaufrette-filesystem-abstraction` 包非常稳定。\n\n此处值得汲取的教训是：当你有能力将一个包拆分为多个具有不同稳定级别的包时，你应该这样做。你将使他人更容易在自己的项目里使用*你的*代码，而不会引入额外的不稳定性。如果你因项目非自己维护（或项目不接受拉取请求）而无法做到这一点，那么引入适配器设计模式仍然非常简单，它可以帮助你立即解决任何稳定性问题。\n\
+  \n## 稳定抽象原则\n\n我们现在已经到达了与包耦合相关的最后一个设计原则，这实际上意味着我们已经到达了*所有*包设计原则的终点。这个原则，即*稳定抽象原则*，与稳定性相关，就像*稳定依赖原则*一样。虽然前一个原则告诉我们要“沿着稳定性的方向依赖”，但这个原则指出，包应该沿着*抽象性*的方向依赖。\n\
+  \n\n\n\n"
+- '# 稳定性与抽象性
+
+
+  *稳定抽象原则*的名称包含两个重要词汇："稳定"和"抽象"。我们在前一章已讨论过包的稳定性。稳定包不太可能发生剧烈变更。它没有依赖关系，因此不存在外部原因促使其改变。同时其他包依赖于它。为了避免依赖包出现问题，该包应当保持不变。
+
+
+  上一章我们了解到可以计算稳定性，并验证项目的依赖图是否仅包含稳定性递增（或不稳定性递减）的依赖关系。本章我们将学习还需要计算包的抽象度，并且依赖方向应遵循抽象度递增（或具体性递减）的原则。
+
+
+  抽象性的概念在前几章也有涉及。例如在关于*依赖倒置原则*的章节中，我们了解到类应当依赖抽象而非具体实现。我们讨论过类实现抽象的多种方式。最明显的方式是类包含抽象（亦称虚）方法。这些方法必须在子类中定义。该子类属于具体类，因为它完整实现了抽象类试图建模的类型。当某个类仅包含抽象方法时，我们通常称之为接口而非类。实现接口的类最终需要为接口中定义的所有抽象方法提供实现。
+
+
+  *依赖倒置原则*告诉我们应依赖抽象而非具体。原因一如既往——我们需要为变更做好准备。依赖具体事物的类，当该具体事物的实现细节发生变化时，很可能需要随之修改。此外，若某天我们想用另一个具体事物替换当前对象，就必须修改类来理解和适应新对象。而且在这种情况下，需要修改的往往不止这一个类。
+
+
+  ![依赖具体事物](img/stable-abstractions-principle----depending-on-concrete-things.png)
+
+
+  依赖具体事物
+
+
+  相反，如果我们定义抽象内容（如抽象类或更推荐的接口）并依赖它，就能更好地应对变更。大多数变更发生在具体事物（即完整实现的类）中。而抽象内容（如接口）能在更长时间内保持不变。因此依赖抽象内容时，我们很可能不会受到负面影响——它应当非常*稳定*。
+
+
+  ![依赖抽象事物](img/stable-abstractions-principle----depending-on-abstract-things.png)
+
+
+  依赖抽象事物
+
+
+  这正是稳定性和抽象性两个概念的交汇点。如果将稳定性视为事物发生变更的可能性，那么适用于类的规律同样适用于包。正如我们所知，依赖稳定包比依赖不稳定包更好。稳定包变更可能性更小，因此依赖包不会因依赖项的变更而受到负面影响。同理，依赖抽象类或接口也是安全的，因为它们变更可能性更低。
+
+
+  将抽象性概念应用于包时，我们可以遵循同样的逻辑：依赖抽象包比依赖具体包更好。理由相同：抽象包不包含易受变更影响的特定实现细节。从长远来看，它将保持不变。
+
+
+  ## 如何判断包是否抽象
+
+
+  问题在于：能否将包标记为抽象或具体？这是可能的，尽管"抽象性"并非布尔值。抽象性存在不同程度的区分。我们可以将包含*至少一个抽象方法*的类视为抽象类。没有抽象（或虚）方法的类则为具体类。
+
+
+  我们可以用类似方式判断包的抽象性。只包含接口和抽象类、不含常规类的包是抽象包。包含至少一个完整实现的具体类的包则是具体包。
+
+
+  不过这里需要稍作细化。根据这个抽象包与具体包的定义，包含 10 个接口和 1 个具体类的包会被视为具体包，尽管它包含的抽象内容远多于具体内容。因此，我们还应该考虑类与接口的总数。
+
+
+  ### `A` 指标
+
+
+  衡量包抽象性的建议方法是：计算包中抽象类和接口的数量，再除以该包中具体类、抽象类和接口的总数。得到的结果是介于`0`和`1`之间的商值。我们称之为包的`A`指标：
+
+
+  ```
+
+  A = 抽象类数 / (具体类数 + 抽象类数)
+
+  ```
+
+
+  当包的`A`指标等于或接近`0`时，表明它是高度具体的包。它包含（几乎）没有接口，只有具体类。因此充满实现细节，易于变更。
+
+
+  反之当`A`指标等于或接近`1`时，表明它是高度抽象的包。它包含（几乎）没有具体类，仅有抽象类和接口。这些抽象内容很可能随时间保持不变。毕竟，只有具体类（以及由此产生的具体包）才易于变更。
+
+
+  ## 抽象内容应归属稳定包
+
+
+  因此抽象包也应当是稳定的，或者说应当保持稳定。这正是*稳定抽象原则*的要点：
+
+
+  > 最大程度稳定的包应最大程度抽象。不稳定的包应为具体包。包的抽象程度应与稳定性成正比。
+
+
+  我们已经知道包只应依赖更稳定的包。现在又了解到抽象内容往往更稳定，即变更频率和幅度更小。因此具体类可以安全地依赖它们。但如果某个接口属于高度不稳定的包呢？那么依赖该包就不再安全。不稳定包容易发生变化。接口继承了其所在包的不稳定性。
+
+
+  接口和抽象类更适合放在稳定包中。包自身的稳定性将对其包含的抽象内容产生积极影响。同时，抽象内容也有利于所在包的稳定性。应用了*依赖倒置原则*的包会因其包含的抽象内容而开始依赖它，这使其成为更负责任的包，从而迫使其变得更稳定。
+
+
+  反之亦然：具体类更适合放在不稳定包中。类的实现细节无论如何都可能发生变化，这种变化发生在不稳定包中更合理——因为不稳定包对依赖包承担的责任更少。但如果具体类位于高度稳定的包中，反而会使该包更不稳定，因为具体类易于变更。
+
+
+
+
+
+  ### 抽象性随稳定性增加
+
+
+  *稳定抽象原则*增加了一个额外要求。它希望将抽象性和稳定性统一为一条简单规则：一个包的抽象程度应与其稳定程度相当。
+
+
+  假设你已经成功应用了上一章所阐述的*稳定依赖原则*：你已经计算了所有包的`I`值。若将这些值绘制在图表中，`I`值最高的包位于顶部，`I`值最低的包位于底部。当你沿着一个包向下追踪其依赖关系时，所遇到的包的`I`值只会递减。
+
+
+  ![所有依赖关系都指向稳定性的方向](img/stable-abstractions-principle----increasing-i-and-a.png)
+
+
+  所有依赖关系都指向稳定性的方向
+
+
+  为了判断你是否也正确应用了*稳定抽象原则*，你还需要计算`A`的值（通过将抽象类和接口的数量除以类和接口的总数获得）。然后将计算出的`A`值添加到依赖关系图中。
+
+
+  现在你只需验证每一条依赖箭头是否都指向一个`A`值更高的包。换句话说：依赖关系应具有递增的抽象性。
+
+
+  ![所有依赖关系都指向抽象性的方向](img/stable-abstractions-principle----increasing-i-and-a.png)
+
+
+  所有依赖关系都指向抽象性的方向
+
+
+  严格来说，`I`和`A`相加的值应该恰好等于 1。这意味着所有包都*与其稳定程度一样抽象*。但这完全不切实际。现实总会存在一定的偏差。然而，`I + A`不应偏离
+  1 太远。一般来说，高度抽象的包应高度稳定，而具体实现的包则应不稳定。
+
+
+  ### 主序列
+
+
+  可能存在稳定的包包含具体类，而不稳定的包包含抽象类或接口的情况。这些包或许容易发现，但稳定性和抽象性存在许多层级。为了找出哪些包的`I`和`A`值失衡，我们可以将包绘制在一个称为“主序列图”的图表中。
+
+
+  我们首先画一条从 0 到 1 的纵轴。它代表一个包的抽象程度（用`A`表示）。然后画一条从 0 到 1 的横轴。这代表一个包的不稳定程度（用`I`表示）。最后，我们从左上角到右下角画一条对角线。这条线称为“主序列”。
+
+
+  ![主序列图模板](img/stable-abstractions-principle----main-sequence.png)
+
+
+  主序列图模板
+
+
+  现在，根据每个包的`I`和`A`值，将其绘制在图表中的对应位置。
+
+
+  ![上一张依赖关系图中各包对应的主序列图](img/stable-abstractions-principle----main-sequence-with-good-packages.png)
+
+
+  上一张依赖关系图中各包对应的主序列图
+
+
+  如果所有包都靠近或位于对角线上（即主序列），你就知道你已经正确应用了*稳定依赖原则*和*稳定抽象原则*。根据这条规则，前面展示的主序列图看起来相当不错。
+
+
+  如果你发现任何包距离主序列较远，你应该对其仔细审视。同时考虑它周围的包，并尝试对其依赖关系或被依赖关系做出一些调整，以达到合适的稳定程度。有时可能还需要通过重新定位一些抽象类或接口来改变包的抽象性。
+
+
+  一旦你解决了稳定性和抽象性方面的最大问题，不应忘记定期返回检查，看看是否有包开始偏离主序列。随着时间的推移，现有包的性质可能会因添加新功能而发生变化，这最终可能导致失衡。
+
+
+  ### 包的类型
+
+
+  #### 具体的、不稳定的包
+
+
+  当你沿着主序列从左上角行进到右下角时，你首先会遇到高度具体、高度不稳定的包。这些都应该是应用层级的包。它们充满了具体实现细节，特定于你正在开发的实际项目。它们允许是具体的，因为没有其他包依赖它们。因此，它们是不稳定的包，会随着业务变化而频繁变更。
+
+
+  沿着主序列再走几步，你会发现在中间位置的包具有一定的抽象性和稳定性。它们受外部变化的影响要小得多，但在一定程度上，它们自身允许发生改变，而不会使整个项目陷入危险。
+
+
+  #### 抽象的、稳定的包
+
+
+  当主序列之旅结束时，你将进入抽象、稳定的包领域：它们是应用程序的基础模块。这些包包含大量接口和抽象类，这就是为什么许多类（以及包）依赖它们。这些类正确应用了*依赖倒置原则*，以使其不易受变更影响。因此，这些抽象的包也应该是稳定的。事实也是如此，因为它们职责清晰，且自身没有依赖关系。
+
+
+  | ![提示](img/leanpub_key.png) |
+
+
+  ##### 接口包
+
+
+  当你想要创建高度抽象且高度稳定的包时，最终可能会简单地将现有包中的接口提取出来，全部放入一个巨大的*接口包*中。这对你的项目来说并非最佳选择。将所有接口放在一个包里，你将违反*共同复用原则*：某些客户端可能只需要该包中的一两个接口，但它们却不得不依赖于整个包。此外，并非所有接口都旨在被包外部的代码依赖。你可能有许多接口仅供同一包内部私下使用（取决于你的编程语言，你或许能将接口标记为私有）。最后一点需要注意：在将接口移入单独的项目之前，请确保你已经对所有接口正确应用了*接口隔离原则*。这样，客户端就不会被迫依赖包含它们不想用或不应使用的方法的接口。如果你妥善应用了这些规则，那么尽管去创建许多小型接口包，每个包专门支持一项特定功能。
+
+
+
+
+  #### 古怪的包
+
+
+  远离主序列的角落中潜伏着什么？那里又能找到哪些行为异常的包呢？
+
+
+  ![右上角的包](img/stable-abstractions-principle----main-sequence-with-useless-package.png)
+
+
+  右上角的包
+
+
+  在右上角，我们会找到那些既高度抽象又高度不稳定的包。这些包的特征可以概括为：
+
+
+  - 不负责任（没有其他包依赖它们）
+
+  - 依赖性强（它们依赖大量其他包）
+
+  - 抽象性强（它们只包含抽象类或接口）
+
+
+  这是一种非常奇怪的包。你的项目中几乎不可能找到这样的包，因为它很可能包含 *死代码*：项目中的任何部分都不会用到它，而且代码是抽象的，意味着它无法独立使用——必须有人为它提供实现。换句话说：这类包毫无用处，你应该设法摆脱它们。
+
+
+  ![左下角的包](img/stable-abstractions-principle----main-sequence-with-stable-concrete-package.png)
+
+
+  左下角的包
+
+
+  在图的另一侧，即左下角，你会发现那些高度具体却又高度稳定的包。这类包的特点是：
+
+
+  - 负责（许多包依赖它们）
+
+  - 独立（它们没有依赖关系）
+
+  - 具体（它们只包含具体类）
+
+
+  这种包会在整个项目中大量使用。因为它不需要任何其他包来完成工作，所以很可能是一种底层库。然而，它对自己的功能并未提供任何抽象。这意味着其他包中的类很难自然地遵循*依赖反转原则*：它们不得不依赖这个包中的具体类，而不是接口。
+
+
+  让这种包重回正轨的解决方案是对*依赖方*应用*依赖反转原则*。它们不应该再依赖此包中的具体类，而应依赖它们自己的接口，或者依赖定义在更稳定、更抽象的包中的接口。
+
+
+  ## 结论
+
+
+  本章我们讨论了稳定性与抽象性之间的密切关系。我们了解到，一个包越稳定，它包含的内容就应该越抽象。反之，一个包越不稳定，它包含的内容就应该越具体。
+
+
+  我们借助主序列图来理解不同类型的包，以及它们在具体/不稳定到抽象/稳定这个滑动标尺上的位置。利用此图，我们能够识别出具有异常特征的包。
+
+
+  至此，我们已经讨论完包设计的实际设计原则，可以站在更高处审视全局，并总结出一些通用结论、遗留问题以及建议。
+
+
+  ## 结论
+
+
+  现在我们讨论完了这么多设计原则，你可能会觉得是时候更实用一些了。你只想最终开始创建精彩的包，并与你的同事，甚至与国际开源软件社区分享。我绝对认为你应该这样做。但在你开始之前，我想给你一些最后的建议。
+
+
+  ### 创建包是困难的
+
+
+  #### 小规模复用
+
+
+  罗伯特·格拉斯在他的著作《软件工程的真相与谬误》中提到了关于可复用软件组件（或“包”）的一些有趣“事实”。首先：
+
+
+  > 小规模复用（子例程库）……是一个已得到很好解决的问题。
+
+
+  有各种各样的小型共享函数非常有用，能帮助你快速解决反复出现的问题，比如对数组排序、从文件读取字节等。这些函数通常随着编程语言的运行时环境被作为“标准库”分发。
+
+
+  组合这些基本函数，你可以产生一些新的底层函数。只要这些函数足够小且不具特殊性，在其他项目中复用它们应该没有问题。你只需确保正确发布了代码（正如我们在*发布/复用等价原则*中讨论的）。
+
+
+  #### 大规模复用
+
+
+  当我们不断组合和重构这些底层函数时，最终会生成复杂且高级的软件组件。如果你想在其他项目中*复用*整个软件组件，那就完全是另一回事了。正如罗伯特·格拉斯所说：
+
+
+  > 大规模复用（组件）在很大程度上仍然是一个未解决的问题……。
+
+
+  准备这些更大的组件供复用，要比编写小的可复用函数困难得多。主要原因是组件通常服务于特定应用目标。项目中的大多数组件都是该项目的实际需求的结果。
+
+
+  尽管世界上仍然有很多项目共享部分或大部分需求（可能是因为它们属于同一个业务领域），但没有两个应用是完全相同的。这意味着组件总有一些方面在另一个项目中无法使用，或者会与其他项目的某些需求相抵触等。
+
+
+  当你在开发一个希望使其可复用的组件时，要预想到其他开发者可能使用它的所有方式是非常困难的，甚至是不可能的。通常只有当别人向你指出时，你才会意识到还有改进空间。
+
+
+  #### 拥抱软件多样性
+
+
+  罗伯特·格拉斯将大规模复用如此困难的原因归结为所谓的*软件多样性*：
+
+
+  > 如果正如许多人猜测的那样，应用程序和领域的多样性意味着没有两个问题是高度相似的，那么只有那些通用的内务管理函数和任务才可能被泛化。
+
+
+  创建可复用组件（或“包”）可能仅在以下情况下才可行：
+
+
+  1.  两个项目的领域相同，或者
+
+  2.  组件提供通用功能。
+
+
+  在第一种情况下，组件以可复用的方式对共享领域的某部分进行建模，将一些细节留给客户端。例如，在一个在线支付组件可能可以在多个电子商务应用中复用。或者，如果你像 NASA
+  那样编写飞行控制软件，你很可能会在下一个项目中复用到某些组件。正如罗伯特·格拉斯所言，NASA 报告的代码复用率约为 70%，这主要归功于他们几乎所有的项目都共享一个问题领域。
+
+
+  在第二种情况下，组件提供一些通用的有用特性，比如记录日志、通过 HTTP 与服务器通信、处理网络请求、将 Markdown 转换为 HTML 等。这些功能在绝大多数应用中都是有用的。只要它们提供大量配置选项，并正确应用
+  SOLID 和包设计原则，这些组件或包就很有机会被轻松复用。
+
+
+
+
+  #### 组件复用是可行的，但需要更多工作
+
+
+  这就给我们留下了两种情况，在这两种情况下，将你正在开发的组件转变为可复用组件是可能的，并且是有用的。当你的目标客户处于同一业务领域时，你可以这样做；如果你的组件提供了一些非常实用、相对底层、通用的工具时，你也可以这样做。然而，即使初始条件很好，要让你的组件真正实现广泛复用，可能仍然是一项相当艰巨的工作。
+
+
+  当你打算让你的代码可复用时，你应该时刻关注可扩展性、可读性、自动化测试、代码质量等方面。如果你希望可复用代码能在众多项目中获得成功，你需要注意这些项目之间的任何环境差异（例如编程语言的不同版本、不同的操作系统等）。你还需要为这个包（package）提供一定程度的维护，比如提供支持或修复
+  bug。你需要提供某种产品体验，例如编写一些文档并提供使用示例。所有这些投入引出了由 Robert Glass 提出的如下经验法则：
+
+
+  > 构建可复用组件的难度是构建一次性使用组件的三倍 […] 。
+
+
+  即便如此，你仍然会处于*只有你*在一个项目中使用过该组件的情况。你还不知道它在其他项目中表现如何，是否能够满足其他开发者的期望。因此，引入了第二条经验法则：
+
+
+  > […] 一个可复用组件应该在三个不同的应用程序中试用过，之后它才具备足够的通用性，可以被纳入复用库。
+
+
+  ### 创建包（package）是可行的
+
+
+  #### 降低第一条“三倍法则”的影响
+
+
+  我同意第一条经验法则。根据我的经验，创建可复用软件确实比创建不可复用软件花费更多的时间。我不确定具体多多少，但三倍听起来差不多。然而，你完全可以通过考虑以下因素来影响这个时间（和精力）：
+
+
+  1.  你的包实现的功能数量
+
+  2.  你的包所覆盖的领域范围
+
+  3.  你的包的可扩展性程度
+
+
+  如果你的包功能太多，因为你试图满足尽可能多的用户群体，你很可能会花费越来越多的时间来维护这个包。所有这些功能会开始相互干扰。修复一个功能中的 bug 可能会破坏另一个功能。此外，每个功能都有自己的依赖关系，这使得包变得非常不稳定（另请参见*稳定依赖原则*）。
+
+
+  如果你的包试图覆盖问题域中的很大一部分，你很可能会花费大量时间试图实现所有*可能*属于该领域的、能想到的细节。一个业务领域通常有太多方面，对于同一领域的不同项目来说，这些方面可能略有不同甚至大相径庭，以至于你的包不可能覆盖所有方面。你的包的用户总能指出一些被你忽略的更多细节。
+
+
+  这两个影响创建包所需时间和精力的因素都与*包的范围*有关。基于以上讨论，我们的结论应该是：我们*总是需要限制范围*。
+
+
+  为了影响我们需要投入的时间，我们还需要做另一件事：我们需要确保我们的包具有高度的可扩展性。如果包的用户无法在不修改或覆盖实际代码的情况下改变其类的行为，他们就会向你抱怨。与其要求你添加功能“foo”，你应该让他们自己能够添加该功能。这应该能为你节省大量时间，并真正让你的包对用户有吸引力（如果你想让代码可扩展，请再次查看
+  SOLID 原则）。
+
+
+  #### 降低第二条“三倍法则”的影响
+
+
+  第二条经验法则说我们应该在至少三个不同的应用程序中尝试我们的可复用组件。根据我的经验，这完全没有必要。我知道许多人在应用这条法则时取得了成功。但对我来说，这听起来像是一种容易导致拖延的方式。也许你写了一些非常漂亮的代码，但不知道它是否能在其他应用中工作，所以你就把它藏着掖着。
+
+
+  实际上，除了你当前正在开发的那个应用之外，你并不需要在其他应用中广泛测试你的包。你只需思考你的代码以及它如何被用于其他项目，这已经能为你提供一些很好的想法，使代码更具通用性和可扩展性。尽管如此，总会有一些你没想到的用例。而且，即使你在六个不同的应用中尝试了你的组件，也*不会*想到这些用例。所以我认为你应该跳过第二条经验法则，直接发布你的包。它的用户迟早（或者永远不会）会给你一些改进包的机会反馈。
+
+
+  ### 创建包（package）很容易？
+
+
+  在前面的章节中，我们的想法从“创建包很难”转变为“创建包是可行的”。我们能否更进一步，得出结论说创建包是*容易的*？一方面，是的，我认为它可以非常容易。事实上，你现在就可能已经把代码写得像是要被复用的，因为这通常能让你的代码变得更好（这与人们所说的“不切实际”或类似的话相反）。只需几个小步骤，就能把这样编写良好的代码变成一个可复用的包。
+
+
+  另一方面，创建可复用的包也可能非常困难。特别是当你的代码是针对单一用例编写，并且没有提供易于扩展或泛化的方法时。在这种情况下，我认为你无论如何都很难维护好那段代码，更不用说把它变成一个可复用的包了。
+
+
+  总的来说，我编写代码的建议是：把它当作将要被复用来写。你应用程序的每个部分都应该范围有限且可扩展。无论你是否打算让一段代码可复用，这都不重要。把它写好，你总会从中受益。
+
+
+  '
+- '# 附录
+
+
+
+
+  '
+- "# 附录 I：完整的 `Page` 类\n\n```php\n<?php\nclass Page\n{\n  public $uri = null;\n  public\
+  \ $assigns = array();\n  public $page = array();\n  public $parent_node = 0;\n \
+  \ public $site_title = '';\n  public $breadcrumbs = array();\n  public $auto_include_dir\
+  \ = '';\n  /* @public $smart Smarty */\n  public $smarty = null;\n  public $default_template\
+  \ = '';\n  public $template = '';\n  public $cms_login = null;\n  public $user_login\
+  \ = null;\n  public $available = true;\n  public $is_user = false;\n  public $is_admin\
+  \ = false;\n  public $menu_items = array();\n  public $caching = 1;\n  public $cache_id\
+  \ = null;\n\nprotected $_extra_request_parameters = array();\n\n/**\n   * @param\
+  \ array $parameters\n   */\n  public function setExtraRequestParameters(array $parameters)\n\
+  \  {\n    $this->_extra_request_parameters = array_values($parameters);\n  }\n\n\
+  /**\n   * @return array\n   */\n  public function getExtraRequestParameters()\n\
+  \  {\n    return $this->_extra_request_parameters;\n  }\n\npublic function __construct($uri)\n\
+  \  {\n    $this->connect_db();\n    header('Content-Type: '.HEADER_CONTENT_TYPE);\n\
+  \    $this->smarty = new Smarty;\n\nif (isset($_GET['clear_cache']))\n    {\n  \
+  \    $this->smarty->clear_cache();\n    }\n\nif (DEBUGGING)\n    {\n      $this->smarty->caching\
+  \ = false;\n      if (trusted_ip())\n      {\n        $this->smarty->debugging =\
+  \ true;\n      }\n    }\n\nif (trusted_ip())\n    {\n      ini_set('display_errors',\
+  \ '1');\n      error_reporting(\n        E_ERROR | E_PARSE | E_WARNING\n       \
+  \ | E_USER_ERROR | E_USER_NOTICE | E_USER_WARNING);\n    }\n    else\n    {\n  \
+  \    $this->smarty->debugging = false;\n      ini_set('display_errors', '0');\n\
+  \      error_reporting(0);\n    }\n\n$this->smarty->template_dir = ROOT.'/site/templates';\n\
+  \    $this->smarty->compile_dir = ROOT.'/site/templates_c';\n    $this->smarty->use_sub_dirs\
+  \ = true;\n    $this->default_template = DEFAULT_TEMPLATE;\n\nif (!table_exists('content'))\n\
+  \    {\n      require(ROOT.'/includes/install.php');\n      install();\n    }\n\n\
+  $this->add_title_part(SITE_TITLE);\n\n$this->cms_login = new LoginClass('admins',\
+  \ 'cms_login');\n    $this->user_login = new LoginClass('users', 'user_login');\n\
+  \nif ($this->cms_login->isLoggedIn())\n    {\n      $this->is_admin = true;\n  \
+  \  }\n\nif ($this->user_login->isLoggedIn())\n    {\n      $this->is_user = true;\n\
+  \    }\n\n$parsed_url = parse_url($uri);\n    $relative = ROOT;\n    $url = $parsed_url['path'];\n\
+  \    $this->assign('header_content_type', HEADER_CONTENT_TYPE);\n    $this->determine_page($url);\n\
+  \    if ($this->smarty->is_cached('', 'page_'.$this->page['id']))\n    {\n     \
+  \ $this->smarty->display(\n        $this->default_template,\n        'page_'.$this->page['id']);\n\
+  \      exit;\n    }\n\n$this->smarty->register_function(\n      'translate',\n \
+  \     'smarty_function_translate'\n    );\n    $this->smarty->register_modifier(\n\
+  \      'translate',\n      'smarty_modifier_translate'\n    );\n    $this->smarty->register_function(\n\
+  \      'url_for',\n      'smarty_function_url_for'\n    );\n\n$this->open_page();\n\
+  \  }\n\nfunction get_page_info($id)\n  {\n    $result = mysql_query(\n      \"SELECT\
+  \ c.id, c.uri, t.title, t.menu_name, \" .\n      \"c.node, c.skip_to_first_subpage\
+  \ FROM content c \".\n      \"WHERE c.id='$id';\"\n    );\n    if ($result && mysql_num_rows($result))\n\
+  \    {\n      return mysql_fetch_assoc($result);\n    }\n    return false;\n  }\n\
+  \nfunction determine_page($url)\n  {\n    $url_parts = explode('/', trim($url, '/'));\n\
+  \n$page_ids = array();\n    $uri_prefix = '';\n    $parent_id = 0;\n\nforeach($url_parts\
+  \ as $key => $part)\n    {\n      if ($key == 0 || empty($part))\n      {\n    \
+  \    unset($url_parts[$key]);\n\ncontinue;\n      }\n\n$result = mysql_query(\"\
+  SELECT id, skip_to_first_subpage \".\n        \"FROM content c WHERE t.uri='\".addslashes($part).\"\
+  ' \".\n        \"AND c.parent_id='$parent_id';\");\n      if (!$result)\n      {\n\
+  \        throw new RuntimeException('MySQL error');\n      }\n\nif (mysql_num_rows($result))\n\
+  \      {\n        $page_id = mysql_fetch_assoc($result);\n        $parent_id = $page_id['id'];\n\
+  \        $page_ids[] = $page_id;\n        unset($url_parts[$key]);\n      }\n  \
+  \    else\n      {\n        break;\n      }\n    }\n\n// 剩余的 URL 部分作为额外的请求参数\n \
+  \   $this->setExtraRequestParameters($url_parts);\n\nwhile(empty($page_ids)\n  \
+  \      || $page_ids[count($page_ids)-1]['skip_to_first_subpage'])\n    {\n     \
+  \ $page_id = $this->find_first_subpage(\n          $page_ids[count($page_ids)-1]['id']);\n\
+  \      $result = mysql_query(\"SELECT id, skip_to_first_subpage \".\n      \"FROM\
+  \ content WHERE id='$page_id';\");\n      if ($result && mysql_num_rows($result))\n\
+  \        $page_ids[] = mysql_fetch_assoc($result);\n      else\n        break;\n\
+  \    }\n\n$page = array();\n    foreach($page_ids as $id)\n    {\n      $page =\
+  \ $this->get_page_info($id['id']);\n      if ($page)\n      {\n        $uri_prefix\
+  \ .= '/'.$page['uri'];\n        $this->breadcrumbs[] = array('id' => $page['id'],\n\
+  \        'uri' => $page['uri'], 'href' => $uri_prefix,\n        'menu_name' => $page['menu_name'],\n\
+  \        'title' => $page['title']);\n        if ($page['node']) $this->parent_node\
+  \ = $page['id'];\n\n$this->add_title_part($page['title']);\n      }\n      else\n\
+  \        break;\n    }\n    $this->page_url = $uri_prefix;\n    $this->page = $page;\n\
+  \    $this->assign('breadcrumbs', $this->breadcrumbs);\n    return true;\n  }\n\n\
+  function redirect($page_id)\n  {\n    if ($this->page['id'] != $page_id && $page_id\
+  \ > 0)\n    {\n      session_write_close();\n      header('HTTP/1.1 301 Moved Permanently');\n\
+  \      header('Location: '.$this->get_url($page_id));\n      exit;\n    }\n  }\n\
+  \nfunction open_page()\n  {\n    $result = mysql_query(\"SELECT * FROM content c\
+  \ \".\n      \"WHERE id='{$this->page['id']}';\");\n    if ($result && mysql_num_rows($result))\n\
+  \    {\n      $this->page = mysql_fetch_assoc($result);\n      $this->page['contents']\
+  \ = plain_text($this->page['contents']);\n\nif ($this->is_admin)\n      {\n    \
+  \    if (!$this->page['available_for_admins'])\n        {\n          $this->page['contents']\
+  \ =\n              TPL_NOT_AVAILABLE_FOR_ADMINS;\n          $this->available = false;\n\
+  \        }\n        else if ($this->cms_login->user['id'] != 1\n            && !$this->page['available_for_guests']\n\
+  \            && !$this->page['available_for_users']\n            && !$this->has_permission(\n\
+  \                $this->cms_login->user['id'],\n                $this->page['id'])\n\
+  \                )\n        {\n          $this->page['contents'] =\n           \
+  \   TPL_NOT_AVAILABLE_FOR_SPECIFIC_ADMIN;\n          $this->available = false;\n\
+  \        }\n      }\n      else if ($this->is_user)\n      {\n        if (!$this->page['available_for_users'])\n\
+  \        {\n          $this->page['contents'] =\n              TPL_NOT_AVAILABLE_FOR_USERS;\n\
+  \          $this->available = false;\n        }\n      }\n      else\n      {\n\
+  \        if (!$this->page['available_for_guests'] && !$this->is_user)\n        {\n\
+  \          $this->page['contents'] =\n              TPL_NOT_AVAILABLE_FOR_GUESTS;\n\
+  \          $this->available = false;\n        }\n      }\n\nif (!$this->page['show_contents'])\n\
+  \      {\n        $this->page['contents'] = TPL_INVISIBLE;\n        $this->available\
+  \ = false;\n      }\n    }\n    else\n    {\n      $this->page['contents'] = TPL_NOT_FOUND;\n\
+  \    }\n  }\n\nfunction has_permission($admin_id, $page_id)\n  {\n    $result =\
+  \ mysql_query(\"SELECT id FROM permissions WHERE \".\n    \"admin_id='$admin_id'\
+  \ AND page_id='$page_id';\");\n    if ($result && mysql_num_rows($result))\n   \
+  \   return true;\n\nreturn false;\n  }\n\nfunction find_first_subpage($parent_id\
+  \ = 0)\n  {\n    $result = mysql_query(\"SELECT id FROM content WHERE \".\n    \"\
+  parent_id='$parent_id' ORDER BY priority ASC, id ASC;\");\n    if ($result && mysql_num_rows($result))\n\
+  \        return mysql_result($result, 0, 0);\n  }\n```\n\n\n```php\nfunction show_page()\n\
+  {\n    if ($this->available)\n    {\n        $this->cache_id = 'page_'.$this->page['id'];\n\
+  \        if ($this->page['include_file'] != ''\n            && file_exists(ROOT.'/site/'.$this->page['include_file']))\n\
+  \        {\n            include_once(ROOT.'/site/'.$this->page['include_file']);\n\
+  \        }\n    }\n    $this->menu = $this->load_menu();\n    $this->assign('menu',\
+  \ $this->menu);\n    $this->assign('page_id', $this->page['id']);\n    $this->assign('site_title',\
+  \ $this->get_site_title());\n    $this->assign('contents', $this->page['contents']);\n\
+  \    $this->assign('description', $this->page['description']);\n    $this->assign('keywords',\
+  \ $this->page['keywords']);\n    $this->assign('page_title', $this->page['title']);\n\
+  \    $this->assign('page_url', $this->page_url);\n    $this->assign('subnavigation',\
+  \ $this->subnavigation());\n    $this->assign('main_navigation', $this->main_navigation());\n\
+  \    $this->assign('is_admin', $this->is_admin);\n    $this->assign('is_user', $this->is_user);\n\
+  \    $this->assign('parent_node', $this->parent_node);\n    $this->assign('meta_title',\
+  \ $this->get_page_title(' - ', true));\n    $this->assign('timers', sfTimerManager::getTimers());\n\
+  \    $this->smarty->caching = $this->caching;\n    $this->smarty->display(\n   \
+  \     ($this->template != '' ?\n            $this->template\n            : $this->default_template),\n\
+  \            $this->cache_id);\n}\n\nfunction add_title_part($title_part)\n{\n \
+  \   $this->title_parts[] = $title_part;\n}\n\nfunction get_title_parts()\n{\n  \
+  \  return $this->title_parts;\n}\n\nfunction get_page_title($separator = ' - ',\
+  \ $reverse = false)\n{\n    $title_parts = $this->get_title_parts();\n    if ($reverse)\n\
+  \    {\n        $title_parts = array_reverse($title_parts);\n    }\n    return implode($separator,\
+  \ $title_parts);\n}\n\nfunction menuitems($parent_id = 0, $uri_prefix = '')\n{\n\
+  \    $timer = sfTimerManager::getTimer('navigation');\n    $timer->startTimer();\n\
+  \    $menu_items = array();\n    $result = mysql_query(\"SELECT c.id, t.uri, t.menu_name\
+  \ \".\n    \"FROM content c \"\n    \"LEFT JOIN content_translations t ON c.id =\
+  \ t.content_id \".\n    \"WHERE \".\n    \"c.parent_id='$parent_id' AND c.show_in_menu='1'\
+  \ AND (\".\n    ($this->is_admin ? \"c.available_for_admins='1' OR \":'') .\n  \
+  \  ($this->is_user ?\n        \"c.available_for_users='1'\"\n        : \"c.available_for_guests='1'\"\
+  ).\n        \") ORDER BY c.priority ASC, c.id ASC;\")\n            or $this->trigger_error(mysql_error());\n\
+  \    if ($result && mysql_num_rows($result))\n    {\n        while ($item = mysql_fetch_assoc($result))\n\
+  \        {\n            $item['href'] = $uri_prefix.$item['uri'];\n            $menu_items[$item['id']]\
+  \ = $item;\n        }\n    }\n    $timer->addTime();\n    return $menu_items;\n\
+  }\n\nfunction load_menu()\n{\n    $menu = array();\n    $menu[0] = $this->menuitems(0,\
+  \ '/');\n    foreach($this->breadcrumbs as $item)\n    {\n        $menu[$item['id']]\
+  \ = $this->menuitems(\n            $item['id'],\n            $item['href'].'/'\n\
+  \        );\n    }\n    return $menu;\n}\n\nfunction subnavigation()\n{\n    if\
+  \ ($this->page['id'] != $this->parent_node\n        && !empty($this->menu[$this->page['id']]))\n\
+  \        return $this->menu[$this->page['id']];\n    else if ($this->page['parent_id']\
+  \ != $this->parent_node\n        && $this->page['parent_id'] != 0)\n        return\
+  \ $this->menu[$this->page['parent_id']];\n}\n\nfunction main_navigation()\n{\n \
+  \   return $this->menu[$this->parent_node];\n}\n\nfunction get_uri_prefix($page_id)\n\
+  {\n    $uri_prefix = '/';\n    if ($page_id > 0)\n    {\n        foreach ($this->breadcrumbs\
+  \ as $item)\n        {\n            $uri_prefix .= $item['uri'].'/';\n         \
+  \   if ($item['id'] == $page_id) break;\n        }\n    }\n    return $uri_prefix;\n\
+  }\n\npublic function get_url($page_id)\n{\n    $timer = sfTimerManager::getTimer('get_url');\n\
+  \    $timer->startTimer();\n    $url = '';\n    while ($page_id > 0)\n    {\n  \
+  \      $result = mysql_query(\"SELECT c.id, c.parent_id, t.uri \".\n        \"FROM\
+  \ content c WHERE c.id='$page_id';\");\n        if ($result && mysql_num_rows($result))\n\
+  \        {\n            $page = mysql_fetch_assoc($result);\n            $url =\
+  \ '/'.$page['uri'].$url;\n            $page_id = $page['parent_id'];\n        }\n\
+  \        else {\n            break;\n        }\n    }\n    $timer->addTime();\n\
+  \    return $url;\n}\n\nfunction get_site_title()\n{\n    $site_title = SITE_TITLE;\n\
+  \    foreach($this->breadcrumbs as $crumb)\n    {\n        if ($crumb['id'] == $this->page['id'])\n\
+  \            $crumb['title'] = $this->page['title'];\n        if ($crumb['title']\
+  \ != '')\n            $site_title .= ' - '.$crumb['title'];\n    }\n    return $site_title;\n\
+  }\n\npublic function connect_db()\n{\n    $this->db_connection = @mysql_connect(\n\
+  \        MYSQL_HOST,\n        MYSQL_USER,\n        MYSQL_PASSWORD);\n    if ($this->db_connection)\n\
+  \    {\n        $this->db = @mysql_select_db(MYSQL_DB);\n        if (!$this->db)\n\
+  \        {\n            ?><p class=\"warning\">无数据库。</p><?\n            exit;\n\
+  \        }\n    }\n    else\n    {\n        ?><p class=\"warning\">无法连接。</p><?\n\
+  \        exit;\n    }\n}\n\nfunction assign($name, $value)\n{\n    $this->smarty->assign($name,\
+  \ $value);\n}\n\nfunction trigger_error($message, $error_type = E_USER_WARNING)\n\
+  {\n    $this->smarty->trigger_error($message, $error_type);\n}\n```"

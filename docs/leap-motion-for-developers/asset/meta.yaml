@@ -1,0 +1,206 @@
+name: Leap Motion for Developers
+name_cn: 开发者版 Leap Motion
+slug: leap-motion-for-developers
+toc:
+- - '#'
+  - 面向开发者的 Leap Motion
+- - '##'
+  - 致谢
+- - '##'
+  - 目录
+- - '#'
+  - 第1章 Leap Motion 简介
+- - '##'
+  - 1.1 Leap Motion 基础
+- - '###'
+  - 1.1.1 轴功能
+- - '###'
+  - 1.1.2 Leap Motion 的动作追踪能力
+- - '###'
+  - 1.1.3 帧
+- - '###'
+  - 1.1.4 手部模型
+- - '###'
+  - 1.1.5 手指与工具模型
+- - '##'
+  - 1.2 手势
+- - '###'
+  - 1.2.1 圆形手势
+- - '###'
+  - 1.2.2 滑动手势
+- - '###'
+  - 1.2.3 按键手势
+- - '###'
+  - 1.2.4 屏幕点按手势
+- - '##'
+  - 1.3 Leap Motion 类型
+- - '##'
+  - 1.4 总结
+- - '#'
+  - 第2章 设置 Leap Motion
+- - '##'
+  - 2.1 下载 Leap Motion SDK
+- - '##'
+  - 2.2 安装 Leap Motion SDK
+- - '##'
+  - 2.3 Leap Motion 控制面板
+- - '###'
+  - 2.3.1 软件日志
+- - '###'
+  - 2.3.2 诊断可视化工具
+- - '###'
+  - 2.3.3 校准工具
+- - '##'
+  - 2.4 Leap Motion 应用程序主页
+- - '##'
+  - 2.5 本章小结
+- - '#'
+  - 第3章 为 Python 设置 Leap Motion
+- - '##'
+  - 3.1 Leap Motion 与 Python
+- - '##'
+  - 3.2 安装 Python 2.7
+- - '##'
+  - 3.3 Python 未找到的问题
+- - '##'
+  - 3.4 为 Leap Motion 配置 Python
+- - '##'
+  - 3.5 配置 Sublime Text 编辑器
+- - '##'
+  - 3.6 开始编程
+- - '###'
+  - 3.6.1 编写一个基本的 Leap Motion 程序
+- - '####'
+  - 3.6.1.1 Enable gestures
+- - '####'
+  - '3.6.1.2 Note: not dispatched when running in a debugger.'
+- - '####'
+  - 3.6.1.3 Create a sample listener and controller
+- - '####'
+  - 3.6.1.4 Have the sample listener receive events from the controller
+- - '####'
+  - 3.6.1.5 Keep this process running until Enter is pressed
+- - '####'
+  - 3.6.1.6 Remove the sample listener when done
+- - '###'
+  - 3.6.2 从 Leap Motion 设备获取数据
+- - '####'
+  - 3.6.2.1 Enable gestures
+- - '####'
+  - '3.6.2.2 Note: not dispatched when running in a debugger.'
+- - '####'
+  - 3.6.2.3 Create a sample listener and controller
+- - '####'
+  - 3.6.2.4 Have the sample listener receive events from the controller
+- - '####'
+  - 3.6.2.5 Keep this process running until Enter is pressed
+- - '####'
+  - 3.6.2.6 Remove the sample listener when done
+- - '##'
+  - 3.7 本章小结
+- - '#'
+  - 第4章 结合 Java 使用 Leap Motion
+- - '##'
+  - 4.1 Java 简介
+- - '##'
+  - 4.2 开始使用 Eclipse IDE 和 Leap Motion
+- - '###'
+  - 4.2.1 安装 Eclipse
+- - '##'
+  - 4.3 设置 Eclipse
+- - '##'
+  - 4.4 开始在 Eclipse 中编码
+- - '##'
+  - 4.5 摘要
+- - '#'
+  - 第5章 开始使用 Unity 与 Leap Motion
+- - '##'
+  - 5.1 Unity 游戏引擎
+- - '##'
+  - 5.2 下载 Unity
+- - '##'
+  - 5.3 开始使用 Unity
+- - '##'
+  - 5.4 Google Cardboard 与 Leap Motion 集成
+- - '##'
+  - 5.5 本章小结
+- - '#'
+  - 第6章 结合 Processing 使用 Leap Motion
+- - '##'
+  - 6.1 Processing 简介
+- - '###'
+  - 6.1.1 环境搭建
+- - '####'
+  - 6.1.1.1 在 Windows 中设置环境
+- - '####'
+  - 6.1.1.2 配置
+- - '###'
+  - 6.1.2 第一个 Processing 应用
+- - '###'
+  - 6.1.3 库
+- - '##'
+  - 6.2 Leap Motion 与 Processing 集成
+- - '##'
+  - 6.3 导出应用程序
+- - '##'
+  - 6.4 本章小结
+- - '#'
+  - 第7章 虚幻引擎 4 中的 Leap Motion
+- - '##'
+  - 7.1 虚幻引擎 4.13
+- - '##'
+  - 7.2 创建项目
+- - '###'
+  - 7.2.1 开始新项目
+- - '###'
+  - 7.2.2 默认 Pawn 类
+- - '##'
+  - 7.3 小结
+- - '#'
+  - 第8章 关于虚幻引擎 4 和 Leap Motion 的更多内容
+- - '##'
+  - 8.1 扩展项目
+- - '##'
+  - 8.2 小结
+- - '#'
+  - 第9章 使用 JavaScript 设置 Leap Motion
+- - '##'
+  - 9.1 JavaScript 与 Leap Motion 传感器
+- - '###'
+  - 9.1.1 CSS 可视化工具
+- - '##'
+  - 9.2 使用 ThreeJS
+- - '##'
+  - 9.3 Windows 10 UWP 和 Leap Motion 控制器
+- - '##'
+  - 9.4 总结
+- - '#'
+  - 索引
+- - '##'
+  - A, B, C
+- - '##'
+  - D
+- - '##'
+  - E
+- - '##'
+  - F
+- - '##'
+  - G
+- - '##'
+  - H, I
+- - '##'
+  - J
+- - '##'
+  - K
+- - '##'
+  - L
+- - '##'
+  - M, N
+- - '##'
+  - O
+- - '##'
+  - P, Q, R
+- - '##'
+  - S, T
+- - '##'
+  - U, V, W, X, Y, Z
