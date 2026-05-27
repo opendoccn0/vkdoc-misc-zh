@@ -1,0 +1,7 @@
+# 产品开发领导者指南
+
+> 原文：`Becoming a Leader in Product Development`
+> 
+> 译者：[飞龙](https://github.com/wizardforcel)
+> 
+> 协议：`CC BY-NC-SA 4.0`
