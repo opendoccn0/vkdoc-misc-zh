@@ -1,0 +1,805 @@
+# 索引
+
+## A
+- `actix-file::Files` 服务
+- `Actix-web`
+- `actix_web::error` 模块
+- `Actix-web` 框架（版本 4）
+- `alert()` 函数
+- `Amazon CloudFront`
+- `Amazon Elastic Compute Cloud`（`Amazon EC2`）
+- `Amazon Resource Names`（`ARN`）
+- `Amazon Simple Storage Service`（`Amazon S3`）
+- `Amazon Web Service`（`AWS`）账户注册
+- 云
+- `CloudFormation`
+- `CloudFront`
+- `Hello World lambda`
+- `Cargo Lambda`
+- `function_handler()` 函数
+- `lambda` 控制台
+- `lambda` 函数
+- `Lambda` 处理函数
+- `main` 函数
+- 项目创建
+- Python 的 `pip` 包管理器
+- `Rust` 项目
+- 测试按钮
+- 测试事件
+- 测试
+- `lambda` 测试输出
+- `Nitro Enclaves` 资源
+- `SAM CLI`
+- `SDK`
+- 服务
+- 测试
+- `api_config()` 函数
+- `Actix-web` API 测试
+- `/api/cats` API
+- `App::configure()`
+- 集成测试
+- `app()` 函数
+- `App` 组件
+- 人工智能（AI）
+- 人工神经网络（ANN）模型
+- 自动化测试
+
+## B
+- 二元交叉熵准则（`BCECriterion`）
+- `Bevy` 应用程序，默认插件
+- 资源服务器
+- 音频系统
+- `Cargo.toml` 文件
+- 组件
+- 创建项目
+- `ECS`
+- `main.rs`
+- 资源
+- 子集
+- 系统函数
+- `ubuntu`
+- 二进制
+- 二进制标志
+- 区块链
+- `Bottlerocket`
+- 浏览器引擎
+- 浏览器
+- `builder.object()` 函数
+- `build_ui()` 函数
+- `Button` 组件
+- `ButtonProp` 结构体
+- `Bytecode Alliance`
+
+## C
+- 回调函数
+- 回调
+- `Bevy` 相机初始化
+- `insert_resource` 方法
+- 位置
+- 像素
+- 设置函数
+- 生成
+- `canvas.getContext('2d')`
+- `Cargo`
+- `cargo generate`
+- `Cargo.toml` 文件
+- 猫咪详情 API
+- `Catdex`
+- `Catdex REST API` 架构
+- `AWS` 凭证
+- `AWS SDK`
+- 构建步骤
+- `Cargo.toml`
+- `/cats` API 处理程序
+- 设置
+- 猫咪列表
+- `ResponseBody`
+- `Serialize` 方法
+- `src/bin/lambda/get-cats.rs`
+- `template.yaml`
+- 测试
+- `unwrap`
+- 依赖项
+- `DynamoDB`
+- 前端 API 调用
+- `AWS` 凭证
+- 存储桶策略配置
+- 猫咪 HTML 页面
+- 创建存储桶
+- `CSS` 文件
+- 创建文件夹
+- 索引文件
+- 程序创建
+- 项目，构建/重新部署
+- 设置代码
+- 网站部署
+- `function_handler()` 函数
+- 函数处理程序
+- `HTTP POST` API
+- `lambda`
+- `lambda` 函数
+- `main` 函数
+- 项目结构
+- `PutItemInput`
+- `RequestBody` 结构体
+- `request.payload()`
+- 安全
+- `template.yaml`
+- 文件
+- 上传图片，`S3` 预签名 URL
+- 添加存储桶的优势
+- 创建 `AWS` 凭证
+- `curl`
+- 部署
+- `Dynamo` 客户端
+- 处理函数
+- 权限
+- `persian.jpg`
+- `POST /cat` 序列图，添加猫咪
+- 大小
+- 静态网站托管
+- 版本
+- `Catdex` 无服务器项目
+- `API Gateway/AWS Lambda`
+- `AWS SAM` 模板
+- `cargo lamda` 输出
+- `CatTable`
+- 命令行引导部署
+- `lambda` 函数输出
+- `PostCatFunction` 响应
+- `Rust` 代码
+- `samconfig.toml` 文件
+- `template.yaml` 文件
+- `cat_endpoint` 处理程序
+- `CatEndpointPath`
+- `CatEndpointPath.validate()`
+- 猫咪文件
+- 猫咪管理应用程序
+- `base64` 板条箱
+- 回调
+- `Cargo`
+- `CatDetails`
+- `Catdex`
+- `CSS` 样式
+- 删除文件
+- `gloo_file` 板条箱
+- `index.html` 文件
+- `on_change` 回调
+- 操作
+- `read_as_bytes` 函数
+- 骨架
+- `Yew` 组件
+- `upload_file` 辅助函数
+- 基于 C 的 `GTK` 库
+- 证书颁发机构（CA）
+- 分类问题
+- 客户端渲染
+- `CLI` 工具
+- 聚类问题
+- `Colorize` 特质
+- 命令行参数解析器（`Clap`）
+- 命令行界面（`CLI`）
+- 优点，`Rust` 二进制文件，分发
+- 二进制标志
+- `Clap`
+- 命令行参数，`std::env::args`
+- `cowsay`
+- 创建二进制项目
+- 错误
+- 从源代码安装
+- 集成测试
+- 面向行的搜索工具
+- 将 `STDIN` 管道传输到 `STDOUT`（无颜色）
+- 打印，彩色打印到 `STDERR`
+- 发布到 `crates.io`
+- 读取猫咪图片，文件
+- 读取文件
+- `Rust`
+- 命令行程序（另请参见 命令行界面（`CLI`））
+- 逗号分隔值（`CSV`）
+- 内容分发网络（`CDN`）
+- 持续集成（`CI`）服务
+- `Cowsay`
+- `CPU` 密集型任务
+- `crates.io`
+- `crate-type` 为 `cdylib`（C 动态库）
+- `create-wasm-app`
+- 交叉编译
+- 跨域资源共享（`CORS`）
+- 前端/后端 API
+- 全局变量
+- 头部问题
+- 网站上传代码
+- `crossterm`
+- 加密货币
+
+## D
+- 数据库管理员（`DBA`）
+- 数据库，`REST API`
+- 添加 `diesel`
+- 添加 `r2d2`
+- 将 `serde_json` 添加到 `_Cargo.toml`
+- `cats_endpoint()` 处理程序
+- 连接池，猫咪端点处理程序
+- `ConnectionManager`
+- `Diesel`
+- `diesel` 命令行工具
+- `Docker`
+- `down.sql`
+- `IndexTemplateData`
+- `ORM` 模型
+- `PostgreSQL` 模式
+- 迁移
+- 设置
+- `r2d2` 线程池
+- `src/main.rs` 文件
+- `up.sql`
+- 声明式方法
+- 深度学习
+- 删除按钮
+- `devDependencies`
+- 开发服务器
+- `Diesel`
+- `Docker`
+- 领域特定语言（`DSL`）
+- `DOMContentLoaded` 事件触发
+- `drawImage()` 函数
+
+## E
+- 生态系统
+- `Elm`
+- 嵌入式设备
+- 实体组件系统（`ECS`）
+- 优点
+- `Bevy`
+- 碰撞
+- 组件
+- 基于组合的系统
+- 创建实体
+- 实体
+- 内存访问
+- 面向对象范式
+- 处理器
+- `RPG`
+- 简单项目
+- 子集
+- 系统
+- `Vec`
+- 欧拉积分
+- `event.target` 对象
+- 可扩展标记语言（`XML`）
+- 提取器
+
+## F
+- `fetch()` API
+- 文件服务
+- `fit()` 函数
+- `Flash` 游戏
+- 外部函数接口（`FFI`）
+- 前端框架
+- 函数式组件
+- `#[function_component(Name)]` 属性
+
+## G
+- 游戏开发者
+- 游戏开发生态系统
+- 游戏引擎
+- 垃圾回收器（`GC`）
+- 通用输入/输出（`GPIO`）
+- `generate_data()` 函数
+- `GenericImageView` 特质
+- `getImageData` 函数
+- `ggez`
+- `GIMP` 工具包
+- 基于 `Glade` 的设计
+- 基于 `Glade` 的 `GUI`
+- `Glade UI` 设计工具
+- `gloo`
+- `Godot`
+- 梯度下降
+
+# A
+
+- 图形用户界面（`GUI`）
+- `catsay` 程序
+- `gtk3-rs`
+- `gtk-rs`
+- `Rust`
+- `GraphQL`
+- `greet()` Wasm 函数
+- `gRPC`
+- `GTK` 框架
+- 创建窗口
+- 在窗口中显示文本和图片
+- `Glade`
+- `Glade` 布局 XML
+- `GtkBox`
+- `GtkLabel`
+- `gtk::Switch`
+- 输入和按钮点击
+- `XML`
+- `GTK+`
+- `GTK3`
+- `Gtk3-rs`
+- `GTK4`
+- 基于 `GTK` 的 `GUI` 库
+
+## H
+
+- 硬件附加在顶部（`HAT`）
+- `hello()` 处理程序
+- `hello_wasm_bg.d.ts`
+- `hello_wasm_bg.js`
+- `hello_wasm_bg.wasm`
+- `hello_wasm.d.ts`
+- `hello-wasm` 文件夹
+- `hello_wasm.js`
+- `hello-wasm-pack`
+- `hello-wasm` 包
+- `hello-wasm-pack` 演示包
+- `hello-wasm-pack` 开发依赖
+- `Hello WebAssembly`
+- 开发环境
+- 创建前端
+- 创建项目
+- `Rust` 代码
+- `Hello World` `Actix` 应用程序
+- `Cargo.toml`
+- `Hello World` 程序
+- `Hello World` 项目
+- `hello-yew-world` 目录
+- 高性能计算（`HPC`）
+- `HTMLImageElement`
+- `HtmlInputElement`
+- `HTTP` 客户端库
+- `HttpServer`
+
+## I
+
+- 身份与访问管理（`IAM`）
+- `ImageData`
+- `image::ImageBuffer::from_vec()` 函数
+- 图像处理算法
+- 图像处理函数
+- 图像缩放，`WebAssembly` `<canvas>`
+- `Cargo.toml` 文件
+- `CLI` 和 `GUI` 程序
+- `enum FilterType`
+- `GenericImageView` 特质
+- `HTML` 代码
+- `HTMLImageElement`
+- `image::imageops`
+- 将文件加载到 `<canvas>`
+- 朴素格式
+- 将图像传递给 `Wasm`
+- 性能关键任务
+- `Rust` 板条箱
+- `Rust` 生态系统
+- 即时模式 `GUI`
+- 即时模式 `Rust GUI` 库
+- `increment_button` 函数
+- `index.html` 文件
+- 基础设施即服务（`IaaS`）
+- 输入验证
+- 内部集成电路（`I²C`）
+- 物联网（`IoT`）
+
+## J
+
+- `JavaScript` 开发
+- `JavaScript` 图像缩放前端
+- `JavaScript` 对象表示法（`JSON`）
+- `JavaScript` 字符串
+- `JSON API`
+
+## K
+
+- `K-means`
+- `K-means` 算法
+- 添加条目
+- 聚类问题
+- 聚类结果
+- 配置文件
+- `CSV` 示例
+- 目标
+- 最小化
+- `plotters`
+- 绘图
+- 运行时设置配置文件
+- 设置步骤
+- 训练数据
+- 可视化数据
+- `K-means++` 算法
+
+## L
+
+- `Lambda` 函数
+- `lib.rs` 文件
+- 发光二极管（`LED`）
+- `linfa`
+- `linfa-clustering`
+- 日志门面 `<img>` 元素
+
+## M
+
+- 机器学习（`ML`）
+- 分类问题
+- 完全标记的数据集
+- 基本操作
+- `linfa`
+- 模型训练与推理
+- 强化学习
+- `Rust`
+- `rusty-machine`
+- 半监督学习
+- `smartcore`
+- 监督学习
+- 迁移学习
+- 无监督学习
+- 微型虚拟机（`microVM`）
+- 移动端 `Android`
+- `cargo ndk` 命令
+- `iOS`
+- `macroquad`
+- 机制
+- `Tauri`
+- `model.predict()`
+
+## N
+
+- `NamedFile::open()` 函数
+- 原生开发工具包（`NDK`）
+- 基于 `ncurses` 的 `TUI` 库
+- `NeuralNet` 模型
+- 神经网络
+- `CLI` 参数解析
+- 梯度下降
+- 神经元
+- 神经元/节点结构
+- 节点
+- 标准化输入数据
+- 标准化训练数据
+- 预测
+- 从 `CSV` 读取训练数据
+- `rusty-machine`
+- 设置
+- 测试数据
+- 训练
+- 训练数据
+- `Node` 包管理器（`npm`）
+- 标准化
+- `npm audit` 命令
+- `npm audit fix` 命令
+- `npm init wasm-app` 客户端
+- `.nth()` 函数
+
+## O
+
+- 对象关系映射（`ORM`）
+- 操作系统（`OS`）
+- `opt-level` 选项
+- `original_image` 参数
+
+## P, Q
+
+- `package.json` 文件
+- 个人身份信息（`PII`）
+- 皮卡丘排球游戏
+- 球组件
+- 球弹跳
+- 弹跳函数
+- 弹跳系统骨架
+- 碰撞
+- 窗口边缘
+- 玩家
+- `rand` 球组件
+- 猫咪参数
+- 资源服务器
+- `Bevy` 相机
+- `cat-sprite.png` 文件
+- `clamp` 函数
+- 输入
+- 左侧玩家位置
+- `.load()` 方法
+- 移动
+- 非启动系统
+- 玩家函数
+- 玩家系统
+- 玩家位置
+- `Query` 类型
+- `Res` 包装器
+- 右侧玩家位置
+- `Side` 方法
+- `SpriteBundle`
+- `transform.translation.x`
+- 特性
+- 重力
+- `move_ball` 系统
+- `Res<Time>`
+- 速度
+- `Verlet` 积分
+- `x` 坐标
+- `y` 坐标
+- 音乐
+- `AudioBundle`
+- `Audio` 模块
+- `AudioSource`
+- 弹跳声音
+- 更新
+- 计分算法
+- `initialize_scoreboard()` 函数
+- `ResMut<Score>` 资源
+- 数据结构
+- `ScoreBoard`
+- `score_display`
+- 计分系统函数
+- `UiText` 实体
+- 更新
+- 精灵表
+- 猫咪位置代码
+- `ECS`
+- 玩家
+- `SpriteSheetBundle`
+- `TextureAtlas`
+- 管道
+- `Piston`
+- `pkg` 文件夹
+- 平台即服务（`PaaS`）
+- `PostgreSQL` 数据库
+- 编程语言
+- `pub fn greet()`
+- 脉宽调制（`PWM`）
+
+## R
+
+- 树莓派
+- `ARM` `CPU` 板
+- 按钮点击
+- `Button` 按钮
+- 电路图
+- 按钮按下事件
+- `button.wait_for_press()` 函数
+- `GPIO` 引脚
+- `last_clicked` 时间戳
+- 金属片
+- 电阻
+- `src/main.rs`
+- 交叉编译
+- 电路
+- 特性
+- `GPIO` 代码 `/dev/gpiomem`
+- 函数
+- 接口
+- 引脚编号
+- 寄存器
+- `rppal` 的源代码
+- `Shell` 脚本 `/sys/class/gpio/gpio2` 文件
+- `Sysfs` 文件
+- `Rust` 中的 `GPIO` 输出
+- 面包板和跳线
+- `cargo run`
+- `Cargo.toml`
+- `LED`
+- `LED` 电路
+- `LED` 闪烁项目目录
+- `rust_gpiozero`
+- `src/main.rs`
+- `GPIO` 引脚
+- 硬件
+- `LED` 电路
+- `OS`
+- 树莓派镜像器
+- `Rust` 工具链
+- `Sense HAT`
+- 软件包
+- `r2d2`
+- 响应式编程范式
+- `README.md`
+- 强化学习
+- 关系数据库服务（`RDS`）
+- `REST API`
+- `Actix-web` 框架（版本 4）
+- 添加猫咪，`POST` 命令
+- `awmp::Parts` 提取器
+- `Cat` 结构体
+- 完整的 `add_cat_endpoint()` 处理程序
+- 提取器
+- 图像
+- 将新猫咪插入数据库
+- 多部分载荷提取器
+- 文本字段
+- `API` 测试
+- 猫咪详情 `API`
+- 客户端渲染的 `index.html`
+- 转换猫咪列表
+- 自定义 `web::Path` 提取器错误
+- 自定义日志记录
+- 数据库（请参见 数据库，`REST API`）
+- `Actix-web` 的错误处理类别
+- 自定义错误类型
+- 错误处理流程
+- 通用错误
+- `GraphQL`
+
+# A
+
+- gRPC
+- Hello Backend World!
+- HTML
+- HTTPS
+- hyper
+- `index.css`
+- `index.html`，外部图片和 CSS
+- `index.html` 文件
+- 输入验证
+- 日志记录
+- PostgreSQL 数据库
+- 生产级应用程序
+- Rocket
+- 服务器端渲染
+- 静态文件
+- Web 服务器
+- Warp
+- 保留模式 GUI
+- `RgbaImage` 到 `imageops::resize`
+- `rlib`（Rust 库）
+- Rocket
+- 角色扮演游戏（RPG）
+- Rust
+- Android 平台
+- 应用程序
+- 裸机平台
+- 板卡
+- CLI
+- CLI 工具
+- CPU 架构
+- 选择库的标准
+- 事实上的标准
+- 创新与实验
+- 语言成熟度
+- 流行度
+- 纯 Rust 开发者
+- 领域
+- 特定领域工作组
+- 嵌入式环境
+- "无畏并发"
+- 仓库
+- StackOverflow 调查
+- 充满活力的生态系统
+- Wasmer
+- WebAssembly
+- Rust 与 WebAssembly 工作组
+- Rust 绑定
+- Rust 原生 GUI 库
+- Rustorm
+- Rust 的 FFI
+- Rust 的标准库
+- Rusty-machine
+
+# S
+
+- S3
+- 模式迁移
+- SeaORM
+- 搜索引擎优化（SEO）
+- 安全
+- 半监督学习
+- 串行外设接口（SPI）
+- 无服务器应用模型（SAM）
+- 无服务器计算
+- 服务器端渲染
+- Servo
+- `setup()` 函数
+- `shrink_by_half()` Wasm 函数
+- 单页应用程序（SPA）
+- `siv.add_global_callback()` 函数
+- 蛇的故事游戏
+- `src` 属性
+- 标准错误（STDERR）
+- 标准化器
+- 标准输出（STDOUT）
+- 标准 Rust 程序
+- 静态文件
+- 静态网页
+- `std::env::args()` 函数
+- STDIN
+- `std::process::Command`
+- Stdweb
+- 随机梯度下降（StochasticGD）
+- `struct`
+- 结构化日志
+- 监督学习
+
+# T
+
+- Tauri
+- `termion`
+- 测试数据
+- 基于文本的 2D 界面
+- 基于文本的用户界面（TUI）
+- 添加对话框
+- `catsay` 程序
+- `cursive` 板条箱
+- 对话框
+- 事件驱动架构
+- 输入表单
+- 键盘输入
+- 框
+- 库
+- 多步骤对话框
+- `ncurses` 库
+- `tui-rs`
+- 用户输入
+- 国际猫咪协会（TICA）
+- 开关键
+- 训练数据
+- 迁移学习
+- `trunk` 包
+- `trunk serve --open`
+- TypeScript
+
+# U
+
+- `Uint8ClampedArray`
+- Unity
+- 虚幻引擎
+- 无监督学习
+- 用户界面（UI）
+- `use_state` 函数
+
+# V
+
+- Velocity Verlet 积分
+- 视频游戏
+- 虚拟 DOM
+- 虚拟专用服务器（VPS）
+
+# W, X, Y
+
+- Warp
+- `wasm_bindgen`
+- `wasm-bindgen` 板条箱
+- Wasm 代码
+- `wasm.greet()` 行
+- `wasm-image-processing`
+- `wasmImage.shrink_by_half()` Wasm 函数
+- `wasm-pack`
+- Wasm 包
+- `wasm-pack build`
+- `wasm-pack-template`
+- Wasm 运行时
+- Wasm 规范
+- Web 2.0
+- WebAssembly
+  - 定义
+  - Hello World 程序（请参见 Hello WebAssembly）
+  - 图像缩放（请参见 图像缩放，WebAssembly）
+  - 基于 JavaScript 的 Web 应用程序
+  - 误解
+  - 接近原生的速度
+  - 程序构建
+  - Rust
+  - W3C WebAssembly 基础
+- `WebAssembly.instantiateStreaming()`
+- Web API
+- `web::block()` 函数
+- Web 爬虫
+- `web::Data` 参数
+- Webpack
+- `webpack.config.js`
+- `webpack-dev-server`
+- Webpack v4
+- `web::Path` 提取器错误
+- WebRender
+- Web 抓取器
+- Web 安全
+- Web 服务器
+- Web 蜘蛛
+- `wee_alloc` 分配器
+- `window.alert()` 函数
+- `window.URL.createObjectURL()` 方法
+- 万维网联盟（W3C）
+
+# Z
+
+- `.zip()` 函数
