@@ -1,0 +1,1 @@
+# DELETE `/entries/1`
