@@ -146,7 +146,7 @@ XSLT 所做的是遍历源数据中所有可用的源诊断代码，并在 837 E
             <xsl:number /> <!-- 将为该行创建编号，按顺序排列 -->
           </LX01_AssignedNumber>
         </xsl:element>
-        . . . . . . .
+        . .
       </xsl:element>
     </xsl:if>
   </xsl:for-each>

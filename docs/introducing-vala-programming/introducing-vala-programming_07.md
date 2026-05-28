@@ -135,7 +135,7 @@ NetRadio 类
 37           "parentid": 0
 38       },
 
-40       . . . . . . . .
+40       . . .
 41   ]
 ```
 
@@ -199,7 +199,7 @@ NetRadio 类
 54           "mt": "audio/mpeg",
 55           "name": "Radio Kampus 97,1 FM"
 56       },
-57       . . . . . . .
+57       . .
 58   ]
 ```
 

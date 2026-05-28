@@ -1186,7 +1186,7 @@ The code in [Listing 4-3](#9781430266075_Ch04.xhtml#list3) shows a snippet of ho
       <xsl:number /> <!-- will create numeric for this line, ordered -->
      </LX01_AssignedNumber>
     </xsl:element>
-     . . . . . . .
+     . .
 
    </xsl:element>
   </xsl:if>

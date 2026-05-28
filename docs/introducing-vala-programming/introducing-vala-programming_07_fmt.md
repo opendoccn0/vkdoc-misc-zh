@@ -130,7 +130,7 @@ $ http https://wellenreiter.vanille.de/netradio/genres
         "parentid": 0
     },
 
-    . . . . . . . .
+    . . .
 ]
 ```
 

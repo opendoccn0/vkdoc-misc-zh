@@ -3270,7 +3270,7 @@ Let’s take a look at the JSON format for genres:
 37           "parentid": 0
 38       },
 39
-40       . . . . . . . .
+40       . . .
 41   ]
 ```
 
@@ -3334,7 +3334,7 @@ Here is an example for gathering the stations for the genre “Alternative,” w
 54           "mt": "audio/mpeg",
 55           "name": "Radio Kampus 97,1 FM"
 56       },
-57       . . . . . . .
+57       . .
 58   ]
 ```
 

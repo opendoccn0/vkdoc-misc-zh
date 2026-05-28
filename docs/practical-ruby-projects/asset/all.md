@@ -194,49 +194,49 @@ The source code for this book is available to readers at [http://www.apress.com.
 
 Contents at a Glance
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [. xv](#index_split_000.html#p16)
+About the Author . . . . [. xv](#index_split_000.html#p16)
 
-About the Technical Reviewer [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii](#index_split_000.html#p18)
+About the Technical Reviewer [. . . xvii](#index_split_000.html#p18)
 
-Acknowledgments [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix](#index_split_000.html#p20)
+Acknowledgments [. . . xix](#index_split_000.html#p20)
 
 ■**CHAPTER 1**
 
-Introduction [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1](#index_split_000.html#p23)
+Introduction [. . 1](#index_split_000.html#p23)
 
 ■**CHAPTER 2**
 
-Making Music with Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7](#index_split_000.html#p29)
+Making Music with Ruby [7](#index_split_000.html#p29)
 
 ■**CHAPTER 3**
 
-Animating Ruby[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51](#index_split_000.html#p73)
+Animating Ruby[. . . 51](#index_split_000.html#p73)
 
 ■**CHAPTER 4**
 
-Pocket Change: Simulating Coin Systems with Ruby [. . . . . . . . . . . . 93](#index_split_001.html#p115)
+Pocket Change: Simulating Coin Systems with Ruby [. . 93](#index_split_001.html#p115)
 
 ■**CHAPTER 5**
 
-Turn-Based Strategy in Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119](#index_split_001.html#p141)
+Turn-Based Strategy in Ruby [. . . . 119](#index_split_001.html#p141)
 
 ■**CHAPTER 6**
 
-RubyCocoa [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153](#index_split_001.html#p175)
+RubyCocoa [. 153](#index_split_001.html#p175)
 
 ■**CHAPTER 7**
 
-Genetic Algorithms in Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 197](#index_split_002.html#p219)
+Genetic Algorithms in Ruby [197](#index_split_002.html#p219)
 
 ■**CHAPTER 8**
 
-Implementing Lisp in Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223](#index_split_002.html#p245)
+Implementing Lisp in Ruby [. 223](#index_split_002.html#p245)
 
 ■**CHAPTER 9**
 
-Parsing in Ruby[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 261](#index_split_003.html#p283)
+Parsing in Ruby[. . 261](#index_split_003.html#p283)
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [. . . . . . . 293](#index_split_003.html#p315)
+■**INDEX** . . . . [. . 293](#index_split_003.html#p315)
 
 [**v**](#index_split_000.html#p6)
 
@@ -246,65 +246,65 @@ Parsing in Ruby[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 Contents
 
-About the Author . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [. xv](#index_split_000.html#p16)
+About the Author . . . . [. xv](#index_split_000.html#p16)
 
-About the Technical Reviewer [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xvii](#index_split_000.html#p18)
+About the Technical Reviewer [. . . xvii](#index_split_000.html#p18)
 
-Acknowledgments [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . xix](#index_split_000.html#p20)
+Acknowledgments [. . . xix](#index_split_000.html#p20)
 
 ■**CHAPTER 1**
 
-**Introduction** [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1](#index_split_000.html#p23)
+**Introduction** [1](#index_split_000.html#p23)
 
-Why Ruby? [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1](#index_split_000.html#p23)
+Why Ruby? [. . . . 1](#index_split_000.html#p23)
 
-The Language[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 1](#index_split_000.html#p23)
+The Language[. . 1](#index_split_000.html#p23)
 
-The Community [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2](#index_split_000.html#p24)
+The Community [2](#index_split_000.html#p24)
 
-Why This Book? [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2](#index_split_000.html#p24)
+Why This Book? [2](#index_split_000.html#p24)
 
-Getting Set Up [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3](#index_split_000.html#p25)
+Getting Set Up [. 3](#index_split_000.html#p25)
 
-Source Code in This Book [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4](#index_split_000.html#p26)
+Source Code in This Book [. 4](#index_split_000.html#p26)
 
-Your Projects[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 5](#index_split_000.html#p27)
+Your Projects[. . . 5](#index_split_000.html#p27)
 
 ■**CHAPTER 2**
 
-**Making Music with Ruby** [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7](#index_split_000.html#p29)
+**Making Music with Ruby** [. 7](#index_split_000.html#p29)
 
-MIDI: Giving Yourself a Vocabulary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 7](#index_split_000.html#p29)
+MIDI: Giving Yourself a Vocabulary [. . . . 7](#index_split_000.html#p29)
 
-Talking C and Making Noise [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9](#index_split_000.html#p31)
+Talking C and Making Noise [. . . . 9](#index_split_000.html#p31)
 
-Sharing Code [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 10](#index_split_000.html#p32)
+Sharing Code [. 10](#index_split_000.html#p32)
 
-Interfacing with Windows Multimedia [. . . . . . . . . . . . . . . . . . . . . . . . . 12](#index_split_000.html#p34)
+Interfacing with Windows Multimedia [12](#index_split_000.html#p34)
 
-Interfacing with CoreMIDI[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 16](#index_split_000.html#p38)
+Interfacing with CoreMIDI[. 16](#index_split_000.html#p38)
 
-Interfacing with ALSA [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 19](#index_split_000.html#p41)
+Interfacing with ALSA [. . . . 19](#index_split_000.html#p41)
 
-Building a Metronome [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 22](#index_split_000.html#p44)
+Building a Metronome [. . . 22](#index_split_000.html#p44)
 
-Keeping Time [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 23](#index_split_000.html#p45)
+Keeping Time [. 23](#index_split_000.html#p45)
 
-A Working Metronome[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 25](#index_split_000.html#p47)
+A Working Metronome[. . . . 25](#index_split_000.html#p47)
 
-Fixing Your Timer Drift [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26](#index_split_000.html#p48)
+Fixing Your Timer Drift [. . . . 26](#index_split_000.html#p48)
 
-Writing the Play Method [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 26](#index_split_000.html#p48)
+Writing the Play Method [. . 26](#index_split_000.html#p48)
 
-Avoiding Too Many Timers [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 28](#index_split_000.html#p50)
+Avoiding Too Many Timers [28](#index_split_000.html#p50)
 
-Composing [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29](#index_split_000.html#p51)
+Composing [. . . 29](#index_split_000.html#p51)
 
-Notation [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29](#index_split_000.html#p51)
+Notation [. 29](#index_split_000.html#p51)
 
-Patterns [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 29](#index_split_000.html#p51)
+Patterns [. 29](#index_split_000.html#p51)
 
-Playing Songs [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 33](#index_split_000.html#p55)
+Playing Songs [. 33](#index_split_000.html#p55)
 
 [**vii**](#index_split_000.html#p8)
 
@@ -314,77 +314,77 @@ Playing Songs [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 ■CONTENTS
 
-Tempo Tap[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 34](#index_split_000.html#p56)
+Tempo Tap[. . . . 34](#index_split_000.html#p56)
 
-Taking Patterns Further[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 35](#index_split_000.html#p57)
+Taking Patterns Further[. . . 35](#index_split_000.html#p57)
 
-Saving Your Music [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 36](#index_split_000.html#p58)
+Saving Your Music [. . 36](#index_split_000.html#p58)
 
-Live Coding [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 39](#index_split_000.html#p61)
+Live Coding [. . . 39](#index_split_000.html#p61)
 
-Interfaces for Live Coding[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 40](#index_split_000.html#p62)
+Interfaces for Live Coding[. 40](#index_split_000.html#p62)
 
-Improvements for Live Coding[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 45](#index_split_000.html#p67)
+Improvements for Live Coding[. . 45](#index_split_000.html#p67)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 49](#index_split_000.html#p71)
+Summary [. . . . 49](#index_split_000.html#p71)
 
 ■**CHAPTER 3**
 
-**Animating Ruby** [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51](#index_split_000.html#p73)
+**Animating Ruby** [51](#index_split_000.html#p73)
 
-Scalable Vector Graphics [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 51](#index_split_000.html#p73)
+Scalable Vector Graphics [. 51](#index_split_000.html#p73)
 
-SVG Basics [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52](#index_split_000.html#p74)
+SVG Basics [. . . 52](#index_split_000.html#p74)
 
-SVG Shapes [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 52](#index_split_000.html#p74)
+SVG Shapes [. . 52](#index_split_000.html#p74)
 
-The Animator [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 55](#index_split_000.html#p77)
+The Animator [. 55](#index_split_000.html#p77)
 
-Rendering the Animation [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 57](#index_split_000.html#p79)
+Rendering the Animation [. 57](#index_split_000.html#p79)
 
-Registering and Running Callbacks [. . . . . . . . . . . . . . . . . . . . . . . . . . . 58](#index_split_000.html#p80)
+Registering and Running Callbacks [. . 58](#index_split_000.html#p80)
 
-Embedded Ruby Templating [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 60](#index_split_000.html#p82)
+Embedded Ruby Templating [. . . 60](#index_split_000.html#p82)
 
-Rendering the Frames[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 61](#index_split_000.html#p83)
+Rendering the Frames[. . . . 61](#index_split_000.html#p83)
 
-Binding Objects [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 62](#index_split_000.html#p84)
+Binding Objects [. . . . 62](#index_split_000.html#p84)
 
-Wrapping SVG with Objects [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 64](#index_split_000.html#p86)
+Wrapping SVG with Objects [. . . . 64](#index_split_000.html#p86)
 
-Drawing One Cube[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 65](#index_split_000.html#p87)
+Drawing One Cube[. . 65](#index_split_000.html#p87)
 
-Drawing Many Cubes [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67](#index_split_000.html#p89)
+Drawing Many Cubes [. . . . 67](#index_split_000.html#p89)
 
-Domain-Specific Languages [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 67](#index_split_000.html#p89)
+Domain-Specific Languages [. . . 67](#index_split_000.html#p89)
 
-Implementing GridDrawer [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 69](#index_split_000.html#p91)
+Implementing GridDrawer [69](#index_split_000.html#p91)
 
-Metaprogramming [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 71](#index_split_000.html#p93)
+Metaprogramming [. . 71](#index_split_000.html#p93)
 
-The Draw Method [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 73](#index_split_001.html#p95)
+The Draw Method [. . 73](#index_split_001.html#p95)
 
-Deferring Execution [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 74](#index_split_001.html#p96)
+Deferring Execution [. 74](#index_split_001.html#p96)
 
-Adding Deferred Execution to GridDrawer[. . . . . . . . . . . . . . . . . . . . . . 76](#index_split_001.html#p98)
+Adding Deferred Execution to GridDrawer[. . 76](#index_split_001.html#p98)
 
-A Few More Helper Methods [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 77](#index_split_001.html#p99)
+A Few More Helper Methods [. . . 77](#index_split_001.html#p99)
 
-Your First Animation [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 78](#index_split_001.html#p100)
+Your First Animation [78](#index_split_001.html#p100)
 
-Putting the Animations Together [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 83](#index_split_001.html#p105)
+Putting the Animations Together [83](#index_split_001.html#p105)
 
-ImageMagick [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 83](#index_split_001.html#p105)
+ImageMagick [. 83](#index_split_001.html#p105)
 
-iMovie [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 83](#index_split_001.html#p105)
+iMovie [. . 83](#index_split_001.html#p105)
 
-JPGVideo [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 85](#index_split_001.html#p107)
+JPGVideo [85](#index_split_001.html#p107)
 
-Don’t Give Up [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86](#index_split_001.html#p108)
+Don’t Give Up [. 86](#index_split_001.html#p108)
 
-Spicing It Up [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 86](#index_split_001.html#p108)
+Spicing It Up [. . 86](#index_split_001.html#p108)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 91](#index_split_001.html#p113)
+Summary [. . . . 91](#index_split_001.html#p113)
 
 911Xfm.qxd 11/9/07 8:08 AM Page ix
 
@@ -396,73 +396,73 @@ Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 **Pocket Change: Simulating Coin Systems with Ruby** [. . . . 93](#index_split_001.html#p115)
 
-Going Shopping [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 93](#index_split_001.html#p115)
+Going Shopping [. . . . 93](#index_split_001.html#p115)
 
-How to Make Change [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95](#index_split_001.html#p117)
+How to Make Change [. . . . 95](#index_split_001.html#p117)
 
-The Greedy Algorithm [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 95](#index_split_001.html#p117)
+The Greedy Algorithm [. . . . 95](#index_split_001.html#p117)
 
-Problems with the Greedy Algorithm [. . . . . . . . . . . . . . . . . . . . . . . . . . 96](#index_split_001.html#p118)
+Problems with the Greedy Algorithm [. 96](#index_split_001.html#p118)
 
-Brute Force [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 96](#index_split_001.html#p118)
+Brute Force [. . . 96](#index_split_001.html#p118)
 
-Adding the min_by Method [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 97](#index_split_001.html#p119)
+Adding the min_by Method [. . . . 97](#index_split_001.html#p119)
 
-Putting It All Together [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 98](#index_split_001.html#p120)
+Putting It All Together [. . . . 98](#index_split_001.html#p120)
 
-Dynamic Programming[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 99](#index_split_001.html#p121)
+Dynamic Programming[. . . 99](#index_split_001.html#p121)
 
-The Customer[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 100](#index_split_001.html#p122)
+The Customer[100](#index_split_001.html#p122)
 
-Memoization [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 106](#index_split_001.html#p128)
+Memoization [. 106](#index_split_001.html#p128)
 
-Hash Problems [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 107](#index_split_001.html#p129)
+Hash Problems [. . . . 107](#index_split_001.html#p129)
 
-Paying [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 109](#index_split_001.html#p131)
+Paying [. 109](#index_split_001.html#p131)
 
-The ChangeSimulator [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 110](#index_split_001.html#p132)
+The ChangeSimulator [. . . 110](#index_split_001.html#p132)
 
-So How Heavy Are Your Pockets? [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111](#index_split_001.html#p133)
+So How Heavy Are Your Pockets? [. . . 111](#index_split_001.html#p133)
 
-Replacing a Coin [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 111](#index_split_001.html#p133)
+Replacing a Coin [. . 111](#index_split_001.html#p133)
 
-Adding a Coin [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 112](#index_split_001.html#p134)
+Adding a Coin [112](#index_split_001.html#p134)
 
-Optimal Coins[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 113](#index_split_001.html#p135)
+Optimal Coins[113](#index_split_001.html#p135)
 
-Two Coins [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 114](#index_split_001.html#p136)
+Two Coins [. . . 114](#index_split_001.html#p136)
 
-Three Coins[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 114](#index_split_001.html#p136)
+Three Coins[. . 114](#index_split_001.html#p136)
 
-Four Coins [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 114](#index_split_001.html#p136)
+Four Coins [. . . 114](#index_split_001.html#p136)
 
-Beyond[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 115](#index_split_001.html#p137)
+Beyond[. 115](#index_split_001.html#p137)
 
-Wizard Money [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 116](#index_split_001.html#p138)
+Wizard Money [. . . . 116](#index_split_001.html#p138)
 
-In the Literature [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 117](#index_split_001.html#p139)
+In the Literature [. . . 117](#index_split_001.html#p139)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 118](#index_split_001.html#p140)
+Summary [. . . 118](#index_split_001.html#p140)
 
 ■**CHAPTER 5**
 
-**Turn-Based Strategy in Ruby**[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119](#index_split_001.html#p141)
+**Turn-Based Strategy in Ruby**[119](#index_split_001.html#p141)
 
-A Strategy [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 119](#index_split_001.html#p141)
+A Strategy [. . . 119](#index_split_001.html#p141)
 
-An Implementation [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121](#index_split_001.html#p143)
+An Implementation [121](#index_split_001.html#p143)
 
-Building the World Around Us [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 121](#index_split_001.html#p143)
+Building the World Around Us [. 121](#index_split_001.html#p143)
 
-Starting with Terrain [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 122](#index_split_001.html#p144)
+Starting with Terrain [. . . . 122](#index_split_001.html#p144)
 
-Implementing Maps with Matrices [. . . . . . . . . . . . . . . . . . . . . . . . . . . 122](#index_split_001.html#p144)
+Implementing Maps with Matrices [. . 122](#index_split_001.html#p144)
 
-Cartography 101 [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 124](#index_split_001.html#p146)
+Cartography 101 [. . 124](#index_split_001.html#p146)
 
-Where Does Terrain Come From? [. . . . . . . . . . . . . . . . . . . . . . . . . . . . 125](#index_split_001.html#p147)
+Where Does Terrain Come From? [. . . 125](#index_split_001.html#p147)
 
-Representing a Map [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 128](#index_split_001.html#p150)
+Representing a Map [. . . . 128](#index_split_001.html#p150)
 
 911Xfm.qxd 11/9/07 8:08 AM Page x
 
@@ -470,73 +470,73 @@ Representing a Map [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 ■CONTENTS
 
-Meeting Your Heroes [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129](#index_split_001.html#p151)
+Meeting Your Heroes [. . . . 129](#index_split_001.html#p151)
 
-The Universal Skeleton [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 129](#index_split_001.html#p151)
+The Universal Skeleton [. . 129](#index_split_001.html#p151)
 
-Stubbing Out Undefined Classes [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 132](#index_split_001.html#p154)
+Stubbing Out Undefined Classes [. . . . 132](#index_split_001.html#p154)
 
-Representing Units [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 133](#index_split_001.html#p155)
+Representing Units [133](#index_split_001.html#p155)
 
-Making Choices [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 133](#index_split_001.html#p155)
+Making Choices [. . . 133](#index_split_001.html#p155)
 
-Finding Possible Moves [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 135](#index_split_001.html#p157)
+Finding Possible Moves [. 135](#index_split_001.html#p157)
 
-Choosing Among Actions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 135](#index_split_001.html#p157)
+Choosing Among Actions [135](#index_split_001.html#p157)
 
-Taking Action [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 136](#index_split_001.html#p158)
+Taking Action [136](#index_split_001.html#p158)
 
-The Players [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 139](#index_split_001.html#p161)
+The Players [. . 139](#index_split_001.html#p161)
 
-The Artificial Intelligence Doesn’t Seem So Intelligent [. . . . . . . . . . . . . . . 142](#index_split_001.html#p164)
+The Artificial Intelligence Doesn’t Seem So Intelligent [142](#index_split_001.html#p164)
 
-Writing a Command-Line Player [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 143](#index_split_001.html#p165)
+Writing a Command-Line Player [. . . . 143](#index_split_001.html#p165)
 
-The Game [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 144](#index_split_001.html#p166)
+The Game [. . . 144](#index_split_001.html#p166)
 
-Putting It All Together [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 150](#index_split_001.html#p172)
+Putting It All Together [. . . 150](#index_split_001.html#p172)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 152](#index_split_001.html#p174)
+Summary [. . . 152](#index_split_001.html#p174)
 
 ■**CHAPTER 6**
 
-**RubyCocoa** [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153](#index_split_001.html#p175)
+**RubyCocoa** [. . . . 153](#index_split_001.html#p175)
 
-The Very Basics [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 153](#index_split_001.html#p175)
+The Very Basics [. . . 153](#index_split_001.html#p175)
 
-Opening a Window[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 154](#index_split_001.html#p176)
+Opening a Window[. 154](#index_split_001.html#p176)
 
-Learning Objective-C Basics [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 155](#index_split_001.html#p177)
+Learning Objective-C Basics [. . 155](#index_split_001.html#p177)
 
-Calling Objective-C from Ruby[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 156](#index_split_001.html#p178)
+Calling Objective-C from Ruby[. 156](#index_split_001.html#p178)
 
-Applications and Windows [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 157](#index_split_001.html#p179)
+Applications and Windows [. . . . 157](#index_split_001.html#p179)
 
-Building a Turn-Based Strategy Game [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158](#index_split_001.html#p180)
+Building a Turn-Based Strategy Game [. . . . 158](#index_split_001.html#p180)
 
-Building a Player Using Cocoa [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 158](#index_split_001.html#p180)
+Building a Player Using Cocoa [. 158](#index_split_001.html#p180)
 
-An Odd Way to Do Things [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 161](#index_split_001.html#p183)
+An Odd Way to Do Things [161](#index_split_001.html#p183)
 
-Understanding Views, Controls, and Cells [. . . . . . . . . . . . . . . . . . . . . 162](#index_split_002.html#p184)
+Understanding Views, Controls, and Cells [. 162](#index_split_002.html#p184)
 
-Adding a View[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 163](#index_split_002.html#p185)
+Adding a View[163](#index_split_002.html#p185)
 
-Displaying Messages [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 166](#index_split_002.html#p188)
+Displaying Messages [. . . 166](#index_split_002.html#p188)
 
-Creating a Row of NSButtonCells [. . . . . . . . . . . . . . . . . . . . . . . . . . . . 167](#index_split_002.html#p189)
+Creating a Row of NSButtonCells [. . . 167](#index_split_002.html#p189)
 
-The Choice Bar [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 169](#index_split_002.html#p191)
+The Choice Bar [. . . . 169](#index_split_002.html#p191)
 
-Drawing the Map [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 172](#index_split_002.html#p194)
+Drawing the Map [. . 172](#index_split_002.html#p194)
 
-Making Choices [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 177](#index_split_002.html#p199)
+Making Choices [. . . 177](#index_split_002.html#p199)
 
-Selecting Units from the Map [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 180](#index_split_002.html#p202)
+Selecting Units from the Map [. 180](#index_split_002.html#p202)
 
-Highlighting Map Locations [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 180](#index_split_002.html#p202)
+Highlighting Map Locations [. . . 180](#index_split_002.html#p202)
 
-Handling Clicks[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 181](#index_split_002.html#p203)
+Handling Clicks[. . . . 181](#index_split_002.html#p203)
 
 911Xfm.qxd 11/9/07 8:08 AM Page xi
 
@@ -544,73 +544,73 @@ Handling Clicks[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 
 
 [**xi**](#index_split_000.html#p12)
 
-Using Image Tiles [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 184](#index_split_002.html#p206)
+Using Image Tiles [. 184](#index_split_002.html#p206)
 
-PlanetCute to the Rescue [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 184](#index_split_002.html#p206)
+PlanetCute to the Rescue [184](#index_split_002.html#p206)
 
-Switching from Colors to Images [. . . . . . . . . . . . . . . . . . . . . . . . . . . . 185](#index_split_002.html#p207)
+Switching from Colors to Images [. . . 185](#index_split_002.html#p207)
 
-Adding Image-Based Tilesets to DinoCocoaPlayer[. . . . . . . . . . . . . . 186](#index_split_002.html#p208)
+Adding Image-Based Tilesets to DinoCocoaPlayer[. . . . 186](#index_split_002.html#p208)
 
-Fixing the Weirdness [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 187](#index_split_002.html#p209)
+Fixing the Weirdness [. . . . 187](#index_split_002.html#p209)
 
-Packaging It Up [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 192](#index_split_002.html#p214)
+Packaging It Up [. . . 192](#index_split_002.html#p214)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 195](#index_split_002.html#p217)
+Summary [. . . 195](#index_split_002.html#p217)
 
 ■**CHAPTER 7**
 
-**Genetic Algorithms in Ruby** [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 197](#index_split_002.html#p219)
+**Genetic Algorithms in Ruby** [. 197](#index_split_002.html#p219)
 
-Simulating Evolution [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 198](#index_split_002.html#p220)
+Simulating Evolution [. . . . 198](#index_split_002.html#p220)
 
-Implementing the Algorithm[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 199](#index_split_002.html#p221)
+Implementing the Algorithm[. . . 199](#index_split_002.html#p221)
 
-Running the Iterations[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 200](#index_split_002.html#p222)
+Running the Iterations[. . . 200](#index_split_002.html#p222)
 
-What’s Required to Be a Genome? [. . . . . . . . . . . . . . . . . . . . . . . . . . . 201](#index_split_002.html#p223)
+What’s Required to Be a Genome? [. . 201](#index_split_002.html#p223)
 
-Remembering Winning Solutions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . 202](#index_split_002.html#p224)
+Remembering Winning Solutions [. . . 202](#index_split_002.html#p224)
 
-Thinking About Encodings [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203](#index_split_002.html#p225)
+Thinking About Encodings [. . . . 203](#index_split_002.html#p225)
 
-Using Integers As Bit Strings [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 203](#index_split_002.html#p225)
+Using Integers As Bit Strings [. . 203](#index_split_002.html#p225)
 
-Playing with Crossover [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 204](#index_split_002.html#p226)
+Playing with Crossover [. . 204](#index_split_002.html#p226)
 
-Modeling Crossover[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 205](#index_split_002.html#p227)
+Modeling Crossover[205](#index_split_002.html#p227)
 
-Uniform Crossover [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 206](#index_split_002.html#p228)
+Uniform Crossover [. 206](#index_split_002.html#p228)
 
-Point Crossovers [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 207](#index_split_002.html#p229)
+Point Crossovers [. . 207](#index_split_002.html#p229)
 
-Using Mutation[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 208](#index_split_002.html#p230)
+Using Mutation[. . . . 208](#index_split_002.html#p230)
 
-Subclassing Integer [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 208](#index_split_002.html#p230)
+Subclassing Integer [208](#index_split_002.html#p230)
 
-Subclassing BitInt [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 209](#index_split_002.html#p231)
+Subclassing BitInt [. 209](#index_split_002.html#p231)
 
-Wrapping BitInt Return Values [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 210](#index_split_002.html#p232)
+Wrapping BitInt Return Values [. 210](#index_split_002.html#p232)
 
-Making Change . . . Again! [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 211](#index_split_002.html#p233)
+Making Change . . . Again! [. . . . 211](#index_split_002.html#p233)
 
-Choosing an Encoding[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 212](#index_split_002.html#p234)
+Choosing an Encoding[. . . 212](#index_split_002.html#p234)
 
-Running the Simulation[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 214](#index_split_002.html#p236)
+Running the Simulation[. . 214](#index_split_002.html#p236)
 
-Looking at the Results [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 215](#index_split_002.html#p237)
+Looking at the Results [. . 215](#index_split_002.html#p237)
 
-Adding Further Improvements[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 216](#index_split_002.html#p238)
+Adding Further Improvements[. 216](#index_split_002.html#p238)
 
-Dealing with Invalid Genomes [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 216](#index_split_002.html#p238)
+Dealing with Invalid Genomes [. 216](#index_split_002.html#p238)
 
-Letting Parents Live On[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 216](#index_split_002.html#p238)
+Letting Parents Live On[. . 216](#index_split_002.html#p238)
 
-Experimenting with Gray Code [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 217](#index_split_002.html#p239)
+Experimenting with Gray Code [217](#index_split_002.html#p239)
 
-Roulette Selection [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 219](#index_split_002.html#p241)
+Roulette Selection [. 219](#index_split_002.html#p241)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 221](#index_split_002.html#p243)
+Summary [. . . 221](#index_split_002.html#p243)
 
 911Xfm.qxd 11/9/07 8:08 AM Page xii
 
@@ -620,73 +620,73 @@ Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 ■**CHAPTER 8**
 
-**Implementing Lisp in Ruby** [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 223](#index_split_002.html#p245)
+**Implementing Lisp in Ruby** [. . 223](#index_split_002.html#p245)
 
-Learning Lisp [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 224](#index_split_002.html#p246)
+Learning Lisp [224](#index_split_002.html#p246)
 
-Choosing Your Lisp Data Types [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 224](#index_split_002.html#p246)
+Choosing Your Lisp Data Types [224](#index_split_002.html#p246)
 
-Building Cons Cells [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 224](#index_split_002.html#p246)
+Building Cons Cells [224](#index_split_002.html#p246)
 
-Saving Values in the Environment [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 226](#index_split_002.html#p248)
+Saving Values in the Environment [. . 226](#index_split_002.html#p248)
 
-Understanding eval and apply [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 230](#index_split_002.html#p252)
+Understanding eval and apply [. 230](#index_split_002.html#p252)
 
-eval[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 230](#index_split_002.html#p252)
+eval[. . . . 230](#index_split_002.html#p252)
 
-apply [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 232](#index_split_002.html#p254)
+apply [. . 232](#index_split_002.html#p254)
 
-Talking About Special Forms [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 233](#index_split_002.html#p255)
+Talking About Special Forms [. . 233](#index_split_002.html#p255)
 
-Finishing eval [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 233](#index_split_002.html#p255)
+Finishing eval [233](#index_split_002.html#p255)
 
-Using the Helper Functions Arrayify and Consify [. . . . . . . . . . . . . . . 234](#index_split_002.html#p256)
+Using the Helper Functions Arrayify and Consify [234](#index_split_002.html#p256)
 
-Making It Look Like Lisp [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 235](#index_split_002.html#p257)
+Making It Look Like Lisp [235](#index_split_002.html#p257)
 
-Choosing Your Primitive Functions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 236](#index_split_002.html#p258)
+Choosing Your Primitive Functions [. . 236](#index_split_002.html#p258)
 
-Creating an Interpreter Object[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 238](#index_split_002.html#p260)
+Creating an Interpreter Object[. 238](#index_split_002.html#p260)
 
-But What About Special Forms? [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 240](#index_split_002.html#p262)
+But What About Special Forms? [. . . . 240](#index_split_002.html#p262)
 
-Adding quote[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 240](#index_split_002.html#p262)
+Adding quote[. 240](#index_split_002.html#p262)
 
-Adding define and set! [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 241](#index_split_002.html#p263)
+Adding define and set! [. . 241](#index_split_002.html#p263)
 
-Adding Conditional Expressions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . 241](#index_split_002.html#p263)
+Adding Conditional Expressions [. . . . 241](#index_split_002.html#p263)
 
-Adding lambda [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 242](#index_split_002.html#p264)
+Adding lambda [. . . . 242](#index_split_002.html#p264)
 
-Implementing Macros [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 247](#index_split_002.html#p269)
+Implementing Macros [. . . 247](#index_split_002.html#p269)
 
-Implementing the let Macro [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 248](#index_split_002.html#p270)
+Implementing the let Macro [. . . 248](#index_split_002.html#p270)
 
-It Just Ain’t Lisp Without eval [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 250](#index_split_003.html#p272)
+It Just Ain’t Lisp Without eval [. 250](#index_split_003.html#p272)
 
-Adding Lexical Macros [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 251](#index_split_003.html#p273)
+Adding Lexical Macros [. . 251](#index_split_003.html#p273)
 
-Interoperating with Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 253](#index_split_003.html#p275)
+Interoperating with Ruby [253](#index_split_003.html#p275)
 
-Opening a Window to Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 254](#index_split_003.html#p276)
+Opening a Window to Ruby [. . . 254](#index_split_003.html#p276)
 
-Sending Messages [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 254](#index_split_003.html#p276)
+Sending Messages [254](#index_split_003.html#p276)
 
-Making Lisp Lambda Work in Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . 255](#index_split_003.html#p277)
+Making Lisp Lambda Work in Ruby [. 255](#index_split_003.html#p277)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 256](#index_split_003.html#p278)
+Summary [. . . 256](#index_split_003.html#p278)
 
 ■**CHAPTER 9**
 
-**Parsing in Ruby** [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 261](#index_split_003.html#p283)
+**Parsing in Ruby** [. . . . 261](#index_split_003.html#p283)
 
-Parsing with Ruby [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 262](#index_split_003.html#p284)
+Parsing with Ruby [. 262](#index_split_003.html#p284)
 
-Understanding Grammars [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 262](#index_split_003.html#p284)
+Understanding Grammars [. . . . 262](#index_split_003.html#p284)
 
-Recursive Descent Parsing[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 263](#index_split_003.html#p285)
+Recursive Descent Parsing[. . . . 263](#index_split_003.html#p285)
 
-RParsec [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 263](#index_split_003.html#p285)
+RParsec [263](#index_split_003.html#p285)
 
 911Xfm.qxd 11/9/07 8:08 AM Page xiii
 
@@ -694,63 +694,63 @@ RParsec [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . .
 
 [**xiii**](#index_split_000.html#p14)
 
-Parsing S-Expressions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 265](#index_split_003.html#p287)
+Parsing S-Expressions [. . 265](#index_split_003.html#p287)
 
-Revisiting S-Expressions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 265](#index_split_003.html#p287)
+Revisiting S-Expressions [265](#index_split_003.html#p287)
 
-Parsing Integers [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 265](#index_split_003.html#p287)
+Parsing Integers [. . . 265](#index_split_003.html#p287)
 
-Unit Test Everything[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 266](#index_split_003.html#p288)
+Unit Test Everything[266](#index_split_003.html#p288)
 
-Parsing Floats [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 267](#index_split_003.html#p289)
+Parsing Floats [267](#index_split_003.html#p289)
 
-Deciding Between Different Number Types[. . . . . . . . . . . . . . . . . . . . 268](#index_split_003.html#p290)
+Deciding Between Different Number Types[268](#index_split_003.html#p290)
 
-Parsing Symbols with Regular Expressions [. . . . . . . . . . . . . . . . . . . 268](#index_split_003.html#p290)
+Parsing Symbols with Regular Expressions [. . . . 268](#index_split_003.html#p290)
 
-Parsing Values [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 270](#index_split_003.html#p292)
+Parsing Values [. . . . 270](#index_split_003.html#p292)
 
-Parsing Lists and Discarding Return Values [. . . . . . . . . . . . . . . . . . . 271](#index_split_003.html#p293)
+Parsing Lists and Discarding Return Values [. . . . 271](#index_split_003.html#p293)
 
-Using the Lazy Combinator [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 272](#index_split_003.html#p294)
+Using the Lazy Combinator [. . . 272](#index_split_003.html#p294)
 
-Parsing Your First S-Expressions to the End of File Marker [. . . . . . 273](#index_split_003.html#p295)
+Parsing Your First S-Expressions to the End of File Marker [. 273](#index_split_003.html#p295)
 
-Quoting in Lisp [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 274](#index_split_003.html#p296)
+Quoting in Lisp [. . . . 274](#index_split_003.html#p296)
 
-Parsing String Literals[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 274](#index_split_003.html#p296)
+Parsing String Literals[. . . 274](#index_split_003.html#p296)
 
-Abstracting String Parsing [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 276](#index_split_003.html#p298)
+Abstracting String Parsing [. . . . 276](#index_split_003.html#p298)
 
-Putting It to Work [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 277](#index_split_003.html#p299)
+Putting It to Work [. . 277](#index_split_003.html#p299)
 
-Parsing List Comprehensions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 278](#index_split_003.html#p300)
+Parsing List Comprehensions [. 278](#index_split_003.html#p300)
 
-Making a Plan[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 278](#index_split_003.html#p300)
+Making a Plan[278](#index_split_003.html#p300)
 
-Creating Abstract Syntax Tree Nodes [. . . . . . . . . . . . . . . . . . . . . . . . . 279](#index_split_003.html#p301)
+Creating Abstract Syntax Tree Nodes [279](#index_split_003.html#p301)
 
-Reusing Combinators from the Last Parser[. . . . . . . . . . . . . . . . . . . . 280](#index_split_003.html#p302)
+Reusing Combinators from the Last Parser[280](#index_split_003.html#p302)
 
-Parsing the List Comprehension Syntax [. . . . . . . . . . . . . . . . . . . . . . 281](#index_split_003.html#p303)
+Parsing the List Comprehension Syntax [. . 281](#index_split_003.html#p303)
 
-Testing Your Partial Implementation [. . . . . . . . . . . . . . . . . . . . . . . . . . 282](#index_split_003.html#p304)
+Testing Your Partial Implementation [. 282](#index_split_003.html#p304)
 
-Parsing Method Calls with Dot[. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 282](#index_split_003.html#p304)
+Parsing Method Calls with Dot[. 282](#index_split_003.html#p304)
 
-Eliminating Left Recursion [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 283](#index_split_003.html#p305)
+Eliminating Left Recursion [. . . . 283](#index_split_003.html#p305)
 
-Method Calls in List Comprehensions [. . . . . . . . . . . . . . . . . . . . . . . . 285](#index_split_003.html#p307)
+Method Calls in List Comprehensions [. . . . 285](#index_split_003.html#p307)
 
-Running the Comprehensions [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 286](#index_split_003.html#p308)
+Running the Comprehensions [. 286](#index_split_003.html#p308)
 
-Adding Some Convenience [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 288](#index_split_003.html#p310)
+Adding Some Convenience [. . . 288](#index_split_003.html#p310)
 
-Abusing Ruby Bindings [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 289](#index_split_003.html#p311)
+Abusing Ruby Bindings [. . 289](#index_split_003.html#p311)
 
-Summary [. . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 290](#index_split_003.html#p312)
+Summary [. . . 290](#index_split_003.html#p312)
 
-■**INDEX** . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . [. . . . . . . 293](#index_split_003.html#p315)
+■**INDEX** . . . . [. . 293](#index_split_003.html#p315)
 
 911Xfm.qxd 11/9/07 8:08 AM Page xiv
 
