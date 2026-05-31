@@ -1,2 +1,0 @@
-# DELETE /entries/1
-

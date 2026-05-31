@@ -1,1 +1,0 @@
-#      {:mozzarella, :slices} => 8,
